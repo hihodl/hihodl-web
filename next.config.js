@@ -20,6 +20,17 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/rewards", destination: "/hipoints", permanent: true },
+      // www -> apex, EXCEPT /.well-known/. Android (assetlinks.json) and iOS
+      // (apple-app-site-association) never follow redirects when they verify
+      // a domain, so www must serve those files itself. This replaces the
+      // Vercel domain-level redirect, which redirected everything and made
+      // Play Console fail www.hihodl.xyz (29-nov-2026).
+      {
+        source: "/:path((?!\\.well-known/).*)",
+        has: [{ type: "host", value: "www.hihodl.xyz" }],
+        destination: "https://hihodl.xyz/:path",
+        permanent: true,
+      },
     ];
   },
 
