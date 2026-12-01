@@ -37,7 +37,7 @@ export const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_conten
 
 /** Bearer-link pages: the segment after the prefix is a credential, never sent. */
 const REDACT: Array<[RegExp, string]> = [
-  [/^\/(b|p|r|o|e)\/[^/]+/, "/$1/:token"],
+  [/^\/(b|p|r|o|e|f)\/[^/]+/, "/$1/:token"],
   [/^\/pay\/r\/[^/]+/, "/pay/r/:token"],
   [/^\/pay\/[^/]+\/w\/[^/]+/, "/pay/:code/w/:state"],
   [/^\/pay\/(?!r\/)[^/]+/, "/pay/:code"],

@@ -66,6 +66,15 @@ const nextConfig = {
       // A session's manage link is its only credential (hispace-in-the-room-v0.md).
       // Listed after the catch-all so these win: no cache anywhere, no index,
       // and no Referer that would carry the token to another site.
+      // A shared flight's link is its only credential ("Share my flight", /f/<token>).
+      {
+        source: "/f/:token*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
       {
         source: "/b/:token*",
         headers: [
