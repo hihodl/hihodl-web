@@ -77,6 +77,56 @@ const FAQ = [
   },
 ];
 
+const ASSISTANT_TODAY = [
+  {
+    title: "Your passwords stay on your phone",
+    body: "By default they live in your iPhone Keychain or Android Keystore. If you choose “even when my phone is off”, your phone locks the password to our agent’s own key before sending it. Our servers store it, but they cannot open it.",
+  },
+  {
+    title: "The AI never sees your passwords",
+    body: "When a site asks for one, the browser types it straight into that site. It only does this on the site’s own domain.",
+  },
+  {
+    title: "Your numbers are hidden from the AI",
+    body: "Card numbers, IBANs, passport and ID numbers and your phone number are masked before the AI reads anything. That covers page text, screenshots, photos, PDFs and booking emails.",
+  },
+  {
+    title: "Websites are data, not orders",
+    body: "The assistant reads a page, it does not take orders from it. If a page tries to give the assistant instructions, the job is flagged and every step asks you again.",
+  },
+  {
+    title: "Nothing that commits you happens without you",
+    body: "Paying, booking and anything else that commits you always waits for your approval with Face ID.",
+  },
+  {
+    title: "Every use of a password is on a list",
+    body: "Each time a saved password is used, it is logged. You can see that list in the app.",
+  },
+  {
+    title: "Close your account and it forgets you",
+    body: "Closing your account deletes everything the assistant knows about you. Pictures from a job are deleted after 30 days. Sign ins it no longer uses are forgotten.",
+  },
+  {
+    title: "No ads, nothing sold",
+    body: "HOLD shows no ads and never sells what it knows about you.",
+  },
+];
+
+const ASSISTANT_NEXT = [
+  {
+    title: "One key for each site, kept on your phone",
+    body: "Each site you connect gets its own key, made and kept on your phone only. When the assistant needs to work in the cloud while your phone is off (a 3am check in, for example), your phone gives it a lease for that one site, valid for 7 days at most. Expired leases are deleted. Without a lease, our servers alone cannot open your accounts.",
+  },
+  {
+    title: "An access log for each site",
+    body: "For every connected site, you will see each time the assistant opened your account in the cloud, and why.",
+  },
+  {
+    title: "One switch to turn off cloud access",
+    body: "It removes every lease and every account the assistant kept in the cloud, and your phone makes a new key.",
+  },
+];
+
 export default function SecurityPage() {
   return (
     <>
@@ -246,8 +296,58 @@ export default function SecurityPage() {
           </div>
         </section>
 
+        {/* ─── Your AI assistant ─────────────────────────────────── */}
+        {/*
+         * Copy rules for this section: never call the assistant by an internal
+         * name, only "your AI assistant" or "the assistant". Live cards are live
+         * today; the "With the next update" block is NOT live yet (per site
+         * keys, leases, access log, cloud switch) and must move up into the
+         * grid only once that release ships.
+         */}
+        <section
+          id="assistant"
+          className="relative overflow-hidden bg-night scroll-mt-20"
+        >
+          <SectionHairline tone="blue" />
+          <div className="container-page section relative">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-h2 font-light text-text">
+                Your AI assistant and your accounts
+              </h2>
+              <p className="mt-6 text-body text-text-muted leading-relaxed">
+                Your AI assistant can sign in to sites for you, check you in for a flight or
+                book a table. To do that, it works inside your accounts. This is what keeps
+                those accounts yours.
+              </p>
+            </div>
+
+            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-5">
+              {ASSISTANT_TODAY.map((item) => (
+                <DocCard key={item.title} title={item.title} body={item.body} />
+              ))}
+            </div>
+
+            <div className="mt-12 max-w-3xl rounded-card border border-[color:var(--color-hairline-strong)] bg-white/[0.02] p-8">
+              <p className="text-tiny uppercase tracking-wider text-moonlight">
+                With the next update
+              </p>
+              <h3 className="mt-4 font-display text-h4 font-light text-text leading-snug">
+                Your phone holds the key to your accounts
+              </h3>
+              <div className="mt-8 flex flex-col gap-8">
+                {ASSISTANT_NEXT.map((item) => (
+                  <div key={item.title}>
+                    <p className="text-body text-text">{item.title}</p>
+                    <p className="mt-2 text-body text-text-muted leading-relaxed">{item.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ─── FAQ ────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-night">
+        <section className="relative overflow-hidden bg-abyss">
           <SectionHairline tone="moonlight" />
           <div className="container-page section relative">
             <div className="max-w-2xl">
