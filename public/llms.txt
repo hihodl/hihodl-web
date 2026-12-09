@@ -1,6 +1,6 @@
 # HOLD
 
-> HOLD is a non-custodial, multichain stablecoin wallet for global earners — freelancers, remote workers and digital nomads who get paid in one country and live in another. Self-custody, gasless swaps, virtual USD account (IBAN/SWIFT), AI layer coming soon.
+> HOLD is a non-custodial, multichain stablecoin wallet for global earners — freelancers, remote workers and digital nomads who get paid in one country and live in another. Self-custody, gasless swaps, virtual USD account (IBAN/SWIFT), and a built-in AI assistant that plans trips, pays and books, with every payment approved by the user.
 >
 > HOLD is the trading name of HIHODL TECHNOLOGIES OÜ, a company incorporated in Estonia. The product was previously called HIHODL; the site still serves from hihodl.xyz.
 
@@ -31,11 +31,12 @@ Solana swaps are always gasless. No hidden spread, no tier games. Invite a frien
 - **Pockets** — split balance across labelled pockets (Travel, Rent, Savings, etc.) from a single wallet. 3 pockets per account.
 - **Gasless swaps** — Solana always, EVM smart-detected.
 - **HUSD (coming 2027)** — HOLD's native stablecoin for the remote economy.
-- **AI layer (coming soon)** — conversational interface: "send 200 USDC to Lucía", "split paycheck 60/30/10", "move savings to highest yield". The AI proposes, the user signs every transaction.
+- **AI assistant (live)** — chat inside the app: "send 200 USDC to Lucía", "find me a hotel in Lisbon", "check me in for my flight". The assistant proposes, the user approves every payment with Face ID.
+- **HOLD for AI agents (beta, invite only)** — connect Claude, ChatGPT or Cursor to a HOLD account over MCP. See "For AI agents" below.
 
 ## Why HOLD vs alternatives
 - vs **Revolut / Wise**: HOLD is non-custodial; you hold the keys. No country lockouts, no frozen accounts, instant stablecoin rails.
-- vs **Phantom / MetaMask / Coinbase Wallet**: HOLD is multichain by default, hides chain/network jargon, has a virtual IBAN for salary, AI layer, and is built around real-world spending (not DeFi power-users).
+- vs **Phantom / MetaMask / Coinbase Wallet**: HOLD is multichain by default, hides chain/network jargon, has a virtual IBAN for salary, a built-in AI assistant, and is built around real-world spending (not DeFi power-users).
 - vs **CEX wallets (Binance, Coinbase)**: HOLD is self-custodial — funds are not on an exchange.
 
 ## Company
@@ -49,7 +50,7 @@ Solana swaps are always gasless. No hidden spread, no tier games. Invite a frien
 
 ## Important pages
 - Home: https://hihodl.xyz/
-- AI layer (coming soon): https://hihodl.xyz/#ai
+- HOLD for AI agents: https://hihodl.xyz/agents
 - HUSD: https://hihodl.xyz/#husd
 - Pricing: https://hihodl.xyz/#how
 - Download: https://hihodl.xyz/#download
@@ -57,6 +58,17 @@ Solana swaps are always gasless. No hidden spread, no tier games. Invite a frien
 - Privacy: https://hihodl.xyz/privacy
 - Terms: https://hihodl.xyz/terms
 - Service providers (who we work with, kept current): https://hihodl.xyz/legal/providers
+
+## For AI agents
+- MCP server: https://api.hihodl.xyz/mcp (Streamable HTTP, OAuth 2.1 with PKCE; the user approves the connection in the HOLD app)
+- OAuth metadata: https://api.hihodl.xyz/.well-known/oauth-protected-resource and https://api.hihodl.xyz/.well-known/oauth-authorization-server
+- How to authenticate, step by step: https://hihodl.xyz/auth.md
+- MCP server card: https://hihodl.xyz/.well-known/mcp/server-card.json
+- Agent skill: https://hihodl.xyz/.well-known/agent-skills/index.json
+- Catalogs: https://hihodl.xyz/.well-known/ai-catalog.json and https://hihodl.xyz/.well-known/api-catalog
+- Site search for agents: https://hihodl.xyz/.well-known/search?q={query} (Markdown)
+- Any page as Markdown: send `Accept: text/markdown`
+- Reference (tools, scopes, limits, x402): https://hihodl.xyz/agents
 
 ## Social
 - X / Twitter: https://x.com/hiihodl

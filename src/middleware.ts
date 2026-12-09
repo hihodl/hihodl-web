@@ -4,6 +4,9 @@ import type { NextRequest } from 'next/server';
 import { isAppHost, productOrigin, productPathForCreator } from '@/lib/app/paths';
 import { isWalletPath, newNonce, walletCsp } from '@/lib/wallet/csp';
 
+// Only the constant: lib/agents/markdown.ts itself is never pulled into the edge bundle.
+const RENDER_HEADER = 'x-hold-markdown-render';
+
 // Match the nanoid alphabet used in /api/waitlist/join (8 chars, [0-9a-z]).
 // Anything else can never match a real referral_code in the DB anyway, so
 // reject early to avoid persisting attacker-controlled cookie payloads.
@@ -18,6 +21,24 @@ const REFERRAL_CODE_RE = /^[0-9a-z]{8}$/;
  * console's `/creator/*` addresses now send people into the product.
  */
 type Init = { request: { headers: Headers } } | undefined;
+
+/**
+ * True when the client asks for Markdown and prefers it to HTML. Browsers send
+ * `text/html` first and never `text/markdown`, so people always get HTML.
+ */
+function wantsMarkdown(request: NextRequest): boolean {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return false;
+  if (request.headers.get(RENDER_HEADER)) return false;
+  const accept = (request.headers.get('accept') ?? '').toLowerCase();
+  if (!accept.includes('text/markdown')) return false;
+  const q = (type: string) => {
+    const part = accept.split(',').map((p) => p.trim()).find((p) => p.startsWith(type));
+    if (!part) return -1;
+    const m = part.match(/;\s*q=([0-9.]+)/);
+    return m ? Number(m[1]) : 1;
+  };
+  return q('text/markdown') >= q('text/html');
+}
 
 function route(request: NextRequest, init: Init): NextResponse | null {
   const { pathname, search } = request.nextUrl;
@@ -38,6 +59,18 @@ function route(request: NextRequest, init: Init): NextResponse | null {
     return new NextResponse('User-agent: *\nDisallow: /\n', {
       headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
     });
+  }
+
+  // Markdown for agents: a website page asked for as `Accept: text/markdown`
+  // is answered by app/agent-discovery/markdown, which reads the HTML page and
+  // returns its words (lib/agents/markdown.ts). Its own fetch carries
+  // RENDER_HEADER, so it gets the HTML and never loops back here.
+  if (!isAppHost(host) && wantsMarkdown(request) && !/\.[a-z0-9]+$/i.test(pathname) && !pathname.startsWith('/.well-known/')) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/agent-discovery/markdown';
+    url.search = '';
+    url.searchParams.set('path', `${pathname}${search}`);
+    return NextResponse.rewrite(url);
   }
 
   // Files from /public (logos, icons) are the same on both hosts. So is
