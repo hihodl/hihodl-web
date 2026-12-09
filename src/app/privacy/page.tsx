@@ -49,7 +49,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-base sm:text-lg text-[#94a3b8ff] font-['Inter'] font-[400]">
-              Last updated: November 24, 2026
+              Last updated: December 9, 2026
             </p>
           </div>
 
@@ -315,7 +315,7 @@ export default function PrivacyPage() {
             <section className="flex flex-col gap-4">
               <h2 className="text-2xl font-[700] text-[#eaf6ffff]">14. International Data Transfers</h2>
               <p className="text-[#94a3b8ff]">
-                Your information may be transferred to and maintained on computers located outside of your state, province, country, or other governmental jurisdiction where data protection laws may differ, including by Sumsub, our cloud providers, and downstream regulated providers. Where required, such transfers are protected by appropriate safeguards, such as standard contractual clauses or an adequacy decision. By using our services, you consent to the transfer of your information to these facilities.
+                Your information may be transferred to and maintained on computers located outside of your state, province, country, or other governmental jurisdiction where data protection laws may differ, including by Sumsub, our cloud providers, engineering contractors who work for us from outside the European Economic Area, and downstream regulated providers. Where required, such transfers are protected by appropriate safeguards, such as the EU standard contractual clauses or an adequacy decision. By using our services, you consent to the transfer of your information to these facilities.
               </p>
             </section>
 
