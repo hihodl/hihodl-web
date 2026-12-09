@@ -44,6 +44,7 @@ const DISALLOW = [
   "/pay/r/",
   // Carries the token that undoes a login email change.
   "/account/undo-email",
+  "/account/stop-recovery",
 ];
 
 export const dynamic = "force-static";
