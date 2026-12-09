@@ -17,6 +17,26 @@ const nextConfig = {
   // 16-aug-2026, which was wrong: Smart Account is the Main balance earning by
   // itself and Savings is money you moved on purpose. Different products,
   // different prices, one page each.
+  // The agent discovery documents (lib/agents/discovery.ts). Rewrites run
+  // after /public, and none of these paths exist there.
+  async rewrites() {
+    const doc = (source, name) => ({ source, destination: `/agent-discovery/${name}` });
+    return [
+      doc("/.well-known/mcp/server-card.json", "mcp-server-card"),
+      doc("/.well-known/mcp.json", "mcp-server-card"),
+      doc("/.well-known/mcp/server-cards.json", "mcp-server-cards"),
+      doc("/.well-known/api-catalog", "api-catalog"),
+      doc("/.well-known/ai-catalog.json", "ai-catalog"),
+      doc("/.well-known/ard.json", "ai-catalog"),
+      doc("/.well-known/agent-skills/index.json", "agent-skills-index"),
+      doc("/.well-known/skills/index.json", "agent-skills-index"),
+      doc("/.well-known/agent-skills/hold/SKILL.md", "skill-hold"),
+      doc("/.well-known/poppy.json", "poppy"),
+      doc("/auth.md", "auth-md"),
+      doc("/.well-known/search", "search"),
+    ];
+  },
+
   async redirects() {
     return [
       { source: "/rewards", destination: "/hipoints", permanent: true },
@@ -206,6 +226,16 @@ const nextConfig = {
         headers: [
           { key: "Cache-Control", value: "public, max-age=3600" },
           { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
+      // RFC 8288 Link headers on the home page, pointing agents at what they can use.
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: '</.well-known/api-catalog>; rel="api-catalog", </agents>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"',
+          },
         ],
       },
       {
