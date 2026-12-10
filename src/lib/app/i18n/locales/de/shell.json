@@ -101,6 +101,8 @@
   "getApp.makeOnce": "Erstell sie einmal in der App. Komm dann hierher zurück und prüf nochmal.",
   "getApp.checkAgain": "Ich hab sie erstellt, nochmal prüfen",
   "getApp.goToSpaces": "Zu Spaces",
+  "getApp.phoneNotTheApp": "Das ist die Website, nicht die App",
+  "getApp.phoneSignInThere": "Die Anmeldung hier meldet dich nicht in der App an. Installiere HOLD, öffne die App und melde dich mit demselben Konto an.",
   "stores.downloadOnThe": "Laden im",
   "stores.getItOn": "Jetzt bei"
 }

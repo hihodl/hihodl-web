@@ -101,6 +101,8 @@
   "getApp.makeOnce": "Tạo ví một lần trong ứng dụng. Sau đó quay lại đây và kiểm tra lại.",
   "getApp.checkAgain": "Tôi đã tạo rồi, kiểm tra lại",
   "getApp.goToSpaces": "Đến Spaces",
+  "getApp.phoneNotTheApp": "Đây là trang web, không phải ứng dụng",
+  "getApp.phoneSignInThere": "Đăng nhập ở đây không đăng nhập vào ứng dụng. Hãy cài HOLD, mở ứng dụng và đăng nhập bằng cùng tài khoản.",
   "stores.downloadOnThe": "Tải về trên",
   "stores.getItOn": "Tải trên"
 }

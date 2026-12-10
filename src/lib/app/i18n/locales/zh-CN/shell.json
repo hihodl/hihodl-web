@@ -101,6 +101,8 @@
   "getApp.makeOnce": "请先在应用中创建一次。然后回到这里再次检查。",
   "getApp.checkAgain": "我已创建，重新检查",
   "getApp.goToSpaces": "前往 Spaces",
+  "getApp.phoneNotTheApp": "这是网站，不是应用",
+  "getApp.phoneSignInThere": "在这里登录不会让你登录应用。请安装 HOLD，打开后用同一个账户登录。",
   "stores.downloadOnThe": "下载于",
   "stores.getItOn": "立即获取"
 }

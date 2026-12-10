@@ -94,19 +94,27 @@ export function GetTheAppScreen({
               <h1 className="text-[22px] font-medium leading-tight text-text">{words.title}</h1>
               <p className="mt-2 text-body leading-relaxed text-[#CFE3EC]">{words.body}</p>
             </div>
+            {/* On a phone the only way on is the app. Signing in here again
+                and pressing a big "check again" read as a login loop (Abi
+                Tatang, 10-Dec-2026: four sign-ins in five minutes, the app
+                never installed). So it says the website does not sign you in
+                to the app, the store is the one big button, and checking
+                again is a small link. */}
             <div className="rounded-[14px] border border-white/10 bg-white/[0.04] px-4 py-3">
-              <p className="text-small font-medium text-text">{t("shell.getApp.noWebWallet")}</p>
-              <p className="mt-0.5 text-tiny text-[#9FB7C2]">{t("shell.getApp.makeOnce")}</p>
+              <p className="text-small font-medium text-text">{t(phone ? "shell.getApp.phoneNotTheApp" : "shell.getApp.noWebWallet")}</p>
+              <p className="mt-0.5 text-tiny text-[#9FB7C2]">{t(phone ? "shell.getApp.phoneSignInThere" : "shell.getApp.makeOnce")}</p>
             </div>
             <StoreButtons only={phone} />
-            <button
-              type="button"
-              onClick={onCheck}
-              disabled={checking}
-              className="inline-flex h-11 items-center justify-center rounded-[12px] bg-amber px-5 text-small font-bold text-text-on-amber transition-colors hover:bg-amber-glow disabled:opacity-60"
-            >
-              {checking ? t("shell.getApp.checking") : t("shell.getApp.checkAgain")}
-            </button>
+            {phone ? null : (
+              <button
+                type="button"
+                onClick={onCheck}
+                disabled={checking}
+                className="inline-flex h-11 items-center justify-center rounded-[12px] bg-amber px-5 text-small font-bold text-text-on-amber transition-colors hover:bg-amber-glow disabled:opacity-60"
+              >
+                {checking ? t("shell.getApp.checking") : t("shell.getApp.checkAgain")}
+              </button>
+            )}
           </>
         )}
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -114,6 +122,10 @@ export function GetTheAppScreen({
             <Link href={spacesHref} className={small}>
               {t("shell.getApp.goToSpaces")}
             </Link>
+          ) : phone && !failed ? (
+            <button type="button" onClick={onCheck} disabled={checking} className={small}>
+              {checking ? t("shell.getApp.checking") : t("shell.getApp.checkAgain")}
+            </button>
           ) : (
             <span />
           )}

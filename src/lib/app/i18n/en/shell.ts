@@ -123,6 +123,8 @@ const shell = {
   "getApp.makeOnce": "Make it once in the app. Then come back here and check again.",
   "getApp.checkAgain": "I've made it, check again",
   "getApp.goToSpaces": "Go to Spaces",
+  "getApp.phoneNotTheApp": "This is the website, not the app",
+  "getApp.phoneSignInThere": "Signing in here doesn't sign you in to the app. Install HOLD, open it, and sign in with the same account.",
   "stores.downloadOnThe": "Download on the",
   "stores.getItOn": "Get it on",
 } satisfies Record<string, string>;

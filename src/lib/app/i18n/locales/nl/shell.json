@@ -101,6 +101,8 @@
   "getApp.makeOnce": "Maak hem één keer aan in de app. Kom dan hier terug en controleer opnieuw.",
   "getApp.checkAgain": "Ik heb hem gemaakt, opnieuw controleren",
   "getApp.goToSpaces": "Naar Spaces",
+  "getApp.phoneNotTheApp": "Dit is de website, niet de app",
+  "getApp.phoneSignInThere": "Inloggen hier logt je niet in in de app. Installeer HOLD, open de app en log in met hetzelfde account.",
   "stores.downloadOnThe": "Download in de",
   "stores.getItOn": "Ontdek het op"
 }

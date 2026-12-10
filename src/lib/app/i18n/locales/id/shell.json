@@ -101,6 +101,8 @@
   "getApp.makeOnce": "Buat sekali di aplikasi. Lalu kembali ke sini dan cek lagi.",
   "getApp.checkAgain": "Sudah kubuat, cek lagi",
   "getApp.goToSpaces": "Masuk ke Spaces",
+  "getApp.phoneNotTheApp": "Ini situs web, bukan aplikasinya",
+  "getApp.phoneSignInThere": "Masuk di sini tidak membuatmu masuk ke aplikasi. Pasang HOLD, buka, lalu masuk dengan akun yang sama.",
   "stores.downloadOnThe": "Unduh di",
   "stores.getItOn": "Dapatkan di"
 }
