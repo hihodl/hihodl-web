@@ -101,6 +101,8 @@
   "getApp.makeOnce": "Iunde mara moja kwenye programu. Kisha rudi hapa na ukague tena.",
   "getApp.checkAgain": "Nimeiunda, kagua tena",
   "getApp.goToSpaces": "Nenda kwenye Spaces",
+  "getApp.phoneNotTheApp": "Hii ni tovuti, si programu",
+  "getApp.phoneSignInThere": "Kuingia hapa hakukuingizi kwenye programu. Sakinisha HOLD, ifungue, kisha ingia kwa akaunti ileile.",
   "stores.downloadOnThe": "Pakua kwenye",
   "stores.getItOn": "Ipate kwenye"
 }

@@ -101,6 +101,8 @@
   "getApp.makeOnce": "Uygulamada bir kez oluştur. Sonra buraya dön ve tekrar kontrol et.",
   "getApp.checkAgain": "Oluşturdum, tekrar kontrol et",
   "getApp.goToSpaces": "Spaces'e git",
+  "getApp.phoneNotTheApp": "Burası web sitesi, uygulama değil",
+  "getApp.phoneSignInThere": "Burada giriş yapmak seni uygulamaya giriş yaptırmaz. HOLD'u yükle, aç ve aynı hesapla giriş yap.",
   "stores.downloadOnThe": "Hemen indir",
   "stores.getItOn": "Şimdi edinin"
 }

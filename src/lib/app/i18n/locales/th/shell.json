@@ -101,6 +101,8 @@
   "getApp.makeOnce": "สร้างครั้งเดียวในแอป แล้วกลับมาที่นี่และตรวจสอบอีกครั้ง",
   "getApp.checkAgain": "สร้างแล้ว ตรวจสอบอีกครั้ง",
   "getApp.goToSpaces": "ไปที่ Spaces",
+  "getApp.phoneNotTheApp": "นี่คือเว็บไซต์ ไม่ใช่แอป",
+  "getApp.phoneSignInThere": "การลงชื่อเข้าใช้ที่นี่ไม่ได้ลงชื่อเข้าใช้ในแอป ติดตั้ง HOLD เปิดแอป แล้วลงชื่อเข้าใช้ด้วยบัญชีเดียวกัน",
   "stores.downloadOnThe": "ดาวน์โหลดบน",
   "stores.getItOn": "ดาวน์โหลดได้ที่"
 }

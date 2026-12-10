@@ -101,6 +101,8 @@
   "getApp.makeOnce": "Créez-le une fois dans l'app. Puis revenez ici et vérifiez à nouveau.",
   "getApp.checkAgain": "Je l'ai créé, vérifiez à nouveau",
   "getApp.goToSpaces": "Aller à Spaces",
+  "getApp.phoneNotTheApp": "Ceci est le site web, pas l'app",
+  "getApp.phoneSignInThere": "Vous connecter ici ne vous connecte pas à l'app. Installez HOLD, ouvrez-la et connectez-vous avec le même compte.",
   "stores.downloadOnThe": "Télécharger dans l'",
   "stores.getItOn": "Disponible sur"
 }

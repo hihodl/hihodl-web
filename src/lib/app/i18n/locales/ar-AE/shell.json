@@ -101,6 +101,8 @@
   "getApp.makeOnce": "أنشئها مرة واحدة في التطبيق. ثم عد إلى هنا وتحقّق مجدداً.",
   "getApp.checkAgain": "أنشأتها، تحقّق مجدداً",
   "getApp.goToSpaces": "انتقل إلى Spaces",
+  "getApp.phoneNotTheApp": "هذا هو الموقع، وليس التطبيق",
+  "getApp.phoneSignInThere": "تسجيل الدخول هنا لا يسجّل دخولك إلى التطبيق. ثبّت HOLD وافتحه وسجّل الدخول بالحساب نفسه.",
   "stores.downloadOnThe": "حمّله من",
   "stores.getItOn": "احصل عليه من"
 }
