@@ -125,30 +125,35 @@ const INFRASTRUCTURE: Provider[] = [
   {
     name: "Resend",
     what:
-      "Transactional email delivery, and receiving the booking emails you forward to your personal trips.hihodl.xyz address.",
+      "Transactional email delivery, and receiving the emails you forward to an older personal trips.hihodl.xyz address.",
     data:
-      "Your email address and the content of the message being sent to you. For a forwarded booking: the email and its attachments, which we read once and do not keep.",
+      "Your email address and the content of the message being sent to you. For an email you forward: the email and its attachments, handled as described in the Privacy Policy.",
+  },
+  {
+    name: "Cloudflare (Email Routing)",
+    what: "Receiving the email sent to your HOLD email address (username@hihodl.xyz) and passing it to our servers.",
+    data: "Each email sent to that address, with its attachments, while it is passed on. Cloudflare checks where it came from (SPF, DKIM and DMARC) and does not keep it.",
   },
   {
     name: "Anthropic",
     what:
-      "The AI model behind Hi, the assistant in the app, and behind reading the bookings you forward or share into a plan.",
+      "The AI model behind Hi, the assistant in the app, and behind reading the bookings, events and bills in the emails you forward and the files you share.",
     data:
-      "The messages you send Hi and the context it needs to answer. For a booking: the email, PDF or image you sent, or the message found in a Gmail or Outlook account you connected, so the trip details can be read from it. When you ask Hi about your agenda: the busy times, and event names if you turned them on, from a calendar you connected. Not used to train models.",
+      "The messages you send Hi and the context it needs to answer. For an email or file: the email that passed our first check (one that is plainly not a booking, event or bill is never sent), the PDF or image you shared, or the message found in an Outlook account you connected, so the details can be read from it. When you ask Hi about your agenda: the busy times, and event names if you turned them on, from a calendar you connected. Not used to train models.",
   },
   {
-    name: "Google (Gmail and Calendar APIs)",
+    name: "Google (Calendar API)",
     what:
-      "Only if you connect your Google account: read only access to Gmail to find your travel bookings, and the HOLD calendar in your Google Calendar, with your busy times to warn you of a clash.",
+      "Only if you connect your Google account: the HOLD calendar in your Google Calendar, with your busy times to warn you of a clash. HOLD does not request access to Gmail.",
     data:
-      "Your Google address and an access token. From Gmail we read only messages a travel bookings search returns and keep only the trip details from them. In Google Calendar we write only the HOLD calendar, read busy times around a new booking, and read event names or move an event only if you turned those on. Our use follows the Google API Services User Data Policy, including the Limited Use requirements.",
+      "Your Google address and an access token. In Google Calendar we write only the HOLD calendar, read busy times around a new booking, and read event names or move an event only if you turned those on. Our use follows the Google API Services User Data Policy, including the Limited Use requirements.",
   },
   {
     name: "Microsoft (Microsoft Graph)",
     what:
-      "Only if you connect a Microsoft account: your Outlook inbox to find your travel bookings, and the HOLD calendar in your Outlook calendar, with your busy times to warn you of a clash.",
+      "Only if you connect a Microsoft account: your Outlook inbox to find your bookings, appointments and bills, and the HOLD calendar in your Outlook calendar, with your busy times to warn you of a clash.",
     data:
-      "Your Microsoft address and an access token. We read only new inbox messages whose subject looks like a booking and keep only the trip details from them. We write only the HOLD calendar, read busy times around a new booking, and show event names or move an event only if you turned those on.",
+      "Your Microsoft address and an access token. We read only the new inbox messages a search for bookings, appointments and bills finds, and keep only the details taken from them. We write only the HOLD calendar, read busy times around a new booking, and show event names or move an event only if you turned those on.",
   },
   {
     name: "Unsplash",
@@ -224,7 +229,7 @@ export default function ProvidersLegalPage() {
               Service providers
             </h1>
             <p className="text-base sm:text-lg text-[#94a3b8ff] font-['Inter'] font-[400]">
-              Last updated: October 15, 2026
+              Last updated: December 11, 2026
             </p>
           </div>
 
