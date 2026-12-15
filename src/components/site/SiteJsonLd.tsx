@@ -53,7 +53,7 @@ const jsonLd = {
       applicationCategory: "FinanceApplication",
       url: SITE,
       description:
-        "Payments, Savings, Invest and Benefits in one non-custodial account for freelancers and remote workers. Virtual USD account with IBAN and SWIFT, username payments, on-chain savings, gasless swaps on Solana.",
+        "Payments, Savings, Invest and Benefits in one non-custodial account for freelancers and remote workers. Username payments, on-chain savings, gasless swaps on Solana.",
       downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
       offers: [
         {
@@ -66,7 +66,6 @@ const jsonLd = {
         },
       ],
       featureList: [
-        "Virtual USD account with IBAN/SWIFT",
         "Username payments (@username), with 5-second undo",
         "Savings — balance earns on-chain interest via Aave on Base and Polygon",
         "Invest — one portfolio with cost basis and profit and loss per position",
@@ -150,7 +149,7 @@ const jsonLd = {
           name: "Does HOLD require KYC?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "No KYC for basic wallet use. KYC is only required for the optional virtual USD account (IBAN/SWIFT) when receiving fiat from employers or clients.",
+            text: "No identity check to open your wallet, hold stablecoins, send them or save: the wallet is self-custodial and your keys stay on your phone. An identity check (KYC) is required for anything that touches a bank, a card or a regulated asset: buying stablecoins with a card, account details in your own name, cash-outs to a bank account and tokenized stocks. The licensed partner behind each of those runs the check.",
           },
         },
         {
@@ -158,7 +157,7 @@ const jsonLd = {
           name: "Can I receive my salary in HOLD?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Income Rails gives you a virtual USD account with IBAN and SWIFT details. Your employer or client wires USD; it lands in your wallet as stablecoins, ready to spend, swap or save.",
+            text: "You can be paid in stablecoins today: share your @username or your address. USD and EUR account details in your own name, opened with a licensed partner after an identity check, are coming soon and are not available yet.",
           },
         },
         {

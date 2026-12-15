@@ -31,7 +31,7 @@ const PRODUCTS: Product[] = [
     title: "Get paid like a local. Anywhere.",
     body: "Account details your employer recognises, and an address for everyone else. However the money was sent, it lands in the same balance within minutes.",
     points: [
-      "A USD account in your name — IBAN and SWIFT",
+      "USD account details in your name — coming soon",
       "Send to a @username instead of a 42-character address",
       "Five seconds to cancel after you hit send",
     ],

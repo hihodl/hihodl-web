@@ -114,7 +114,7 @@ export default function Home() {
               <Step
                 n={2}
                 title="Get paid your way"
-                body="Receive via virtual USD account (IBAN/SWIFT) for employers and clients, or share your stablecoin address with crypto senders. Either way it lands as stablecoins."
+                body="Share your @username or your stablecoin address and the money lands in your balance. USD and EUR account details in your own name, for employers and clients who pay by bank, are coming soon."
                 badge="Instant"
               />
               <Step
@@ -177,7 +177,7 @@ export default function Home() {
                   `First ${usd(FREE_ALLOWANCE.monthlyVolumeUsd)}/month converted: network fee on us`,
                   `Above that, ${HOLD_KEEPS.swapMarkupFreeBps / 100}% all-in · $2 minimum`,
                   "Savings and Benefits included",
-                  "One USD account with IBAN and SWIFT",
+                  "USD account details in your name (coming soon)",
                   "3 pockets · one @username",
                   "Self-custody · Face ID",
                 ]}
@@ -237,7 +237,7 @@ export default function Home() {
         <CtaStrip
           eyebrow={`The first ${usd(FREE_ALLOWANCE.monthlyVolumeUsd)} is on us. Every month.`}
           title="Stop thinking. Start moving."
-          subtitle="No setup fees. No KYC for basic use. No bank required."
+          subtitle="No setup fees. No ID check for your own wallet. No bank required."
           primary={{ label: "Get HOLD free", href: DOWNLOAD_ANCHOR }}
           tone="amber"
         />
@@ -335,7 +335,7 @@ export default function Home() {
             </div>
 
             <p className="mt-10 text-tiny text-text-faint font-mono">
-              Self-custodial. No KYC for basic use. Available worldwide.
+              Self-custodial. No ID check for the wallet; bank and card services need one.
             </p>
           </div>
         </section>
