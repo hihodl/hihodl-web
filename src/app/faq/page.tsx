@@ -7,7 +7,7 @@ import { Footer } from "@/components/site/Footer";
 export const metadata: Metadata = {
   title: "FAQ — payments, savings, investing and benefits",
   description:
-    "Frequently asked questions about HOLD: getting paid, savings and interest, investing, HiPoints and stays, custody, pricing, KYC, virtual IBAN, HUSD, and how HOLD compares to Revolut, Wise and Coinbase.",
+    "Frequently asked questions about HOLD: getting paid, savings and interest, investing, HiPoints and stays, custody, pricing, KYC, bank account details, HUSD, and how HOLD compares to Revolut, Wise and Coinbase.",
   alternates: { canonical: "/faq" },
 };
 
@@ -68,11 +68,11 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
   },
   {
     q: "Does HOLD require KYC?",
-    a: "No KYC to open the account, hold money, send, save or invest. It is only required for the optional virtual USD account (IBAN/SWIFT), because that is a regulated banking rail and the bank behind it has to know who you are.",
+    a: "No identity check to open your wallet, hold stablecoins, send them or save: the wallet is self-custodial and your keys stay on your phone. An identity check (KYC) is required for anything that touches a bank, a card or a regulated asset: buying stablecoins with a card, account details in your own name, cash-outs to a bank account and tokenized stocks. The licensed partner behind each of those runs the check.",
   },
   {
     q: "Can I receive my salary in HOLD?",
-    a: "Yes. Income Rails gives you a virtual USD account with IBAN and SWIFT details in your name. Your employer or client wires USD the ordinary way; it lands in your balance in minutes, ready to spend, save or invest.",
+    a: "You can be paid in stablecoins today: share your @username or your address. USD and EUR account details in your own name, opened with a licensed partner after an identity check, are coming soon and are not available yet.",
   },
   {
     q: "What is HUSD?",

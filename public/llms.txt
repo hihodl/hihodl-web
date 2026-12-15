@@ -1,13 +1,13 @@
 # HOLD
 
-> HOLD is a non-custodial, multichain stablecoin wallet for global earners — freelancers, remote workers and digital nomads who get paid in one country and live in another. Self-custody, gasless swaps, virtual USD account (IBAN/SWIFT), and a built-in AI assistant that plans trips, pays and books, with every payment approved by the user.
+> HOLD is a non-custodial, multichain stablecoin wallet for global earners — freelancers, remote workers and digital nomads who get paid in one country and live in another. Self-custody, gasless swaps, and a built-in AI assistant that plans trips, pays and books, with every payment approved by the user.
 >
 > HOLD is the trading name of HIHODL TECHNOLOGIES OÜ, a company incorporated in Estonia. The product was previously called HIHODL; the site still serves from hihodl.xyz.
 
 ## What it is
 - **Category**: Non-custodial mobile stablecoin wallet (iOS and Android, both live)
 - **Audience**: Freelancers, remote workers, digital nomads earning in USD/EUR and spending locally (LATAM, SEA, Africa, Eastern Europe, EU)
-- **Custody model**: Non-custodial. Keys are generated on the user's device and transactions are signed there; HOLD cannot move, spend or freeze funds. An encrypted backup of the recovery phrase is stored so a user can restore on a new device by signing in — see Section 5.1 of the Terms for what that backup does and does not mean. No KYC for basic use.
+- **Custody model**: Non-custodial. Keys are generated on the user's device and transactions are signed there; HOLD cannot move, spend or freeze funds. An encrypted backup of the recovery phrase is stored so a user can restore on a new device by signing in — see Section 5.1 of the Terms for what that backup does and does not mean. No identity check for the self-custodial wallet itself (hold, send, save). Identity verification by a licensed partner is required for card purchases, account details in the user's name, bank cash-outs and tokenized stocks.
 - **Sign-in**: Face ID / passkey. No seed phrase to write down.
 
 ## Supported chains
@@ -27,7 +27,7 @@ Solana swaps are always gasless. No hidden spread, no tier games. Invite a frien
 
 ## Core features
 - **Username payments** — send stablecoins to @username, no addresses to copy.
-- **Income Rails** — virtual USD account with IBAN/SWIFT to receive salary or client payments; lands as stablecoins.
+- **Income Rails (coming soon, not available yet)** — USD and EUR account details in the user's own name, opened with a licensed partner after an identity check, to receive salary or client payments; lands as stablecoins.
 - **Pockets** — split balance across labelled pockets (Travel, Rent, Savings, etc.) from a single wallet. 3 pockets per account.
 - **Gasless swaps** — Solana always, EVM smart-detected.
 - **HUSD (coming 2027)** — HOLD's native stablecoin for the remote economy.
@@ -36,7 +36,7 @@ Solana swaps are always gasless. No hidden spread, no tier games. Invite a frien
 
 ## Why HOLD vs alternatives
 - vs **Revolut / Wise**: HOLD is non-custodial; you hold the keys. No country lockouts, no frozen accounts, instant stablecoin rails.
-- vs **Phantom / MetaMask / Coinbase Wallet**: HOLD is multichain by default, hides chain/network jargon, has a virtual IBAN for salary, a built-in AI assistant, and is built around real-world spending (not DeFi power-users).
+- vs **Phantom / MetaMask / Coinbase Wallet**: HOLD is multichain by default, hides chain/network jargon, has a built-in AI assistant, and is built around real-world spending (not DeFi power-users).
 - vs **CEX wallets (Binance, Coinbase)**: HOLD is self-custodial — funds are not on an exchange.
 
 ## Company
