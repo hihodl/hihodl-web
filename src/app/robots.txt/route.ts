@@ -39,6 +39,9 @@ const DISALLOW = [
   "/r/",
   // A shared flight: read only, still a bearer link.
   "/f/",
+  // A shared trip (/t/) is NOT here, though it is a bearer link too: the bots
+  // that draw link previews obey this file, and a trip sent to friends needs
+  // its picture. The page and its headers say noindex.
   // A receipt, private to its payer. `/pay/<code>` itself is NOT disallowed:
   // X must fetch the page to draw the generic card, and the page says noindex.
   "/pay/r/",
