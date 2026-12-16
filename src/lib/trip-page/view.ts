@@ -17,6 +17,10 @@ export interface TripItem {
   to: string | null;
   address: string | null;
   photo: string | null;
+  /** false: an idea put on the day, nobody has booked it. Absent from an older server: booked. */
+  booked?: boolean;
+  /** An idea's page on OpenTable. */
+  bookUrl?: string | null;
   facts: Record<string, string>;
 }
 
@@ -28,6 +32,9 @@ export interface FlightLeg {
   arrivesLocal: string;
   durationMinutes: number | null;
   stops: number;
+  via?: string[];
+  originCity?: string | null;
+  destinationCity?: string | null;
   flights: string[];
 }
 
@@ -39,6 +46,11 @@ export interface FlightOption {
   back: FlightLeg | null;
   bags: { checked: number; carryOn: number };
   picked: boolean;
+  operatedBy?: string[];
+  refundable?: boolean | null;
+  recommended?: boolean;
+  /** Against the cheapest: each is there only when it is true and in its favour. */
+  why?: { more: number; direct: boolean; minutesLess: number | null; cabinBag: boolean } | null;
 }
 
 export interface StayOption {
@@ -51,6 +63,33 @@ export interface StayOption {
   amount: number;
   freeCancellation: boolean;
   picked: boolean;
+  reviewCount?: number | null;
+  perNight?: number;
+  room?: string | null;
+  centreKm?: number | null;
+  labels?: string[];
+  recommended?: boolean;
+}
+
+/** On the clock of the place: be at the airport, or the suggested flight while none is booked. */
+export interface TripStep {
+  day: string;
+  time: string;
+  step: "airport" | "fly";
+  from: string | null;
+  to: string | null;
+  landsDay: string | null;
+  landsTime: string | null;
+  flight: string | null;
+  booked: boolean;
+}
+
+export interface TripAbout {
+  country: string;
+  currency: string | null;
+  emergency: string | null;
+  docs: { kind: "schengen" | "eu" | "uk" | "passport"; url: string | null };
+  clock: { from: string | null; minutes: number } | null;
 }
 
 export interface TripWeatherDay {
@@ -77,9 +116,15 @@ export interface SharedTrip {
     people: number;
     flights: { asOf: string | null; options: FlightOption[] } | null;
     stays: { asOf: string | null; options: StayOption[] } | null;
+    summary?: { flight: number; stay: number; total: number; each: number; nights: number } | null;
+    hours?: { after: string | null; before: string | null } | null;
   } | null;
   weather?: { days: TripWeatherDay[]; credit: string } | null;
   plugs?: string[] | null;
+  steps?: TripStep[];
+  lateArrival?: string | null;
+  about?: TripAbout | null;
+  watching?: boolean;
   joinUrl?: string | null;
   expiresAt: string;
 }
@@ -98,36 +143,97 @@ export function dayOf(iso: string, tz: string): string {
   }
 }
 
+/** The local clock of an instant in its own zone: "20:05". */
+export function timeOf(iso: string, tz: string): string {
+  const at = new Date(iso);
+  try {
+    return new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
+  } catch {
+    return at.toISOString().slice(11, 16);
+  }
+}
+
+export type DayEntry = { kind: "item"; item: TripItem } | { kind: "step"; step: TripStep };
+
 export interface TripDay {
   day: string;
-  items: TripItem[];
+  entries: DayEntry[];
   weather: TripWeatherDay | null;
 }
 
-/** The trip by local day, in order. A day with only weather is not a day of the plan. */
-export function daysOf(trip: Pick<SharedTrip, "items" | "weather">): TripDay[] {
-  const by = new Map<string, TripItem[]>();
-  for (const i of trip.items) {
-    const d = dayOf(i.startsAt, i.startsTz);
-    by.set(d, [...(by.get(d) ?? []), i]);
+/** Days drawn one by one; a longer trip draws only those with something on them. */
+const DAYS_IN_FULL = 31;
+
+/** The trip by local day, in order: every day of it, the empty ones too, so nobody wonders if one was lost. */
+export function daysOf(trip: Pick<SharedTrip, "items" | "weather"> & Partial<Pick<SharedTrip, "startsOn" | "endsOn" | "steps">>): TripDay[] {
+  const by = new Map<string, Array<{ at: string; entry: DayEntry }>>();
+  const put = (day: string, at: string, entry: DayEntry) => by.set(day, [...(by.get(day) ?? []), { at, entry }]);
+  // What runs all day first, then by the clock.
+  for (const i of trip.items) put(dayOf(i.startsAt, i.startsTz), i.allDay ? "" : timeOf(i.startsAt, i.startsTz), { kind: "item", item: i });
+  for (const step of trip.steps ?? []) put(step.day, step.time, { kind: "step", step });
+  if (by.size && trip.startsOn && trip.endsOn) {
+    const first = Date.parse(`${trip.startsOn}T00:00:00Z`);
+    const days = Math.round((Date.parse(`${trip.endsOn}T00:00:00Z`) - first) / 86_400_000) + 1;
+    if (days > 0 && days <= DAYS_IN_FULL) {
+      for (let n = 0; n < days; n++) {
+        const day = new Date(first + n * 86_400_000).toISOString().slice(0, 10);
+        if (!by.has(day)) by.set(day, []);
+      }
+    }
   }
   return [...by.keys()].sort().map((day) => ({
     day,
-    // What runs all day first, then by the clock.
-    items: by.get(day)!.sort((a, b) => Number(b.allDay) - Number(a.allDay) || a.startsAt.localeCompare(b.startsAt)),
+    entries: by
+      .get(day)!
+      .sort((a, b) => a.at.localeCompare(b.at))
+      .map((e) => e.entry),
     weather: trip.weather?.days.find((w) => w.day === day) ?? null,
   }));
 }
 
+const suggested = <T extends { recommended?: boolean; picked: boolean }>(list: readonly T[] | undefined): T | null => list?.find((o) => o.recommended) ?? list?.find((o) => o.picked) ?? null;
+export const suggestedFlight = (trip: Pick<SharedTrip, "options">) => suggested(trip.options?.flights?.options);
+export const suggestedStay = (trip: Pick<SharedTrip, "options">) => suggested(trip.options?.stays?.options);
+
+/** "Madrid → Rome": from the flight booked, else the suggested one. */
+export function routeOf(trip: Pick<SharedTrip, "items" | "options">): { from: string; to: string } | null {
+  const booked = trip.items.find((i) => i.kind === "flight" && i.from && i.to);
+  if (booked) return { from: booked.from!, to: booked.to! };
+  const out = suggestedFlight(trip)?.out;
+  return out ? { from: out.originCity ?? out.origin, to: out.destinationCity ?? out.destination } : null;
+}
+
+export type NextStep =
+  | { kind: "flight"; option: FlightOption | null }
+  | { kind: "stay"; option: StayOption | null }
+  | { kind: "table"; item: TripItem }
+  | { kind: "airport"; step: TripStep };
+
+/**
+ * The one thing to do now: choose the flight, then where to stay, then book
+ * the table, then be at the airport. Null once the trip has begun and nothing
+ * is left. `today`: "2027-01-15".
+ */
+export function nextStepOf(trip: Pick<SharedTrip, "items" | "options" | "steps">, today: string): NextStep | null {
+  const open = stillOpen(trip);
+  if (open.includes("flight")) return { kind: "flight", option: suggestedFlight(trip) };
+  if (open.includes("stay")) return { kind: "stay", option: suggestedStay(trip) };
+  const table = trip.items.find((i) => i.kind === "restaurant" && i.booked === false && i.bookUrl && dayOf(i.startsAt, i.startsTz) >= today);
+  if (table) return { kind: "table", item: table };
+  const step = trip.steps?.find((x) => x.step === "airport" && x.booked && x.day >= today);
+  return step ? { kind: "airport", step } : null;
+}
+
 /** What the maker picked, then the best overall, then by price. */
 export function orderFlights(options: readonly FlightOption[]): FlightOption[] {
-  const rank = (o: FlightOption) => (o.picked ? 0 : o.labels.includes("best") ? 1 : 2);
+  const rank = (o: FlightOption) => (o.recommended || o.picked ? 0 : o.labels.includes("best") ? 1 : 2);
   return [...options].sort((a, b) => rank(a) - rank(b) || a.amount - b.amount);
 }
 
 /** What the maker picked first; the rest keep the server's order, which is best value first. */
 export function orderStays(options: readonly StayOption[]): StayOption[] {
-  return [...options].sort((a, b) => Number(b.picked) - Number(a.picked));
+  const first = (o: StayOption) => Number(o.recommended === true || o.picked);
+  return [...options].sort((a, b) => first(b) - first(a));
 }
 
 /** What nobody has picked yet, among what has options. */
