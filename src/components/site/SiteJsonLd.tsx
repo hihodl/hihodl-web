@@ -149,7 +149,7 @@ const jsonLd = {
           name: "Does HOLD require KYC?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "No identity check to open your wallet, hold stablecoins, send them or save: the wallet is self-custodial and your keys stay on your phone. An identity check (KYC) is required for anything that touches a bank, a card or a regulated asset: buying stablecoins with a card, account details in your own name, cash-outs to a bank account and tokenized stocks. The licensed partner behind each of those runs the check.",
+            text: "No identity check to open your wallet, hold stablecoins, send them or save: the wallet is self-custodial and your keys stay on your phone. An identity check (KYC) is required for buying stablecoins with a card, account details in your own name and cash-outs to a bank account. The licensed partner behind each of those runs the check.",
           },
         },
         {

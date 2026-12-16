@@ -19,7 +19,7 @@ export function IncomeRails() {
       />
       <div className="container-page py-16 md:py-20 relative">
         <p className="text-tiny uppercase tracking-wider text-text-faint text-center">
-          Plugs into the rails the world already uses
+          Stablecoins today. Bank rails coming soon.
         </p>
 
         <ul className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-px bg-[color:var(--color-hairline)] border border-[color:var(--color-hairline)] rounded-card overflow-hidden">
@@ -37,7 +37,7 @@ export function IncomeRails() {
         </ul>
 
         <p className="mt-8 text-small text-text-faint text-center max-w-xl mx-auto">
-          One balance. Receive however your client pays.
+          One balance, however your client pays.
         </p>
       </div>
     </section>

@@ -32,7 +32,7 @@ const NAV_ITEMS: NavItem[] = [
     href: "/#payments",
     menu: [
       { href: "/#payments", label: "Send & receive", blurb: "A username, not an address" },
-      { href: "/#income", label: "Income rails", blurb: "Your own USD account details" },
+      { href: "/#income", label: "Income rails", blurb: "USD account details, coming soon" },
       { href: "/smart-account", label: "Smart Account", blurb: "Main earns without you moving it" },
     ],
   },
