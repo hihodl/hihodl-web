@@ -11,7 +11,7 @@ export default async function SharedTripNotFound() {
   return (
     <Frame>
       <Note title={t("publicPages.trip.missingTitle")} body={t("publicPages.trip.missingBody")}>
-        <Link href="/" className="mt-6 text-[14px] font-bold text-white underline decoration-white/30 underline-offset-4">
+        <Link href="/" className="mt-6 text-[14px] font-bold underline decoration-[var(--chip-line)] underline-offset-4">
           {t("publicPages.goToHold")}
         </Link>
       </Note>
