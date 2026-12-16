@@ -7,7 +7,7 @@
 ## What it is
 - **Category**: Non-custodial mobile stablecoin wallet (iOS and Android, both live)
 - **Audience**: Freelancers, remote workers, digital nomads earning in USD/EUR and spending locally (LATAM, SEA, Africa, Eastern Europe, EU)
-- **Custody model**: Non-custodial. Keys are generated on the user's device and transactions are signed there; HOLD cannot move, spend or freeze funds. An encrypted backup of the recovery phrase is stored so a user can restore on a new device by signing in — see Section 5.1 of the Terms for what that backup does and does not mean. No identity check for the self-custodial wallet itself (hold, send, save). Identity verification by a licensed partner is required for card purchases, account details in the user's name, bank cash-outs and tokenized stocks.
+- **Custody model**: Non-custodial. Keys are generated on the user's device and transactions are signed there; HOLD cannot move, spend or freeze funds. An encrypted backup of the recovery phrase is stored so a user can restore on a new device by signing in — see Section 5.1 of the Terms for what that backup does and does not mean. No identity check for the self-custodial wallet itself (hold, send, save). Identity verification by a licensed partner is required for card purchases, account details in the user's name and bank cash-outs.
 - **Sign-in**: Face ID / passkey. No seed phrase to write down.
 
 ## Supported chains
