@@ -4,10 +4,13 @@ import { Refresh } from "@/app/f/[token]/Refresh";
 import { DownloadLink } from "@/components/site/DownloadLink";
 import { listText, t } from "@/lib/app/i18n";
 import {
+  DOING,
   GETTING_THERE,
-  PLACES,
+  bringOf,
   daysOf,
+  isSearching,
   nextStepOf,
+  onlyFlights,
   orderFlights,
   orderStays,
   photoAt,
@@ -21,15 +24,18 @@ import {
 
 import { OpenInHold } from "./OpenInHold";
 import { SectionNav } from "./SectionNav";
-import { AsOf, Before, Booked, CARD, CTA, CompareStays, DIM, DayItem, DayStep, Flight, Notice, OtherFlights, PLAIN, Place, QUIET, SUB, SkyIcon, Stay } from "./parts";
+import { ThemeSwitch } from "./ThemeSwitch";
+import { AsOf, Before, Booked, CARD, CTA, CompareStays, DIM, DayItem, DayStep, Flight, Notice, OtherFlights, PLAIN, Place, QUIET, SUB, Searching, SkyIcon, Stay, ToBring } from "./parts";
 import { CLOCK, SHORT_DAY, clock, clockText, dayText, degrees, fmt, money, rangeOf } from "./words";
 
 export const titleOf = (trip: SharedTrip) => trip.name || trip.place || t("publicPages.trip.untitled");
 
 /**
- * The whole trip: the photo and what to do next, what it comes to, then how
- * they get there, where they stay, each day, food and plans, before you go.
- * One column on a phone, the full width on a computer.
+ * The whole trip on one page, by sections: the photo and what to do next, the
+ * flights, where they stay, each day, where to eat, things to do, what to
+ * bring, before you go. Only those with something to show, and the bar on top
+ * goes to each. While HOLD is still looking, the section says so and the page
+ * reads itself again. One column on a phone, the full width on a computer.
  */
 export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
   const sections = sectionsOf(trip);
@@ -39,19 +45,23 @@ export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
   const next = nextStepOf(trip, new Date().toISOString().slice(0, 10));
   const nights = trip.startsOn && trip.endsOn ? Math.round((Date.parse(trip.endsOn) - Date.parse(trip.startsOn)) / 86_400_000) : 0;
   const facts = [rangeOf(trip), nights > 0 ? t("publicPages.trip.nights", { count: nights }) : null, trip.people > 1 ? t("publicPages.trip.people", { count: trip.people }) : null].filter(Boolean).join(" · ");
+  const searching = isSearching(trip, "flight") || isSearching(trip, "stay");
   const aside = !!next || !!options?.summary || !!trip.joinUrl;
 
   return (
     <>
-      <Refresh seconds={300} />
+      <Refresh seconds={searching ? 6 : 300} atLeast={searching ? 5 : undefined} />
       <main className="flex flex-1 flex-col">
-        <div className={`grid gap-3 ${aside ? "lg:grid-cols-[minmax(0,1fr)_340px]" : ""}`}>
+        <SectionNav label={t("publicPages.trip.sections")} sections={[{ id: "overview", title: t("publicPages.trip.overview") }, ...sections.map(({ id, nav, title }) => ({ id, title: nav ?? title }))]}>
+          <ThemeSwitch light={t("publicPages.trip.light")} dark={t("publicPages.trip.dark")} />
+        </SectionNav>
+        <div id="overview" className={`mt-3 grid scroll-mt-40 gap-3 ${aside ? "lg:grid-cols-[minmax(0,1fr)_340px]" : ""}`}>
           <section className={`relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[26px] p-5 pt-28 sm:min-h-[360px] sm:p-7 ${trip.cover ? "text-white" : `border border-[var(--line)] bg-[var(--card)]`}`}>
             {trip.cover ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element -- Unsplash asks for its photos to be loaded from its own address. */}
                 <img src={photoAt(trip.cover.url, 1600, 900)} alt="" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
-                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,25,41,0.05)_20%,rgba(10,25,41,0.92)_100%)]" />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(var(--veil),0.05)_20%,rgba(var(--veil),0.92)_100%)]" />
               </>
             ) : null}
             <div className="relative">
@@ -93,12 +103,10 @@ export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
           </p>
         ) : null}
 
-        {sections.length > 2 ? <SectionNav label={t("publicPages.trip.sections")} sections={sections.map(({ id, title }) => ({ id, title }))} /> : null}
-
-        {trip.items.length || options ? null : <p className={`${CARD} mt-4 px-4 py-4 text-[15px] leading-[21px] ${SUB}`}>{t("publicPages.trip.empty")}</p>}
+        {trip.items.length || options || searching ? null : <p className={`${CARD} mt-4 px-4 py-4 text-[15px] leading-[21px] ${SUB}`}>{t("publicPages.trip.empty")}</p>}
 
         {sections.map((s) => (
-          <section key={s.id} id={s.id} className="mt-7 scroll-mt-16 lg:mt-9">
+          <section key={s.id} id={s.id} className="mt-8 scroll-mt-[calc(76px+env(safe-area-inset-top))] lg:mt-10">
             <h2 className="mb-3 px-1 text-[23px] font-extrabold tracking-[-0.4px] sm:text-[26px]">{s.title}</h2>
             <div className="flex flex-col gap-2.5">{s.body}</div>
           </section>
@@ -128,18 +136,25 @@ export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
   );
 }
 
-function sectionsOf(trip: SharedTrip): Array<{ id: string; title: string; body: ReactNode }> {
+/** `nav`: its name on the bar, when the bar says it shorter. */
+type Section = { id: string; title: string; nav?: string; body: ReactNode };
+
+function sectionsOf(trip: SharedTrip): Section[] {
   const { options, madeBy } = trip;
   const days = daysOf(trip);
   const rides = trip.items.filter((i) => GETTING_THERE.has(i.kind));
   const stays = trip.items.filter((i) => i.kind === "stay");
-  const places = trip.items.filter((i) => PLACES.has(i.kind));
+  const eat = trip.items.filter((i) => i.kind === "restaurant");
+  const doing = trip.items.filter((i) => DOING.has(i.kind));
+  const bring = bringOf(trip);
+  const findingFlights = isSearching(trip, "flight") && !options?.flights;
+  const findingStays = isSearching(trip, "stay") && !options?.stays;
   const prices = options ? { currency: options.currency, people: options.people } : { currency: "EUR", people: 1 };
-  const out: Array<{ id: string; title: string; body: ReactNode }> = [];
+  const out: Section[] = [];
   const late = trip.lateArrival ? <Notice icon="moon">{t("publicPages.trip.late", { time: clockText(trip.lateArrival) })}</Notice> : null;
-  const hasStay = stays.length > 0 || !!options?.stays;
+  const hasStay = stays.length > 0 || !!options?.stays || findingStays;
 
-  if (rides.length || options?.flights) {
+  if (rides.length || options?.flights || findingFlights) {
     const [first, ...rest] = orderFlights(options?.flights?.options ?? []);
     const { after, before } = options?.hours ?? { after: null, before: null };
     const hours =
@@ -152,7 +167,7 @@ function sectionsOf(trip: SharedTrip): Array<{ id: string; title: string; body: 
             : null;
     out.push({
       id: "getting-there",
-      title: t("publicPages.trip.gettingThere"),
+      title: t(onlyFlights(trip) ? "publicPages.trip.flights" : "publicPages.trip.gettingThere"),
       body: (
         <>
           {rides.map((i, n) => (
@@ -167,6 +182,7 @@ function sectionsOf(trip: SharedTrip): Array<{ id: string; title: string; body: 
               <AsOf at={options?.flights?.asOf ?? null} />
             </>
           ) : null}
+          {findingFlights ? <Searching>{t("publicPages.trip.findFlights")}</Searching> : null}
           {hasStay ? null : late}
         </>
       ),
@@ -177,6 +193,7 @@ function sectionsOf(trip: SharedTrip): Array<{ id: string; title: string; body: 
     out.push({
       id: "stay",
       title: t("publicPages.trip.stay"),
+      nav: t("publicPages.trip.lodging"),
       body: (
         <>
           {late}
@@ -197,6 +214,7 @@ function sectionsOf(trip: SharedTrip): Array<{ id: string; title: string; body: 
               <AsOf at={options?.stays?.asOf ?? null} />
             </>
           ) : null}
+          {findingStays ? <Searching>{t("publicPages.trip.findStays")}</Searching> : null}
         </>
       ),
     });
@@ -229,19 +247,24 @@ function sectionsOf(trip: SharedTrip): Array<{ id: string; title: string; body: 
       ),
     });
   }
-  if (places.length) {
+  for (const [id, title, list] of [
+    ["eat", t("publicPages.trip.eat"), eat],
+    ["doing", t("publicPages.trip.doing"), doing],
+  ] as const) {
+    if (!list.length) continue;
     out.push({
-      id: "places",
-      title: t("publicPages.trip.places"),
+      id,
+      title,
       body: (
-        <div className={`grid items-start gap-2.5 ${places.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
-          {places.map((i, n) => (
+        <div className={`grid items-start gap-2.5 ${list.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
+          {list.map((i, n) => (
             <Place key={n} item={i} />
           ))}
         </div>
       ),
     });
   }
+  if (bring.length) out.push({ id: "bring", title: t("publicPages.trip.bring"), body: <ToBring what={bring} /> });
   out.push({ id: "before", title: t("publicPages.trip.before"), body: <Before trip={trip} /> });
   return out;
 }
@@ -266,7 +289,7 @@ function Next({ step, currency, token }: { step: NextStep; currency: string; tok
     const i = step.item;
     lines = [i.title, fmt(new Date(i.startsAt), { ...SHORT_DAY, timeZone: i.startsTz }), i.allDay ? null : clock(i.startsAt, i.startsTz)];
     go = (
-      <a href={i.bookUrl ?? "#places"} target="_blank" rel="noreferrer noopener" className={CTA}>
+      <a href={i.bookUrl ?? "#eat"} target="_blank" rel="noreferrer noopener" className={CTA}>
         {t("publicPages.trip.bookTable")}
       </a>
     );

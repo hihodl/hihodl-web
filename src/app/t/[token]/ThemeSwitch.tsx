@@ -31,7 +31,7 @@ export function ThemeSwitch({ light, dark }: { light: string; dark: string }) {
       type="button"
       onClick={flip}
       aria-label={theme === "light" ? dark : light}
-      className="-me-2 flex h-11 w-11 items-center justify-center rounded-full text-[color:var(--sub)] transition-transform duration-150 hover:text-[color:var(--ink)] active:scale-[0.94]"
+      className="flex h-11 w-11 items-center justify-center rounded-full text-[color:var(--sub)] transition-transform duration-150 hover:text-[color:var(--ink)] active:scale-[0.94]"
     >
       <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         {theme === "light" ? (

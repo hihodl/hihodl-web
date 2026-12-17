@@ -7,6 +7,7 @@ import {
   mapUrl,
   skyOf,
   wallClock,
+  type Bring,
   type FlightLeg,
   type FlightOption,
   type SharedTrip,
@@ -53,6 +54,54 @@ export function Notice({ icon, children }: { icon: "moon" | "clock" | "bell"; ch
       </svg>
       <span>{children}</span>
     </p>
+  );
+}
+
+/** A part of the trip still being looked for. The page reads itself again, and what is found takes its place. */
+export function Searching({ children }: { children: ReactNode }) {
+  return (
+    <div role="status" className={`${CARD} flex min-h-[84px] items-center gap-3 px-4 py-4 text-[15px] font-bold`}>
+      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--ink)] motion-safe:animate-pulse" />
+      {children}
+    </div>
+  );
+}
+
+const BRING_WORD = {
+  document: "publicPages.trip.bringDocument",
+  adapter: "publicPages.trip.bringAdapter",
+  coat: "publicPages.trip.bringCoat",
+  layers: "publicPages.trip.bringLayers",
+  light: "publicPages.trip.bringLight",
+  sun: "publicPages.trip.bringSun",
+  umbrella: "publicPages.trip.bringUmbrella",
+  shoes: "publicPages.trip.bringShoes",
+} as const satisfies Record<Bring, string>;
+
+const BRING_DRAWING: Record<Bring, string> = {
+  document: "M6 3.5h12v17H6zM12 8a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM9 16.5h6",
+  adapter: "M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4",
+  coat: "M9 3.5 5 6 3.5 14h3V20.5h11V14h3L19 6l-4-2.5-3 4zM12 7.5v13",
+  layers: "M9 4 3.5 7.5 5.5 12l2-1v9h9v-9l2 1 2-4.5L15 4a3 3 0 0 1-6 0z",
+  light: "M8.5 4 4 7l2 3.5 1.5-.8V20h9V9.7l1.5.8L20 7l-4.5-3a3.5 3.5 0 0 1-7 0z",
+  sun: "M3 10h18M4 10c0 4 1.5 6 4 6s3.5-2 4-4c.5 2 1.5 4 4 4s4-2 4-6",
+  umbrella: "M3.5 12a8.5 8.5 0 0 1 17 0zM12 3.5V2.5M12 12v6.5a2 2 0 0 0 4 0",
+  shoes: "M3.5 7v9.5h17V14c0-1.5-1-2.3-2.5-2.7L13.5 10 11 7c-2 1.5-5 1.5-7.5 0zM3.5 14h17",
+};
+
+/** The same list for everyone going. What one person packs is theirs, in the app. */
+export function ToBring({ what }: { what: readonly Bring[] }) {
+  return (
+    <ul className={`${CARD} grid gap-x-6 px-4 py-1.5 sm:grid-cols-2 lg:grid-cols-3`}>
+      {what.map((b) => (
+        <li key={b} className="flex min-h-[48px] items-center gap-3 py-2 text-[15px] font-bold leading-[20px]">
+          <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 text-[color:var(--sub)]">
+            <path d={BRING_DRAWING[b]} />
+          </svg>
+          {t(BRING_WORD[b])}
+        </li>
+      ))}
+    </ul>
   );
 }
 
