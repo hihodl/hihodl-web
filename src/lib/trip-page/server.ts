@@ -2,7 +2,7 @@
 import { API_BASE } from "@/lib/ad-space/config";
 import { upstreamHeaders } from "@/lib/ad-space/server";
 
-import type { SharedTrip } from "./view";
+import type { SharedTrip, StayOption } from "./view";
 
 /**
  * Reading a trip somebody shared, on the server, for /t/<token>. The backend
@@ -32,5 +32,37 @@ export async function getSharedTrip(token: string, from: Headers | null): Promis
     return data?.access === "hold" ? { kind: "hold_only" } : { kind: "unreachable" };
   } catch {
     return { kind: "unreachable" };
+  }
+}
+
+/** One hotel still to choose on a trip's page, whole (backend trips/trip-page/page-stay.ts). */
+export interface StayDetail {
+  stay: StayOption;
+  currency: string;
+  people: number;
+  address: string | null;
+  about: string | null;
+  photos: string[];
+  facilities: string[];
+  checkIn: string | null;
+  checkOut: string | null;
+  nearby: Array<{ name: string; km: number }>;
+  guestsSay: { pros: string[]; cons: string[]; scores: Array<{ name: string; rating: number }> };
+  rooms: Array<{ name: string; sizeM2: number | null; beds: string | null; sleeps: number | null; highlights: string[]; photo: string | null }>;
+}
+
+export const STAY_REF_RE = /^s_[0-9a-f]{16}$/;
+
+/** Null for a hotel that is booked, gone, or a link that does not work: the same 404 for all. */
+export async function getTripStay(token: string, ref: string, from: Headers | null): Promise<StayDetail | null | "unreachable"> {
+  if (!TRIP_PAGE_TOKEN_RE.test(token) || !STAY_REF_RE.test(ref)) return null;
+  try {
+    const res = await fetch(`${API_BASE}/trip-pages/${encodeURIComponent(token)}/stays/${ref}`, { headers: upstreamHeaders(from), cache: "no-store", signal: AbortSignal.timeout(10_000) });
+    if (res.status === 404 || res.status === 400) return null;
+    if (!res.ok) return "unreachable";
+    const stay = ((await res.json()) as { data?: { stay?: StayDetail } })?.data?.stay;
+    return stay && Array.isArray(stay.photos) ? stay : "unreachable";
+  } catch {
+    return "unreachable";
   }
 }

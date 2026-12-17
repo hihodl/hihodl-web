@@ -7,7 +7,9 @@ import {
   DOING,
   GETTING_THERE,
   bringOf,
+  dayRouteUrl,
   daysOf,
+  ideasOf,
   isSearching,
   nextStepOf,
   onlyFlights,
@@ -25,7 +27,8 @@ import {
 import { OpenInHold } from "./OpenInHold";
 import { SectionNav } from "./SectionNav";
 import { ThemeSwitch } from "./ThemeSwitch";
-import { AsOf, Before, Booked, CARD, CTA, CompareStays, DIM, DayItem, DayStep, Flight, Notice, OtherFlights, PLAIN, Place, QUIET, SUB, Searching, SkyIcon, Stay, ToBring } from "./parts";
+import { AsOf, Before, Booked, CARD, CTA, CompareStays, DIM, DayItem, DayStep, Flight, Idea, Notice, OtherFlights, PLAIN, Place, QUIET, SUB, Searching, SkyIcon, Stay, ToBring } from "./parts";
+import { VoteBoard } from "./Votes";
 import { CLOCK, SHORT_DAY, clock, clockText, dayText, degrees, fmt, money, rangeOf } from "./words";
 
 export const titleOf = (trip: SharedTrip) => trip.name || trip.place || t("publicPages.trip.untitled");
@@ -38,7 +41,7 @@ export const titleOf = (trip: SharedTrip) => trip.name || trip.place || t("publi
  * reads itself again. One column on a phone, the full width on a computer.
  */
 export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
-  const sections = sectionsOf(trip);
+  const sections = sectionsOf(trip, token);
   const { options } = trip;
   const open = stillOpen(trip);
   const route = routeOf(trip);
@@ -48,8 +51,13 @@ export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
   const searching = isSearching(trip, "flight") || isSearching(trip, "stay");
   const aside = !!next || !!options?.summary || !!trip.joinUrl;
 
+  const counts = Array.from({ length: 41 }, (_, n) => t("publicPages.trip.votes", { count: n }));
   return (
-    <>
+    <VoteBoard
+      token={token}
+      initial={trip.votes ?? { open: false, of: {}, mine: [] }}
+      words={{ vote: t("publicPages.trip.vote"), voted: t("publicPages.trip.voted"), askName: t("publicPages.trip.voteName"), nameHint: t("publicPages.trip.voteNameHint"), send: t("publicPages.trip.vote"), failed: t("publicPages.trip.voteFailed"), counts }}
+    >
       <Refresh seconds={searching ? 6 : 300} atLeast={searching ? 5 : undefined} />
       <main className="flex flex-1 flex-col">
         <SectionNav label={t("publicPages.trip.sections")} sections={[{ id: "overview", title: t("publicPages.trip.overview") }, ...sections.map(({ id, nav, title }) => ({ id, title: nav ?? title }))]}>
@@ -132,14 +140,14 @@ export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
           </p>
         </footer>
       </main>
-    </>
+    </VoteBoard>
   );
 }
 
 /** `nav`: its name on the bar, when the bar says it shorter. */
 type Section = { id: string; title: string; nav?: string; body: ReactNode };
 
-function sectionsOf(trip: SharedTrip): Section[] {
+function sectionsOf(trip: SharedTrip, token: string): Section[] {
   const { options, madeBy } = trip;
   const days = daysOf(trip);
   const rides = trip.items.filter((i) => GETTING_THERE.has(i.kind));
@@ -147,6 +155,8 @@ function sectionsOf(trip: SharedTrip): Section[] {
   const eat = trip.items.filter((i) => i.kind === "restaurant");
   const doing = trip.items.filter((i) => DOING.has(i.kind));
   const bring = bringOf(trip);
+  const also = Array.isArray(trip.bringAlso) ? trip.bringAlso : [];
+  const hotel = (o: { ref?: string }) => (o.ref ? `/t/${token}/stay/${o.ref}` : null);
   const findingFlights = isSearching(trip, "flight") && !options?.flights;
   const findingStays = isSearching(trip, "stay") && !options?.stays;
   const prices = options ? { currency: options.currency, people: options.people } : { currency: "EUR", people: 1 };
@@ -202,11 +212,11 @@ function sectionsOf(trip: SharedTrip): Section[] {
           ))}
           {first ? (
             <>
-              <Stay option={first} madeBy={madeBy} lead {...prices} />
+              <Stay option={first} madeBy={madeBy} lead href={hotel(first)} {...prices} />
               {rest.length ? (
                 <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                   {rest.map((o, n) => (
-                    <Stay key={n} option={o} madeBy={madeBy} {...prices} />
+                    <Stay key={n} option={o} madeBy={madeBy} href={hotel(o)} {...prices} />
                   ))}
                 </div>
               ) : null}
@@ -237,34 +247,56 @@ function sectionsOf(trip: SharedTrip): Section[] {
                 ) : null}
               </div>
               {d.entries.length ? (
-                <ul className="mt-1.5">{d.entries.map((e, n) => (e.kind === "item" ? <DayItem key={n} item={e.item} /> : <DayStep key={n} step={e.step} />))}</ul>
+                <>
+                  <ul className="mt-1.5">{d.entries.map((e, n) => (e.kind === "item" ? <DayItem key={n} item={e.item} /> : <DayStep key={n} step={e.step} />))}</ul>
+                  {dayRouteUrl(d.entries) ? (
+                    <a href={dayRouteUrl(d.entries)!} target="_blank" rel="noreferrer noopener" className={`mt-2.5 inline-block ${QUIET}`}>
+                      {t("publicPages.trip.dayRoute")}
+                    </a>
+                  ) : null}
+                </>
               ) : (
                 <p className={`mt-1 text-[14.5px] ${SUB}`}>{t("publicPages.trip.freeDay")}</p>
               )}
             </div>
           ))}
+          {trip.waysCredit ? <p className={`px-1 text-[12px] lg:col-span-full ${DIM}`}>{t("publicPages.trip.waysCredit", { name: trip.waysCredit })}</p> : null}
         </div>
       ),
     });
   }
-  for (const [id, title, list] of [
-    ["eat", t("publicPages.trip.eat"), eat],
-    ["doing", t("publicPages.trip.doing"), doing],
+  for (const [id, title, list, ideas] of [
+    ["eat", t("publicPages.trip.eat"), eat, ideasOf(trip, "eat")],
+    ["doing", t("publicPages.trip.doing"), doing, ideasOf(trip, "do")],
   ] as const) {
-    if (!list.length) continue;
+    if (!list.length && !ideas.length) continue;
     out.push({
       id,
       title,
       body: (
-        <div className={`grid items-start gap-2.5 ${list.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
-          {list.map((i, n) => (
-            <Place key={n} item={i} />
-          ))}
-        </div>
+        <>
+          {list.length ? (
+            <div className={`grid items-start gap-2.5 ${list.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
+              {list.map((i, n) => (
+                <Place key={n} item={i} />
+              ))}
+            </div>
+          ) : null}
+          {ideas.length ? (
+            <>
+              <p className={`px-1 ${list.length ? "mt-3" : ""} text-[14.5px] font-bold ${SUB}`}>{t("publicPages.trip.toPick")}</p>
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {ideas.map((i) => (
+                  <Idea key={i.ref} idea={i} />
+                ))}
+              </div>
+            </>
+          ) : null}
+        </>
       ),
     });
   }
-  if (bring.length) out.push({ id: "bring", title: t("publicPages.trip.bring"), body: <ToBring what={bring} /> });
+  if (bring.length || also.length) out.push({ id: "bring", title: t("publicPages.trip.bring"), body: <ToBring what={bring} also={also} /> });
   out.push({ id: "before", title: t("publicPages.trip.before"), body: <Before trip={trip} /> });
   return out;
 }

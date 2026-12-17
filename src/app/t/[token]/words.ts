@@ -32,6 +32,7 @@ export function rangeOf(trip: Pick<SharedTrip, "startsOn" | "endsOn">): string |
 export function span(minutes: number | null): string | null {
   if (!minutes || minutes < 1) return null;
   const h = Math.floor(minutes / 60);
+  if (h > 0 && minutes % 60 === 0) return new Intl.NumberFormat(currentIntl(), { style: "unit", unit: "hour", unitDisplay: "short" }).format(h);
   return h > 0 ? t("publicPages.flight.hoursMinutes", { h, m: minutes % 60 }) : t("publicPages.flight.minutes", { m: minutes });
 }
 /** "1 h", "30 min", "5 h 30 min": a clock difference is nearly always whole hours. */
