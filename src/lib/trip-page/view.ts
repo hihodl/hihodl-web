@@ -101,6 +101,10 @@ export interface TripWeatherDay {
   usual: boolean;
 }
 
+/** What to take, from the weather and the plan. The server's own words for it; one this page does not know is not drawn. */
+export const BRING = ["document", "adapter", "coat", "layers", "light", "sun", "umbrella", "shoes"] as const;
+export type Bring = (typeof BRING)[number];
+
 export interface SharedTrip {
   access: "link" | "hold";
   name: string | null;
@@ -126,12 +130,22 @@ export interface SharedTrip {
   about?: TripAbout | null;
   watching?: boolean;
   joinUrl?: string | null;
+  /** The photo's tone, "#9f705d". Absent from an older server. */
+  tint?: string | null;
+  /** What is being looked for right now. */
+  searching?: string[];
+  bring?: string[];
   expiresAt: string;
 }
 
 /** How somebody gets there, whatever it rides on. */
 export const GETTING_THERE: ReadonlySet<PageKind> = new Set<PageKind>(["flight", "train", "ferry", "cruise", "car"]);
-export const PLACES: ReadonlySet<PageKind> = new Set<PageKind>(["restaurant", "activity", "tour", "event", "concert"]);
+export const DOING: ReadonlySet<PageKind> = new Set<PageKind>(["activity", "tour", "event", "concert"]);
+
+export const isSearching = (trip: Pick<SharedTrip, "searching">, what: "flight" | "stay") => Array.isArray(trip.searching) && trip.searching.includes(what);
+export const bringOf = (trip: Pick<SharedTrip, "bring">): Bring[] => (Array.isArray(trip.bring) ? BRING.filter((b) => trip.bring!.includes(b)) : []);
+/** Only flights on it, so the section says "Flights"; a train or a car makes it how they get there. */
+export const onlyFlights = (trip: Pick<SharedTrip, "items">) => trip.items.every((i) => i.kind === "flight" || !GETTING_THERE.has(i.kind));
 
 /** The local day of an instant in its own zone: "2027-01-15". */
 export function dayOf(iso: string, tz: string): string {

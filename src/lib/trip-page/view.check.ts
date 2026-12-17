@@ -1,5 +1,6 @@
 /** npx sucrase-node src/lib/trip-page/view.check.ts */
-import { nextStepOf, orderStays, routeOf, timeOf, type StayOption, type TripStep, dayOf, daysLater, daysOf, mapUrl, orderFlights, photoAt, skyOf, stillOpen, wallClock, type FlightOption, type TripItem } from "./view";
+import { contrast, groundOf } from "./tint";
+import { bringOf, isSearching, nextStepOf, onlyFlights, orderStays, routeOf, timeOf, type StayOption, type TripStep, dayOf, daysLater, daysOf, mapUrl, orderFlights, photoAt, skyOf, stillOpen, wallClock, type FlightOption, type TripItem } from "./view";
 
 let fails = 0;
 function eq(name: string, a: unknown, b: unknown) {
@@ -56,6 +57,16 @@ eq("next: the flight, then the place, then the table, then the airport", [
   next({ items: [], options: null, steps: [step({ booked: false }), step({})] }),
   next({ items: [], options: null, steps: [step({})] }, "2027-01-16"),
 ], ["flight", "stay", "table", "airport", null]);
+eq("what to bring, in order, without what this page does not know", bringOf({ bring: ["shoes", "sword", "coat"] }), ["coat", "shoes"]);
+eq("an older server: nothing to bring, nothing being looked for", [bringOf({}), isSearching({}, "flight")], [[], false]);
+eq("flights until there is a train", [onlyFlights({ items: [item({ kind: "flight" }), item({})] }), onlyFlights({ items: [item({ kind: "train" })] })], [true, false]);
+eq("no tone: HOLD's blue", [null, undefined, "red", "#fff", "#808080", '#9f705d;}body{x:y'].map((x) => groundOf(x)), [null, null, null, null, null, null]);
+const hues = ["#9f705d", "#d8c020", "#20c040", "#2040d8", "#c02090", "#67bbe8", "#3a2a20", "#f5e6c8"];
+const faint = hues.flatMap((x) => {
+  const g = groundOf(x)!;
+  return (["dark", "light"] as const).flatMap((m) => (["top", "middle", "ground"] as const).flatMap((on) => (["ink", "sub", "dim"] as const).filter((w) => contrast(g[m][w], g[m][on]) < 4.5).map((w) => `${x} ${m} ${w}/${on} ${contrast(g[m][w], g[m][on]).toFixed(2)}`)));
+});
+eq("every word reads over every photo's tone (4.5:1)", faint, []);
 eq("a booked table is nothing to do", next({ items: [item({ booked: true, bookUrl: null })], options: null }), null);
 
 if (fails) process.exit(1);
