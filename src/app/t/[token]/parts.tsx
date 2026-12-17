@@ -13,9 +13,13 @@ import {
   type SharedTrip,
   type Sky,
   type StayOption,
+  type TripIdea,
   type TripItem,
   type TripStep,
+  type TripWay,
 } from "@/lib/trip-page/view";
+
+import { Vote } from "./Votes";
 
 import { CLOCK, SHORT_DAY, clock, clockText, currencyName, dayText, decimal, degrees, fmt, kilometres, money, offsetText, span } from "./words";
 
@@ -90,9 +94,19 @@ const BRING_DRAWING: Record<Bring, string> = {
 };
 
 /** The same list for everyone going. What one person packs is theirs, in the app. */
-export function ToBring({ what }: { what: readonly Bring[] }) {
+export function ToBring({ what, also = [] }: { what: readonly Bring[]; also?: readonly string[] }) {
   return (
     <ul className={`${CARD} grid gap-x-6 px-4 py-1.5 sm:grid-cols-2 lg:grid-cols-3`}>
+      {also.map((label, n) => (
+        <li key={`a${n}`} className="flex min-h-[48px] items-center gap-3 py-2 text-[15px] font-bold leading-[20px]" dir="auto">
+          <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 text-[color:var(--sub)]">
+            <circle cx="9" cy="8" r="3" />
+            <circle cx="16.5" cy="9" r="2.5" />
+            <path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.3c.6-.2 1.3-.3 2-.3 2.3 0 4 1.5 4.5 4" />
+          </svg>
+          {label}
+        </li>
+      ))}
       {what.map((b) => (
         <li key={b} className="flex min-h-[48px] items-center gap-3 py-2 text-[15px] font-bold leading-[20px]">
           <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 text-[color:var(--sub)]">
@@ -263,6 +277,7 @@ export function Flight({ option: o, currency, people, madeBy }: { option: Flight
       </div>
       <p className={`mt-3 text-[13.5px] ${SUB}`}>{facts}</p>
       {why ? <p className="mt-2 text-[14.5px] font-bold leading-[20px]">{why}</p> : null}
+      <Vote refOf={o.ref} />
     </article>
   );
 }
@@ -300,6 +315,7 @@ export function OtherFlights({ options, currency, people, madeBy }: { options: F
                   <span className="block text-[15px] font-extrabold">{airlineOf(o)}</span>
                   {o.operatedBy?.length ? <span className={`block text-[13px] ${SUB}`}>{t("publicPages.trip.operatedBy", { name: listText(o.operatedBy) })}</span> : null}
                   {flightLabels(o).length ? <span className={`block text-[13px] font-bold ${SUB}`}>{flightLabels(o).join(" · ")}</span> : null}
+                  <Vote refOf={o.ref} />
                 </td>
                 {[o.out, ...(back ? [o.back] : [])].map((l, k) => (
                   <td key={k} className={TD}>
@@ -334,7 +350,7 @@ function ratingText(o: StayOption): string | null {
 }
 
 /** `lead`: the one suggested, with its photo beside it on a wide screen. */
-export function Stay({ option: o, currency, people, madeBy, lead = false }: { option: StayOption; madeBy: string | null; lead?: boolean } & Money) {
+export function Stay({ option: o, currency, people, madeBy, lead = false, href = null }: { option: StayOption; madeBy: string | null; lead?: boolean; href?: string | null } & Money) {
   const chips = [o.labels?.includes("cheapest") ? t("publicPages.trip.cheapest") : null, o.labels?.includes("top_rated") ? t("publicPages.trip.topRated") : null].filter((c): c is string => !!c);
   const where = [o.area, o.centreKm != null ? t("publicPages.trip.fromCentre", { distance: kilometres(o.centreKm) }) : null].filter(Boolean).join(" · ");
   const stars = o.stars ? "★".repeat(Math.min(5, Math.round(o.stars))) : null;
@@ -377,6 +393,12 @@ export function Stay({ option: o, currency, people, madeBy, lead = false }: { op
           </p>
           {people > 1 ? <p className={`text-[13.5px] font-bold tabular-nums ${SUB}`}>{t("publicPages.trip.each", { amount: money(o.amount / people, currency) })}</p> : null}
         </div>
+        {href ? (
+          <a href={href} className={`mt-3 self-start ${QUIET}`}>
+            {t("publicPages.trip.seeHotel")}
+          </a>
+        ) : null}
+        <Vote refOf={o.ref} />
       </div>
     </article>
   );
@@ -421,9 +443,26 @@ export function CompareStays({ options, currency }: { options: StayOption[]; cur
 
 // ── days ────────────────────────────────────────────────────────────────────
 
+/** "12 min walk from where you stay", between two rows of a day. */
+export function wayText(w: TripWay): string {
+  const how = t(w.mode === "walk" ? "publicPages.trip.wayWalk" : w.mode === "transit" ? "publicPages.trip.wayTransit" : "publicPages.trip.wayCar", { time: span(w.minutes) ?? "" });
+  return w.from === "stay" ? t("publicPages.trip.wayFromStay", { way: how }) : how;
+}
+
+function Way({ way }: { way: TripWay }) {
+  return (
+    <li className={`flex items-center gap-3 py-1 text-[13px] font-bold ${SUB}`}>
+      <span className="flex w-[70px] shrink-0 justify-center" aria-hidden>
+        <span className="h-4 border-s border-dashed border-[var(--chip-line)]" />
+      </span>
+      <span className="tabular-nums">{wayText(way)}</span>
+    </li>
+  );
+}
+
 function Row({ time, title, line, chip }: { time: string; title: string; line: string | null; chip?: string | null }) {
   return (
-    <li className="flex gap-3 border-t border-[var(--hair)] py-3 first:border-t-0 last:pb-0.5">
+    <li className="flex gap-3 border-t border-[var(--hair)] py-3 first:border-t-0 last:pb-0.5 [li+&]:border-t-0">
       <span className={`w-[70px] shrink-0 pt-px text-[13.5px] font-bold tabular-nums ${SUB}`}>{time}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-bold leading-[20px]" dir="auto">
@@ -442,7 +481,15 @@ function Row({ time, title, line, chip }: { time: string; title: string; line: s
 
 export function DayItem({ item: i }: { item: TripItem }) {
   const line = [lineOf(i), dietText(i)].filter(Boolean).join(" · ") || null;
-  return <Row time={i.allDay ? t("publicPages.trip.allDay") : clock(i.startsAt, i.startsTz)} title={i.title} line={line} chip={i.booked === false ? t("publicPages.trip.idea") : null} />;
+  const row = <Row time={i.allDay ? t("publicPages.trip.allDay") : clock(i.startsAt, i.startsTz)} title={i.title} line={line} chip={i.booked === false ? t("publicPages.trip.idea") : null} />;
+  return i.way ? (
+    <>
+      <Way way={i.way} />
+      {row}
+    </>
+  ) : (
+    row
+  );
 }
 
 export function DayStep({ step: s }: { step: TripStep }) {
@@ -499,6 +546,62 @@ export function Place({ item: i }: { item: TripItem }) {
             ) : null}
           </p>
         ) : null}
+      </div>
+    </article>
+  );
+}
+
+/** A place still to choose: its photo, what it is, and a vote. Choosing it happens in HOLD. */
+export function Idea({ idea: i }: { idea: TripIdea }) {
+  const facts = [
+    i.rating ? `★ ${decimal(i.rating)}${i.reviews ? ` (${new Intl.NumberFormat(currentIntl()).format(i.reviews)})` : ""}` : null,
+    i.cuisine,
+    i.priceBand,
+    i.from ? t("publicPages.trip.fromPrice", { amount: money(i.from.amount, i.from.currency) }) : null,
+    span(i.minutes),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const diet = i.diet && DIETS[i.diet] ? t(`publicPages.trip.${DIETS[i.diet]}` as "publicPages.trip.dietVegan") : null;
+  const map = mapUrl(i);
+  return (
+    <article className={`${CARD} flex flex-col overflow-hidden`}>
+      {i.photo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- a supplier's photo, any host.
+        <img src={i.photo} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-[150px] w-full bg-[var(--chip)] object-cover" />
+      ) : null}
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className={TITLE} dir="auto">
+          {i.title}
+        </h3>
+        {facts ? <p className={`mt-1 text-[13.5px] font-bold tabular-nums ${SUB}`}>{facts}</p> : null}
+        {i.address ? (
+          <p className={`mt-0.5 text-[13.5px] leading-[19px] ${SUB}`} dir="auto">
+            {i.address}
+          </p>
+        ) : null}
+        {diet ? (
+          <p className="mt-1.5 text-[13.5px] leading-[19px]">
+            <b>{diet}.</b> <span className={SUB}>{t("publicPages.trip.dietNote")}</span>
+          </p>
+        ) : null}
+        {i.bookUrl || map ? (
+          <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+            {i.bookUrl ? (
+              <a href={i.bookUrl} target="_blank" rel="noreferrer noopener" className={QUIET}>
+                {t("publicPages.trip.seeOnOpenTable")}
+              </a>
+            ) : null}
+            {map ? (
+              <a href={map} target="_blank" rel="noreferrer noopener" className={QUIET}>
+                {t("publicPages.trip.openMap")}
+              </a>
+            ) : null}
+          </p>
+        ) : null}
+        <div className="mt-auto">
+          <Vote refOf={i.ref} />
+        </div>
       </div>
     </article>
   );

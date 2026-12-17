@@ -1,6 +1,6 @@
 /** npx sucrase-node src/lib/trip-page/view.check.ts */
 import { contrast, groundOf } from "./tint";
-import { bringOf, isSearching, nextStepOf, onlyFlights, orderStays, routeOf, timeOf, type StayOption, type TripStep, dayOf, daysLater, daysOf, mapUrl, orderFlights, photoAt, skyOf, stillOpen, wallClock, type FlightOption, type TripItem } from "./view";
+import { NAME_RE, dayRouteUrl, ideasOf, votesOpen, bringOf, isSearching, nextStepOf, onlyFlights, orderStays, routeOf, timeOf, type StayOption, type TripStep, dayOf, daysLater, daysOf, mapUrl, orderFlights, photoAt, skyOf, stillOpen, wallClock, type FlightOption, type TripItem } from "./view";
 
 let fails = 0;
 function eq(name: string, a: unknown, b: unknown) {
@@ -68,6 +68,15 @@ const faint = hues.flatMap((x) => {
 });
 eq("every word reads over every photo's tone (4.5:1)", faint, []);
 eq("a booked table is nothing to do", next({ items: [item({ booked: true, bookUrl: null })], options: null }), null);
+
+const stop = (title: string, address: string | null, way: TripItem["way"] = null) => ({ kind: "item" as const, item: item({ title, address, way }) });
+eq("a day's route: only stops with an address, walking when every way is a walk", [
+  dayRouteUrl([stop("Museum", "Via A 1")]),
+  dayRouteUrl([stop("Museum", "Via A 1"), stop("Hotel", null), stop("Lunch", "Via B 2", { from: "stop", mode: "walk", minutes: 8 })])?.includes("travelmode=walking"),
+  dayRouteUrl([stop("Museum", "Via A 1"), stop("Lunch", "Via B 2", { from: "stop", mode: "transit", minutes: 20 })])?.includes("travelmode=transit"),
+], [null, true, true]);
+eq("names: letters only", ["Laura", "José María", "O'Neil", "李雷", "a@b", "http://x", "Laura!", "x".repeat(25)].map((n) => NAME_RE.test(n)), [true, true, true, true, false, false, false, false]);
+eq("an older server: no ideas, no votes", [ideasOf({}, "eat"), votesOpen({})], [[], false]);
 
 if (fails) process.exit(1);
 console.log("all good");

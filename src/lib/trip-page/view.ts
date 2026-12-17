@@ -22,6 +22,38 @@ export interface TripItem {
   /** An idea's page on OpenTable. */
   bookUrl?: string | null;
   facts: Record<string, string>;
+  /** How long to get here from the stop before it that day, or from where they sleep. */
+  way?: TripWay | null;
+}
+
+export interface TripWay {
+  from: "stay" | "stop";
+  mode: "walk" | "transit" | "car";
+  minutes: number;
+}
+
+/** A place to eat or a thing to do still to choose. */
+export interface TripIdea {
+  ref: string;
+  kind: "eat" | "do";
+  title: string;
+  photo: string | null;
+  rating: number | null;
+  reviews: number | null;
+  cuisine: string | null;
+  priceBand: string | null;
+  from: { amount: number; currency: string } | null;
+  minutes: number | null;
+  address: string | null;
+  bookUrl: string | null;
+  diet: string | null;
+}
+
+/** Who prefers what, by first name. `open` from three people on. */
+export interface TripVotes {
+  open: boolean;
+  of: Record<string, { count: number; names: string[] }>;
+  mine: string[];
 }
 
 export interface FlightLeg {
@@ -39,6 +71,8 @@ export interface FlightLeg {
 }
 
 export interface FlightOption {
+  /** What names it on this page. Absent from an older server: no vote. */
+  ref?: string;
   airline: string | null;
   amount: number;
   labels: string[];
@@ -54,6 +88,7 @@ export interface FlightOption {
 }
 
 export interface StayOption {
+  ref?: string;
   name: string;
   area: string | null;
   photo: string | null;
@@ -135,6 +170,11 @@ export interface SharedTrip {
   /** What is being looked for right now. */
   searching?: string[];
   bring?: string[];
+  /** What somebody in the trip added for everyone, in their words. */
+  bringAlso?: string[];
+  ideas?: TripIdea[];
+  votes?: TripVotes;
+  waysCredit?: string | null;
   expiresAt: string;
 }
 
@@ -294,6 +334,27 @@ export function photoAt(url: string, w: number, h: number): string {
   } catch {
     return url;
   }
+}
+
+export const ideasOf = (trip: Pick<SharedTrip, "ideas">, kind: TripIdea["kind"]): TripIdea[] => (Array.isArray(trip.ideas) ? trip.ideas.filter((i) => i.kind === kind) : []);
+export const votesOpen = (trip: Pick<SharedTrip, "votes">) => trip.votes?.open === true;
+
+/** A first name as the backend takes it: letters, a space, an apostrophe or a dash, 24 at most. */
+export const NAME_RE = /^[\p{L}\p{M}](?:[\p{L}\p{M}'’-]| (?=[\p{L}\p{M}])){0,23}$/u;
+
+/**
+ * The day's stops on a map, in order, as a route: only those with an address
+ * (never where they sleep, which the page does not have). Walking when every
+ * way between them is a walk. Null for fewer than two.
+ */
+export function dayRouteUrl(entries: readonly DayEntry[]): string | null {
+  const stops = entries.flatMap((e) => (e.kind === "item" && e.item.address && !e.item.allDay ? [e.item] : []));
+  if (stops.length < 2 || stops.length > 10) return null;
+  const at = (i: TripItem) => `${i.title}, ${i.address}`;
+  const q = new URLSearchParams({ api: "1", origin: at(stops[0]), destination: at(stops[stops.length - 1]) });
+  if (stops.length > 2) q.set("waypoints", stops.slice(1, -1).map(at).join("|"));
+  q.set("travelmode", stops.slice(1).every((s) => s.way?.mode === "walk") ? "walking" : "transit");
+  return `https://www.google.com/maps/dir/?${q}`;
 }
 
 /** An item's place on a map, by its address and name. */
