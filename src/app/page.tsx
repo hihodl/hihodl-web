@@ -13,7 +13,7 @@ import { WhyFree } from "@/components/site/WhyFree";
 import { NotifyMeForm } from "@/components/site/NotifyMeForm";
 import { CtaLink } from "@/components/site/DownloadLink";
 import { APP_STORE_URL, DOWNLOAD_ANCHOR, PLAY_STORE_URL } from "@/lib/appLinks";
-import { FREE_ALLOWANCE, HOLD_KEEPS, usd } from "@/lib/rates.config";
+import { HOLD_KEEPS } from "@/lib/rates.config";
 
 export default function Home() {
   return (
@@ -70,7 +70,7 @@ export default function Home() {
 
         {/* ─── 3.5 · Mid-page CTA bridge ────────────────────────── */}
         <CtaStrip
-          eyebrow="50,000+ global earners already on HOLD"
+          eyebrow="Self-custodial. Your keys stay on your phone."
           title="Try it before reading another word."
           subtitle="On App Store and Google Play. Set up in 30 seconds."
           primary={{ label: "Download free", href: DOWNLOAD_ANCHOR }}
@@ -174,8 +174,9 @@ export default function Home() {
                 price="$0"
                 priceSub="forever"
                 features={[
-                  `First ${usd(FREE_ALLOWANCE.monthlyVolumeUsd)}/month converted: network fee on us`,
-                  `Above that, ${HOLD_KEEPS.swapMarkupFreeBps / 100}% all-in · $2 minimum`,
+                  "Free to send to a person",
+                  "Free to convert USD and EUR, and dollar to dollar",
+                  `Crypto trades: ${HOLD_KEEPS.swapMarkupFreeBps / 100}% from the first dollar`,
                   "Savings and Benefits included",
                   "USD account details in your name (coming soon)",
                   "3 pockets · one @username",
@@ -235,7 +236,7 @@ export default function Home() {
 
         {/* ─── 5.5 · Mid-page CTA after pricing ─────────────────── */}
         <CtaStrip
-          eyebrow={`The first ${usd(FREE_ALLOWANCE.monthlyVolumeUsd)} is on us. Every month.`}
+          eyebrow="Sending to a person is free. Every time."
           title="Stop thinking. Start moving."
           subtitle="No setup fees. No ID check for your own wallet. No bank required."
           primary={{ label: "Get HOLD free", href: DOWNLOAD_ANCHOR }}
@@ -272,19 +273,13 @@ export default function Home() {
           <SectionHairline tone="blue" />
           <div className="container-page section relative">
             <div className="max-w-2xl mx-auto text-center">
-              {/* 50K live counter */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-pill border border-[color:var(--color-hairline-strong)] bg-white/[0.04]">
-                <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
-                <span className="text-small text-text font-mono">
-                  <span className="font-medium">50,127</span>
-                  <span className="text-text-muted"> global earners on the list</span>
-                </span>
-              </div>
-
-              <h2 className="mt-8 font-display text-h2 md:text-h1 font-light text-text">
-                50,000 already joined.
+              {/* REMOVED 2026-12-18: a hardcoded waitlist counter and a "this many
+                  already joined" headline. We have no true number. Never put a
+                  count here that is not read from real data. */}
+              <h2 className="font-display text-h2 md:text-h1 font-light text-text">
+                A dollar built for two countries.
                 <br />
-                <span className="text-text-muted">Be next.</span>
+                <span className="text-text-muted">Get it first.</span>
               </h2>
               <p className="mt-8 text-lead text-text-muted">
                 We&rsquo;re building HUSD — the first stablecoin designed for people

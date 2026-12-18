@@ -56,7 +56,7 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
   },
   {
     q: "How much does HOLD cost?",
-    a: "Free is $0/month. On the first $500 you convert each month we cover the network fee for you, up to $0.10 per conversion — if the network is congested and the real cost is higher, you pay only the excess. Above $500/month, 0.50% all-in on the excess. There is a $2 minimum conversion. Savings and Benefits are included.",
+    a: "HOLD is free to download. Sending to a person is free. Converting USD and EUR is free, and so is moving dollar to dollar (USDC, USDT and more). Crypto trades cost 0.50% from the first dollar, shown before you confirm. There is no HOLD fee on flight tickets. Savings and Benefits are included.",
   },
   {
     q: "What chains does HOLD support?",

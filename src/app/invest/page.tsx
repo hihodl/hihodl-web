@@ -4,7 +4,7 @@ import Link from "next/link";
 import { TopNav } from "@/components/site/TopNav";
 import { Footer } from "@/components/site/Footer";
 import { SectionHairline } from "@/components/site/SectionHairline";
-import { FREE_ALLOWANCE, HOLD_KEEPS, RATE_DISCLAIMER, usd } from "@/lib/rates.config";
+import { HOLD_KEEPS, RATE_DISCLAIMER } from "@/lib/rates.config";
 
 /**
  * /invest — the portfolio, and what it costs to change one thing into another.
@@ -68,7 +68,6 @@ const FAQ = [
 ];
 
 export default function InvestPage() {
-  const { monthlyVolumeUsd, networkFeeCeilingUsd } = FREE_ALLOWANCE;
   const freeMarkupPct = HOLD_KEEPS.swapMarkupFreeBps / 100;
 
   return (
@@ -136,7 +135,7 @@ export default function InvestPage() {
           <div className="container-page section relative">
             <div className="max-w-2xl">
               <h2 className="font-display text-h2 font-light text-text">
-                What a conversion costs
+                What a trade costs
               </h2>
               <p className="mt-6 text-body text-text-muted leading-relaxed">
                 Opening a position, closing one, or moving back into dollars all do the
@@ -149,9 +148,9 @@ export default function InvestPage() {
             <div className="mt-14 max-w-xl">
               <PriceCard
                 plan="Free"
-                headline={`First ${usd(monthlyVolumeUsd)} a month`}
-                body={`We pay the network fee on your behalf, up to ${usd(networkFeeCeilingUsd)} a conversion. If the network is busy and the real cost is higher than that, you pay only the difference — never the whole thing.`}
-                foot={`Above ${usd(monthlyVolumeUsd)} in a calendar month: ${freeMarkupPct}% all-in on the excess, not on the whole amount. ${usd(2)} minimum conversion.`}
+                headline={`${freeMarkupPct}% a trade`}
+                body="Charged from the first dollar you trade. No minimum, no monthly allowance, no account fee."
+                foot="Moving between dollar tokens (USDC, USDT and more) is not a trade and costs nothing. Neither does converting USD and EUR."
               />
             </div>
 
@@ -188,7 +187,7 @@ export default function InvestPage() {
               </h2>
               <div className="mt-8 space-y-6 text-body text-text-muted leading-relaxed">
                 <p>
-                  On conversions, and only above the free allowance above. We take nothing
+                  On trades, at the rate above, from the first dollar. We take nothing
                   for holding a position, nothing for the portfolio itself, and nothing
                   from the price movement either way — if what you hold doubles, all of it
                   is yours.

@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-import { FREE_ALLOWANCE, usd } from "@/lib/rates.config";
+import { FREE_MOVES, HOLD_KEEPS } from "@/lib/rates.config";
 
 /**
  * The three mechanics, AFTER the four products.
@@ -260,31 +258,22 @@ function SmartPaymentsVisual() {
 }
 
 /* ─────────────────────────────────────────────────────────────
- * 4 · Gasless swap
- * Visual: Counter showing $X of $1,000 free monthly cap
+ * 4 · Free moves
+ * Visual: the three moves that cost nothing, as a static list.
+ *
+ * Was a free monthly allowance with a live meter. That allowance
+ * was removed from the backend on 2026-08-30; never bring it back. Rows come
+ * from FREE_MOVES and the trade rate from HOLD_KEEPS in rates.config.
  * ───────────────────────────────────────────────────────────── */
 
 function GaslessSwapCard() {
-  const [used, setUsed] = useState(214);
-  useEffect(() => {
-    const id = setInterval(() => {
-      setUsed((u) => {
-        if (u >= 498) return 214;
-        return u + 4;
-      });
-    }, 200);
-    return () => clearInterval(id);
-  }, []);
-
-  const pct = Math.min(100, (used / 500) * 100);
-
   return (
     <Card
       accent="amber"
-      eyebrow={`The first ${usd(FREE_ALLOWANCE.monthlyVolumeUsd)} is on us`}
+      eyebrow="Free to send"
       title="Moving your money costs you nothing."
-      body={`Every network charges a fee to move money across it. We pay it for you on the first ${usd(FREE_ALLOWANCE.monthlyVolumeUsd)} you convert each month, up to ${usd(FREE_ALLOWANCE.networkFeeCeilingUsd)} a time — you do not need to hold anything to cover it, and there is nothing to top up.`}
-      proof="Powered by Jupiter. Above the cap: real network cost + 0.50%, shown as one combined Network fee. No hidden spread."
+      body="Pay someone by @username and the network fee is on us. You do not need to hold anything to cover it, and there is nothing to top up. Converting USD and EUR is free too."
+      proof={`Crypto trades cost ${HOLD_KEEPS.swapMarkupFreeBps / 100}% from the first dollar, shown before you confirm. No hidden spread.`}
       visual={
         <div className="absolute inset-0 flex flex-col items-center justify-center px-8">
           {/* Subtle warm wash, never blinding */}
@@ -296,25 +285,17 @@ function GaslessSwapCard() {
             }}
             aria-hidden
           />
-          <div className="relative w-full">
-            <div className="flex items-baseline justify-between mb-3">
-              <span className="text-tiny uppercase tracking-wider text-text-faint">Free this month</span>
-              <span className="font-mono text-tiny text-text-faint">resets in 12d</span>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-h2 font-light text-amber font-mono tabular-nums">
-                ${used}
-              </span>
-              <span className="text-text-faint">of</span>
-              <span className="font-mono text-text-muted">$500</span>
-            </div>
-            <div className="mt-4 h-1 bg-white/[0.06] rounded-full overflow-hidden">
-              <div
-                className="h-full bg-amber rounded-full transition-all duration-180 ease-out-soft"
-                style={{ width: `${pct}%` }}
-              />
-            </div>
-          </div>
+          <ul className="relative w-full space-y-3">
+            {FREE_MOVES.map((move) => (
+              <li
+                key={move}
+                className="flex items-baseline justify-between gap-4 border-b border-white/[0.06] pb-3"
+              >
+                <span className="text-small text-text-muted">{move}</span>
+                <span className="font-mono text-small text-amber">Free</span>
+              </li>
+            ))}
+          </ul>
         </div>
       }
     />

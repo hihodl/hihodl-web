@@ -1,4 +1,4 @@
-import { FREE_ALLOWANCE, HOLD_KEEPS, usd } from "@/lib/rates.config";
+import { HOLD_KEEPS } from "@/lib/rates.config";
 
 /**
  * WhyFree — kills the "what's the catch" objection.
@@ -31,9 +31,9 @@ export function WhyFree() {
             The honest version
           </p>
           <h2 className="mt-6 font-display text-h2 md:text-h1 font-light text-text leading-tight">
-            Why the first {usd(FREE_ALLOWANCE.monthlyVolumeUsd)}
+            Why sending money
             <br />
-            <span className="text-text-muted">every month is free.</span>
+            <span className="text-text-muted">to a person is free.</span>
           </h2>
           <p className="mt-8 text-lead text-text-muted">
             Free isn&rsquo;t a trick. It&rsquo;s a different business model. We make
@@ -44,8 +44,8 @@ export function WhyFree() {
         <ol className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-px bg-[color:var(--color-hairline)] border border-[color:var(--color-hairline)] rounded-card overflow-hidden">
           <Reason
             n="01"
-            title="A small fee above the free allowance"
-            body={`Move more than ${usd(FREE_ALLOWANCE.monthlyVolumeUsd)} in a month and what you convert above that carries ${HOLD_KEEPS.swapMarkupFreeBps / 100}% all-in, shown before you tap. The people who move the most pay for the network fees we cover for everyone else.`}
+            title="A small fee on crypto trades"
+            body={`Buy or sell crypto and we charge ${HOLD_KEEPS.swapMarkupFreeBps / 100}% from the first dollar, shown before you tap. Sending to a person, converting USD and EUR, and moving dollar to dollar stay free.`}
           />
           <Reason
             n="02"

@@ -52,7 +52,7 @@ const SCENES: Scene[] = [
     timeLabel: "midday",
     eyebrow: "09:32",
     title: "Move it. Pay nothing.",
-    body: "Two taps to change one currency into another, at the rate you were shown. The first $500 you move each month is on us.",
+    body: "Two taps to change dollars into euros, at the rate you were shown. Converting USD and EUR is free.",
     src: "/screens/screen-exchange.png",
   },
   {

@@ -5,14 +5,16 @@ import { TopNav } from "@/components/site/TopNav";
 import { Footer } from "@/components/site/Footer";
 import { SectionHairline } from "@/components/site/SectionHairline";
 import { DocHeader, DocStep, DocLimit, DocAnswer, DocNext } from "@/components/site/Doc";
-import { FREE_ALLOWANCE, usd } from "@/lib/rates.config";
 
 /**
  * /how-it-works/fees — who pays the network fee, and when that stops being us.
  *
  * Sourced from the code:
- *   backend swap-fees.service.ts       NETWORK_FEE_SPONSOR_CAP_USD, FREE_MONTHLY_CAP_USD
- *                                      → both now live in FREE_ALLOWANCE
+ *   backend swap-fees.service.ts       NETWORK_FEE_SPONSOR_CAP_USD (what we absorb
+ *                                      per conversion). FREE_MONTHLY_CAP_USD, the
+ *                                      free monthly allowance, was removed
+ *                                      2026-08-30; never say it again. The per
+ *                                      conversion figure is deliberately not quoted.
  *   backend gasless-routing.service    the routing rule this page discloses:
  *                                      enough native balance → YOU pay the gas
  *                                      from it; not enough → we sponsor
@@ -33,18 +35,18 @@ import { FREE_ALLOWANCE, usd } from "@/lib/rates.config";
 export const metadata: Metadata = {
   title: "Who pays the network fee",
   description:
-    "Every movement on these networks costs a small fee paid to the network itself. HOLD covers it on the first $500 of conversions a month, up to $0.10 each. Exactly how that works and exactly when you pay.",
+    "Every movement on these networks costs a small fee paid to the network itself. When you send to a person, HOLD pays it. Exactly how that works and exactly when you pay.",
   alternates: { canonical: "/how-it-works/fees" },
 };
 
 const FAQ = [
   {
     q: "Is sending money to someone free?",
-    a: "Sending dollars to another person costs you nothing from us, and on the fast networks the network's own fee is a fraction of a cent that we absorb without thinking about it. The allowance on this page exists for conversions, which are the operations heavy enough to be worth counting.",
+    a: "Yes. Sending to a person carries no HOLD fee, and we pay the network's fee for you. You do not need to hold anything to cover it.",
   },
   {
-    q: "What happens on the first of the month?",
-    a: "The counter resets. It runs on calendar months, not a rolling window, and it counts the value you converted rather than the number of times you did it. Nothing carries over and nothing is lost — the allowance is not a balance you are spending down.",
+    q: "Is converting free?",
+    a: "Converting USD and EUR is free, and so is moving dollar to dollar (USDC, USDT and more). Buying or selling crypto is a trade, and a trade carries a HOLD fee. It is written on the Invest page and shown before you confirm.",
   },
   {
     q: "How will I know if I am about to be charged?",
@@ -70,7 +72,7 @@ export default function FeesPage() {
           eyebrow="How HOLD works"
           title="Somebody has to pay"
           sub="the network. Usually it is us."
-          lead={`Every movement on a public network carries a small fee that goes to the network itself — not to us, and not to anyone we could ask for a discount. Most apps pass it to you and call it gas. We cover it on the first ${usd(FREE_ALLOWANCE.monthlyVolumeUsd)} of conversions each month, up to ${usd(FREE_ALLOWANCE.networkFeeCeilingUsd)} on any single one.`}
+          lead={`Every movement on a public network carries a small fee that goes to the network itself — not to us, and not to anyone we could ask for a discount. Most apps pass it to you and call it gas. When you send to a person, we pay it. On a conversion we cover the usual cost, and the app shows you anything left before you confirm.`}
         />
 
         {/* ─── The mechanics ──────────────────────────────────────── */}
@@ -115,22 +117,18 @@ export default function FeesPage() {
           <div className="container-page section relative">
             <div className="max-w-2xl">
               <h2 className="font-display text-h2 font-light text-text">
-                The three times you pay it yourself
+                The two times you pay it yourself
               </h2>
               <p className="mt-6 text-body text-text-muted leading-relaxed">
-                Told plainly, because an allowance whose edges are vague is a bill you did not
+                Told plainly, because a cost whose edges are vague is a bill you did not
                 agree to.
               </p>
             </div>
 
             <div className="mt-14 max-w-3xl flex flex-col gap-5">
               <Case
-                title={`Past ${usd(FREE_ALLOWANCE.monthlyVolumeUsd)} of conversions in a month`}
-                body="Beyond that, the network's fee is yours. It is not a penalty and it is not a different rate — it is the same few cents, now paid by you instead of by us. The counter resets on the first."
-              />
-              <Case
-                title={`On a single fee above ${usd(FREE_ALLOWANCE.networkFeeCeilingUsd)}`}
-                body={`We cover up to ${usd(FREE_ALLOWANCE.networkFeeCeilingUsd)} per conversion and you pay only the excess — not the whole fee. On the fast networks this effectively never happens. On Ethereum at a busy hour it can, and the app shows you the number before you confirm.`}
+                title="When a conversion's network fee runs high"
+                body="We cover the usual cost of a conversion. If the network asks for more than that, you pay only the excess, not the whole fee. On the fast networks this effectively never happens. On Ethereum at a busy hour it can, and the app shows you the number before you confirm."
               />
               <Case
                 title="When you already hold the network's own token"
@@ -158,14 +156,14 @@ export default function FeesPage() {
             </div>
 
             <div className="mt-12 max-w-3xl flex flex-wrap gap-3">
-              <Chip href="/invest" label="What converting costs" />
+              <Chip href="/invest" label="What a crypto trade costs" />
               <Chip href="/savings" label="What Savings costs" />
               <Chip href="/smart-account" label="What Smart Account costs" />
               <Chip href="/hipoints" label="How HiPoints work" />
             </div>
 
             <div className="mt-16 max-w-3xl">
-              <DocLimit title="The allowance is a policy, not a promise.">
+              <DocLimit title="What we cover is a policy, not a promise.">
                 <p>
                   We can change what we cover, and if these networks became dramatically more
                   expensive we would have to. What we will not do is change it quietly: the

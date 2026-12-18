@@ -230,29 +230,12 @@ export function Hero() {
               </Link>
             </div>
 
-            {/* Social proof line */}
-            <div className="mt-8 flex items-center gap-3 text-small text-text-muted">
-              <div className="flex -space-x-2">
-                {[0,1,2,3].map((i) => (
-                  <div
-                    key={i}
-                    className="w-6 h-6 rounded-full border border-abyss"
-                    style={{
-                      background: [
-                        "linear-gradient(135deg,#7295B5,#4F7090)",
-                        "linear-gradient(135deg,#FFD234,#FFB703)",
-                        "linear-gradient(135deg,#5B7CFF,#2A3866)",
-                        "linear-gradient(135deg,#B87D00,#FFB703)",
-                      ][i],
-                    }}
-                  />
-                ))}
-              </div>
-              <span>
-                <span className="font-mono text-text font-medium">50,000+</span>{" "}
-                global earners already on HOLD
-              </span>
-            </div>
+            {/* Trust line. Was an invented user count with a fake avatar strip,
+                removed 2026-12-18: no true number exists.
+                Never put a user count here that is not read from real data. */}
+            <p className="mt-8 text-small text-text-muted">
+              Self-custodial. Your keys stay on your phone.
+            </p>
           </div>
 
           {/* RIGHT — animated payment globe with floating glass cards */}
