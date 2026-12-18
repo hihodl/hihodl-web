@@ -144,7 +144,7 @@ function OpenContent() {
             lineHeight: "18px",
           }}
         >
-          HOLD · The wallet for the remote economy
+          HOLD · Money, finally social.
         </p>
       </div>
     </main>

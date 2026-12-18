@@ -30,7 +30,7 @@ const jsonLd = {
       url: SITE,
       logo: `${SITE}/icon-512.png`,
       description:
-        "Non-custodial multichain stablecoin wallet for global earners and remote workers.",
+        "Money, finally social. A dollar account with AI assistants that pay, split and plan with your friends. Self-custodial: the keys stay on your phone.",
       sameAs: [
         "https://x.com/hiihodl",
         "https://www.linkedin.com/company/hihodl",
@@ -48,12 +48,12 @@ const jsonLd = {
     {
       "@type": "SoftwareApplication",
       "@id": `${SITE}/#app`,
-      name: "HOLD — Stablecoin Wallet",
+      name: "HOLD",
       operatingSystem: "iOS, Android",
       applicationCategory: "FinanceApplication",
       url: SITE,
       description:
-        "Payments, Savings, Invest and Benefits in one non-custodial account for freelancers and remote workers. Username payments, on-chain savings, gasless swaps on Solana.",
+        "A dollar account with AI assistants that pay, split and plan with your friends. Payments, Savings, Invest and Benefits in one non-custodial account. Username payments, on-chain savings, gasless swaps on Solana.",
       downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
       offers: [
         {

@@ -119,7 +119,7 @@ export function OneDayJourney() {
             {/* LEFT — title + scrubbing copy */}
             <div className="lg:col-span-5 xl:col-span-4">
               <p className="text-tiny uppercase tracking-wider text-moonlight">
-                A day · Earn globally · Live locally
+                A day · Money, finally social
               </p>
               <h2 className="mt-3 lg:mt-6 font-display text-h3 md:text-h2 lg:text-h1 font-light text-text leading-tight">
                 One scroll.

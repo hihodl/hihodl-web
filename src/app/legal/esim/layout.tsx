@@ -7,7 +7,7 @@ import type { Metadata } from "next";
  * is why it was serving the site-wide default title. That matters more here than
  * on a normal legal page: this URL is linked from the eSIM checkout inside the
  * app, so it is opened by someone mid-purchase who wants to know who they are
- * buying from, and the tab said "Earn globally, live locally".
+ * buying from, and the tab showed the site-wide slogan.
  */
 
 const OG_URL = "https://hihodl.xyz/banner-social.png";
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: OG_URL,
         width: 1200,
         height: 630,
-        alt: "HOLD — Earn globally, live locally",
+        alt: "HOLD — Money, finally social.",
         type: "image/png",
       },
     ],

@@ -1,12 +1,12 @@
 # HOLD
 
-> HOLD is a non-custodial, multichain stablecoin wallet for global earners — freelancers, remote workers and digital nomads who get paid in one country and live in another. Self-custody, gasless swaps, and a built-in AI assistant that plans trips, pays and books, with every payment approved by the user.
+> HOLD — Money, finally social. A dollar account with AI assistants that pay, split and plan with your friends. Send to a @username, split and get paid back with pay links, and ask the assistant to plan a trip and pay for it; the user approves every payment. Non-custodial: the keys stay on the user's phone.
 >
 > HOLD is the trading name of HIHODL TECHNOLOGIES OÜ, a company incorporated in Estonia. The product was previously called HIHODL; the site still serves from hihodl.xyz.
 
 ## What it is
 - **Category**: Non-custodial mobile stablecoin wallet (iOS and Android, both live)
-- **Audience**: Freelancers, remote workers, digital nomads earning in USD/EUR and spending locally (LATAM, SEA, Africa, Eastern Europe, EU)
+- **Audience**: People who pay, split and travel with friends and want their money in dollars, with the keys on their own phone
 - **Custody model**: Non-custodial. Keys are generated on the user's device and transactions are signed there; HOLD cannot move, spend or freeze funds. An encrypted backup of the recovery phrase is stored so a user can restore on a new device by signing in — see Section 5.1 of the Terms for what that backup does and does not mean. No identity check for the self-custodial wallet itself (hold, send, save). Identity verification by a licensed partner is required for card purchases, account details in the user's name and bank cash-outs.
 - **Sign-in**: Face ID / passkey. No seed phrase to write down.
 
@@ -19,18 +19,20 @@
 ## Pricing
 One plan, free.
 
-| Plan | Price | Network fee covered on | After that | Min swap |
-|------|-------|------------------------|------------|----------|
-| Free | $0 | first $500 converted each month | 0.50% all-in on the excess | $2 |
+- Sending to a person: free
+- Converting USD and EUR: free
+- Dollar to dollar (USDC, USDT and more): free
+- Crypto trades: 0.50% from the first dollar, shown before the user confirms
+- No HOLD fee on flight tickets
 
-Solana swaps are always gasless. No hidden spread, no tier games. Invite a friend: when they complete a stay of $100 or more, or invest $100 in Savings and keep it there for 30 days, within 90 days, you get 2,500 HiPoints and they get 1,000, up to 10 rewarded invites (https://hihodl.xyz/legal/referral-terms).
+Solana swaps are always gasless. Invite a friend: when they complete a stay of $100 or more, or invest $100 in Savings and keep it there for 30 days, within 90 days, you get 2,500 HiPoints and they get 1,000, up to 10 rewarded invites (https://hihodl.xyz/legal/referral-terms).
 
 ## Core features
 - **Username payments** — send stablecoins to @username, no addresses to copy.
 - **Income Rails (coming soon, not available yet)** — USD and EUR account details in the user's own name, opened with a licensed partner after an identity check, to receive salary or client payments; lands as stablecoins.
 - **Pockets** — split balance across labelled pockets (Travel, Rent, Savings, etc.) from a single wallet. 3 pockets per account.
 - **Gasless swaps** — Solana always, EVM smart-detected.
-- **HUSD (coming 2027)** — HOLD's native stablecoin for the remote economy.
+- **HUSD (coming 2027)** — HOLD's native stablecoin.
 - **AI assistant (live)** — chat inside the app: "send 200 USDC to Lucía", "find me a hotel in Lisbon", "check me in for my flight". The assistant proposes, the user approves every payment with Face ID.
 - **HOLD for AI agents (beta, invite only)** — connect Claude, ChatGPT or Cursor to a HOLD account over MCP. See "For AI agents" below.
 
@@ -45,7 +47,7 @@ Solana swaps are always gasless. No hidden spread, no tier games. Invite a frien
 - **HQ**: Remote-first, EU-based legal entity
 - **Team**: Product/design (Alex Lopez), CTO, engineering team
 - **Stack**: React Native + Expo (mobile), Supabase + Node backend, Solana + EVM
-- **Status**: Live on both the App Store (iOS) and Google Play (Android). 50,000+ users on waitlist
+- **Status**: Live on both the App Store (iOS) and Google Play (Android)
 - **Hackathon**: Submitted to Solana Colosseum Frontier (May 2026)
 
 ## Important pages
@@ -81,7 +83,9 @@ Solana swaps are always gasless. No hidden spread, no tier games. Invite a frien
 - Support: support@hihodl.xyz
 
 ## Tagline
-"The Cursor of stablecoins. Talk to your money." — HOLD is becoming the first AI-native stablecoin wallet.
+"Money, finally social."
+
+A dollar account with AI assistants that pay, split and plan with your friends.
 
 ## Positioning
-A global wallet for the remote economy. Earn anywhere → spend, save and move money anywhere. Not a LATAM-only wallet, not a DeFi power-user wallet — built for anyone whose income and spending live on different continents.
+Money between friends, without the chasing: pay by @username, get paid back with splits and pay links, ask the assistant and it does it (you confirm), and the money stays yours (self-custodial). Not a DeFi power-user wallet.
