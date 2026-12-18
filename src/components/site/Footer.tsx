@@ -76,11 +76,11 @@ export function Footer() {
               <Wordmark className="h-8 w-auto" />
             </Link>
             <p className="font-editorial text-h4 text-text-muted max-w-sm">
-              Earn globally, live locally.
+              Money, finally social.
             </p>
             <p className="text-small text-text-faint max-w-sm">
-              One account for people who earn in one country and live in another.
-              Payments, Savings, Invest and Benefits — in an account we cannot freeze.
+              A dollar account with AI assistants that pay, split and plan with
+              your friends. Your keys stay on your phone.
             </p>
           </div>
 
@@ -95,7 +95,7 @@ export function Footer() {
             © {new Date().getFullYear()} HOLD. Your money stays in your name.
           </p>
           <p className="text-tiny text-text-faint font-mono">
-            Built for the 100M+ remote workers worldwide.
+            Pay by name. Get paid back. Ask, it does it.
           </p>
         </div>
       </div>

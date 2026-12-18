@@ -30,7 +30,7 @@ const jsonLd = {
       url: SITE,
       logo: `${SITE}/icon-512.png`,
       description:
-        "Non-custodial multichain stablecoin wallet for global earners and remote workers.",
+        "Money, finally social. A dollar account with AI assistants that pay, split and plan with your friends. Self-custodial: the keys stay on your phone.",
       sameAs: [
         "https://x.com/hiihodl",
         "https://www.linkedin.com/company/hihodl",
@@ -48,12 +48,12 @@ const jsonLd = {
     {
       "@type": "SoftwareApplication",
       "@id": `${SITE}/#app`,
-      name: "HOLD — Stablecoin Wallet",
+      name: "HOLD",
       operatingSystem: "iOS, Android",
       applicationCategory: "FinanceApplication",
       url: SITE,
       description:
-        "Payments, Savings, Invest and Benefits in one non-custodial account for freelancers and remote workers. Username payments, on-chain savings, gasless swaps on Solana.",
+        "A dollar account with AI assistants that pay, split and plan with your friends. Payments, Savings, Invest and Benefits in one non-custodial account. Username payments, on-chain savings, gasless swaps on Solana.",
       downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
       offers: [
         {
@@ -62,7 +62,7 @@ const jsonLd = {
           price: "0",
           priceCurrency: "USD",
           description:
-            "$500/month of conversions with the network fee covered. 0.50% all-in above the cap. 3 pockets. Savings and Benefits included. Self-custody.",
+            "Free to send to a person. Free USD and EUR conversion and dollar to dollar moves. 0.50% on crypto trades. 3 pockets. Savings and Benefits included. Self-custody.",
         },
       ],
       featureList: [
@@ -71,7 +71,7 @@ const jsonLd = {
         "Invest — one portfolio with cost basis and profit and loss per position",
         "Benefits — HiPoints, hotel stays and eSIM data paid from your balance",
         "Non-custodial — keys generated on your device, with encrypted cloud recovery",
-        "Network fee covered on the first $500 you convert each month",
+        "Free to send to a person, free USD and EUR conversion, free dollar to dollar moves",
         "Pockets — split one balance into labelled buckets",
         "AI conversational layer (coming soon)",
       ],
@@ -125,7 +125,7 @@ const jsonLd = {
           name: "How much does HOLD cost?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Free is $0/month. On the first $500 you convert each month HOLD covers the network fee for you, up to $0.10 per conversion; if the network is congested and the real cost is higher, you pay only the excess. Above $500/month it is 0.50% all-in on the excess. There is a $2 minimum conversion, and Savings and Benefits are included.",
+            text: "HOLD is free to download. Sending to a person is free. Converting USD and EUR is free, and so is moving dollar to dollar (USDC, USDT and more). Crypto trades cost 0.50% from the first dollar, shown before you confirm. There is no HOLD fee on flight tickets. Savings and Benefits are included.",
           },
         },
         {

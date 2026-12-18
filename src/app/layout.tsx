@@ -12,25 +12,25 @@ const OG_URL = `${SITE}/banner-social.png`;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "HOLD — Earn globally, live locally",
+    default: "HOLD — Money, finally social.",
     template: "%s | HOLD",
   },
   description:
-    "One account for people who earn in one country and live in another. Get paid in minutes, earn on the balance, invest and spend — you hold the keys.",
+    "A dollar account with AI assistants that pay, split and plan with your friends. Send to a @username, get paid back, and keep the keys on your phone.",
   alternates: { canonical: SITE },
   openGraph: {
     type: "website",
     url: SITE,
     siteName: "HOLD",
-    title: "HOLD — Earn globally, live locally",
+    title: "HOLD — Money, finally social.",
     description:
-      "One account for people who earn in one country and live in another. Get paid in minutes, earn on the balance, invest and spend — you hold the keys.",
+      "A dollar account with AI assistants that pay, split and plan with your friends. Send to a @username, get paid back, and keep the keys on your phone.",
     images: [
       {
         url: OG_URL,
         width: 1200,
         height: 630,
-        alt: "HOLD — Earn globally, live locally",
+        alt: "HOLD — Money, finally social.",
         type: "image/png",
       },
     ],
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@hiihodl",
     creator: "@hiihodl",
-    title: "HOLD — Earn globally, live locally",
+    title: "HOLD — Money, finally social.",
     description:
-      "One account for people who earn in one country and live in another. Get paid in minutes, earn on the balance, invest and spend — you hold the keys.",
+      "A dollar account with AI assistants that pay, split and plan with your friends. Send to a @username, get paid back, and keep the keys on your phone.",
     images: [OG_URL],
   },
   icons: {

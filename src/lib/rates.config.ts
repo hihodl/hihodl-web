@@ -44,26 +44,24 @@ export const RATE_DISCLAIMER = "Rates are variable and not guaranteed.";
 export const PROVISIONAL_LABEL = "Provisional — not final";
 
 /**
- * What a Free account gets for nothing before any markup applies.
+ * What costs nothing, on every plan.
  *
- * These were hardcoded on the homepage — five times, in four components, plus
- * the FAQ and the JSON-LD — which is the exact thing rule 1 above exists to
- * stop. Moved here 16-aug-2026.
+ * Replaces FREE_ALLOWANCE (a free monthly conversion allowance with the
+ * network fee on us), which the backend removed on 2026-08-30 (backend c60e47bd). There is no
+ * monthly allowance anywhere. Never bring it back on the site.
  *
- * measured: FREE_MONTHLY_CAP_USD = 500 and NETWORK_FEE_SPONSOR_CAP_USD = 0.10
- *           in hihodl-backend/server/services/swap-fees.service.ts on
- *           origin/main, read 2026-08-16.
+ * measured: hihodl-backend/server/services/swap-fees.service.ts on origin/main,
+ *           read 2026-12-18: dollar to dollar and same-currency moves carry 0
+ *           markup (isSameCurrencyMove), USD <-> EUR crossings carry
+ *           FX_SPREAD_RATE = 0 (server/config/fx-spread.ts, free since
+ *           2026-10-05). Sending to a person is gasless and carries no HOLD fee.
+ *           Source of truth for copy: .brain/decisions/fees-model-2026-12.md.
  */
-export const FREE_ALLOWANCE = {
-  /** USD of conversion volume per calendar month with the network fee on us. */
-  monthlyVolumeUsd: 500,
-  /**
-   * Most we absorb per conversion. Above this the user pays only the excess —
-   * which the site did not say until 16-aug-2026, and a fee ceiling nobody
-   * published is a fee nobody agreed to.
-   */
-  networkFeeCeilingUsd: 0.1,
-} as const;
+export const FREE_MOVES = [
+  "Sending to a person",
+  "Converting USD and EUR",
+  "Dollar to dollar (USDC, USDT and more)",
+] as const;
 
 /* ══════════════════════════════════════════════════════════════════════════
  * 1. WHAT HOLD KEEPS
@@ -144,9 +142,10 @@ export const HOLD_KEEPS = {
   collateralYieldShareBps: 0,
 
   /**
-   * Swap markup on the Free plan, all-in.
+   * Markup on a crypto trade (a swap with a non-dollar side), from the first
+   * dollar, no minimum, no cap. Dollar to dollar and USD <-> EUR are free.
    * measured: SWAP_MARKUP_RATE = 0.005 in hihodl-backend/server/services/
-   *           swap-fees.service.ts, read 2026-07-30. This is what the running
+   *           swap-fees.service.ts, read 2026-07-30, re-read 2026-12-18. This is what the running
    *           code charges. (revenue-model.ts models 35 bps — that is a planning
    *           assumption, not the live fee. The live fee is what we publish.)
    */

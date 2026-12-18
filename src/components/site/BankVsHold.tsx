@@ -1,4 +1,4 @@
-import { HOLD_KEEPS, FREE_ALLOWANCE, usd } from "@/lib/rates.config";
+import { HOLD_KEEPS } from "@/lib/rates.config";
 
 /**
  * BankVsHold — editorial comparison.
@@ -12,7 +12,7 @@ export function BankVsHold() {
     {
       topic: "Receiving from abroad",
       bank: "3–5 business days. $25–40 wire fee. FX markup hidden in the rate.",
-      hold: "Minutes. Stablecoins land 1:1 with the dollar. Zero fees on receive.",
+      hold: "Minutes. Stablecoins land 1:1 with the dollar. Free to receive.",
     },
     {
       topic: "What the balance earns",
@@ -27,7 +27,7 @@ export function BankVsHold() {
     {
       topic: "Cost to move it",
       bank: "1.5–3% spread, buried in the rate.",
-      hold: `First ${usd(FREE_ALLOWANCE.monthlyVolumeUsd)}/month free. ${HOLD_KEEPS.swapMarkupFreeBps / 100}% above the cap, all-in, shown before you tap.`,
+      hold: `Free to send to a person and to convert USD and EUR. Crypto trades ${HOLD_KEEPS.swapMarkupFreeBps / 100}%, shown before you tap.`,
     },
     {
       topic: "Custody of your money",

@@ -172,7 +172,7 @@ export function Hero() {
         background:
           "linear-gradient(180deg, #2C4566 0%, #4F7090 50%, #2C4566 100%)",
       }}
-      aria-label="Earn globally, live locally"
+      aria-label="Money, finally social."
     >
       {/* Premium signature gradient — same as HUSD section.
          Three "premium moments" through the page (hero / mid-CTA / HUSD)
@@ -205,17 +205,16 @@ export function Hero() {
               className="font-display text-display-sm md:text-display text-text"
               style={{ fontWeight: 200 }}
             >
-              <span data-line className="block">Earn globally,</span>
-              <span data-line className="block">live locally.</span>
+              <span data-line className="block">Money,</span>
+              <span data-line className="block">finally social.</span>
             </h1>
 
             <p
               ref={sub}
               className="mt-8 text-lead text-text-muted max-w-xl"
             >
-              One account for people who earn in one country and live in another.
-              Get paid in minutes, earn on the balance while it sits, and spend it
-              wherever you are — in an account we cannot freeze.
+              A dollar account with AI assistants that pay, split and plan with
+              your friends.
             </p>
 
             <div ref={ctas} className="mt-10 flex flex-wrap gap-3">
@@ -230,29 +229,12 @@ export function Hero() {
               </Link>
             </div>
 
-            {/* Social proof line */}
-            <div className="mt-8 flex items-center gap-3 text-small text-text-muted">
-              <div className="flex -space-x-2">
-                {[0,1,2,3].map((i) => (
-                  <div
-                    key={i}
-                    className="w-6 h-6 rounded-full border border-abyss"
-                    style={{
-                      background: [
-                        "linear-gradient(135deg,#7295B5,#4F7090)",
-                        "linear-gradient(135deg,#FFD234,#FFB703)",
-                        "linear-gradient(135deg,#5B7CFF,#2A3866)",
-                        "linear-gradient(135deg,#B87D00,#FFB703)",
-                      ][i],
-                    }}
-                  />
-                ))}
-              </div>
-              <span>
-                <span className="font-mono text-text font-medium">50,000+</span>{" "}
-                global earners already on HOLD
-              </span>
-            </div>
+            {/* Trust line. Was an invented user count with a fake avatar strip,
+                removed 2026-12-18: no true number exists.
+                Never put a user count here that is not read from real data. */}
+            <p className="mt-8 text-small text-text-muted">
+              Self-custodial. Your keys stay on your phone.
+            </p>
           </div>
 
           {/* RIGHT — animated payment globe with floating glass cards */}
