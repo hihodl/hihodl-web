@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { API_BASE } from "@/lib/ad-space/config";
 import { productUrl } from "@/lib/app/paths";
 import { withStoreAttribution } from "@/lib/analytics/mixpanel";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/appLinks";
+import { APP_STORE_URL, PLAY_STORE_URL, oneLinkForTrip } from "@/lib/appLinks";
 
 type Resolved = { partner?: { name?: unknown } | null };
 
@@ -17,6 +17,8 @@ export default function InviteRedirect() {
   const [groupLink, setGroupLink] = useState<string | null>(null);
   // The link asks to join a personal trip (`?trip=`): the words say trip and ask.
   const [isTrip, setIsTrip] = useState(false);
+  // With a OneLink the store install keeps the ask: nobody needs to come back here.
+  const [tripStore, setTripStore] = useState<string | null>(null);
   // Set when the code is a HOLD Partner's link: the heading names them.
   const [partnerName, setPartnerName] = useState<string | null>(null);
 
@@ -106,6 +108,7 @@ export default function InviteRedirect() {
       const q = new URLSearchParams({ trip });
       const deepLink = `hihodl://invite/${encodeURIComponent(code)}?${q.toString()}`;
       setIsTrip(true);
+      setTripStore(oneLinkForTrip(code, trip));
       setGroupLink(deepLink);
       window.location.href = deepLink;
       return;
@@ -186,10 +189,22 @@ export default function InviteRedirect() {
           maxWidth: 400,
         }}
       >
-        {groupLink && isTrip ? (
+        {groupLink && isTrip && tripStore ? (
           <>
-            Get HOLD and sign in, then come back to this page and tap Ask to
-            join. You&rsquo;re in the trip once they say yes.
+            Get HOLD and sign in. Your ask to join goes on its own, and
+            you&rsquo;re in the trip once they say yes.
+          </>
+        ) : groupLink && isTrip ? (
+          <>
+            Three steps, and you&rsquo;re asking to join:
+            <ol style={{ textAlign: "left", margin: "16px auto 0", paddingLeft: 22, maxWidth: 320, lineHeight: 1.7, color: "#fff" }}>
+              <li>Get HOLD with the buttons below.</li>
+              <li>Open it and sign in.</li>
+              <li>
+                Come back to <strong>this page</strong> and tap Ask to join.
+              </li>
+            </ol>
+            <span style={{ display: "block", marginTop: 12 }}>Keep this page open. You&rsquo;re in the trip once they say yes.</span>
           </>
         ) : groupLink ? (
           <>
@@ -231,7 +246,7 @@ export default function InviteRedirect() {
       )}
       <div style={{ marginTop: 32, display: "flex", gap: 16 }}>
         <a
-          href={APP_STORE_URL}
+          href={tripStore ?? APP_STORE_URL}
           style={{
             padding: "12px 24px",
             backgroundColor: "rgba(255,255,255,0.1)",
@@ -245,7 +260,7 @@ export default function InviteRedirect() {
           App Store
         </a>
         <a
-          href={PLAY_STORE_URL}
+          href={tripStore ?? PLAY_STORE_URL}
           style={{
             padding: "12px 24px",
             backgroundColor: "rgba(255,255,255,0.1)",

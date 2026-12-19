@@ -24,3 +24,18 @@ export const SMART_LINK_URL = "https://go.hihodl.xyz/app";
 
 /** The homepage section holding both store badges. Absolute so it also resolves from /faq. */
 export const DOWNLOAD_ANCHOR = "/#download";
+
+/**
+ * HOLD's AppsFlyer OneLink, when one is set (NEXT_PUBLIC_ONELINK_URL, e.g.
+ * https://hold.onelink.me/AbCd). Through it a store install keeps what the
+ * link carried: the app reads deep_link_value (the referral) and
+ * deep_link_sub1 (a trip's ask to join) on its first launch.
+ */
+export const ONELINK_URL: string | null = process.env.NEXT_PUBLIC_ONELINK_URL?.trim() || null;
+
+/** The OneLink for an invite that carries a trip's page token, or null without one. */
+export function oneLinkForTrip(referral: string, tripToken: string): string | null {
+  if (!ONELINK_URL) return null;
+  const q = new URLSearchParams({ deep_link_value: referral, deep_link_sub1: `trip:${tripToken}`, pid: "hold_web", c: "trip_join" });
+  return `${ONELINK_URL}?${q.toString()}`;
+}
