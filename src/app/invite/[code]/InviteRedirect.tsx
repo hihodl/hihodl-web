@@ -15,6 +15,8 @@ export default function InviteRedirect() {
   // Set when the link is a group's join link: the page then stays up with an
   // "Open the group" button instead of leaving for the store.
   const [groupLink, setGroupLink] = useState<string | null>(null);
+  // The link asks to join a personal trip (`?trip=`): the words say trip and ask.
+  const [isTrip, setIsTrip] = useState(false);
   // Set when the code is a HOLD Partner's link: the heading names them.
   const [partnerName, setPartnerName] = useState<string | null>(null);
 
@@ -95,6 +97,20 @@ export default function InviteRedirect() {
       return;
     }
 
+    // A personal trip's page asks to join with `?trip=<page token>` (20-Dec-2026):
+    // the trip has no group yet, and the app sends the ask once the person is
+    // signed in. Same as a group: the page stays up with the store buttons and
+    // an "Open" button that carries the token once HOLD is installed.
+    const trip = new URLSearchParams(window.location.search).get("trip");
+    if (trip && /^[A-Za-z0-9_-]{43}$/.test(trip)) {
+      const q = new URLSearchParams({ trip });
+      const deepLink = `hihodl://invite/${encodeURIComponent(code)}?${q.toString()}`;
+      setIsTrip(true);
+      setGroupLink(deepLink);
+      window.location.href = deepLink;
+      return;
+    }
+
     // Try to open the app via deep link.
     //
     // `hihodl`, not `hold`: the app registers exactly one custom scheme, and
@@ -157,7 +173,9 @@ export default function InviteRedirect() {
             ? `${partnerName} invited you to a trip on HOLD`
             : `${partnerName} invited you to HOLD`
           : groupLink
-            ? "You\u2019re invited to a group on HOLD"
+            ? isTrip
+              ? "You\u2019re invited to a trip on HOLD"
+              : "You\u2019re invited to a group on HOLD"
             : "You\u2019ve been invited to HOLD"}
       </h1>
       <p
@@ -168,7 +186,12 @@ export default function InviteRedirect() {
           maxWidth: 400,
         }}
       >
-        {groupLink ? (
+        {groupLink && isTrip ? (
+          <>
+            Get HOLD and sign in, then come back to this page and tap Ask to
+            join. You&rsquo;re in the trip once they say yes.
+          </>
+        ) : groupLink ? (
           <>
             Split the bill and pay your share in dollars, straight from your
             phone. Get HOLD, then come back to this page and tap Open the group.
@@ -199,7 +222,7 @@ export default function InviteRedirect() {
             fontWeight: 800,
           }}
         >
-          Open the group
+          {isTrip ? "Ask to join" : "Open the group"}
         </a>
       ) : (
         <p style={{ fontSize: 14, color: "rgba(255,255,255,0.4)" }}>
