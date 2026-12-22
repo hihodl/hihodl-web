@@ -13,7 +13,7 @@
 
 export type Trend = "up" | "down" | "flat";
 export type PageMood = "calm" | "bold" | "editorial";
-export type PageKind = "money";
+export type PageKind = "money" | "list";
 
 export type HeroBlock = { type: "hero"; label: string; value: string; sub?: string; trend?: Trend };
 export type StatItem = { label: string; value: string; sub?: string; trend?: Trend };
@@ -26,7 +26,39 @@ export type CompareItem = { label: string; now: string; before: string; nowShare
 export type CompareBlock = { type: "compare"; variant: "list" | "paired_bars"; items: CompareItem[] };
 export type TextBlock = { type: "text"; body: string };
 
-export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock;
+/**
+ * A list page's section (hihodl-backend server/services/pages/list-page.ts).
+ * An option's `name` is the link when it has a `url` (https only, checked on
+ * the server); `price` is already written in the page's language.
+ */
+export type ListOptionView = {
+  id: string;
+  name: string;
+  url: string | null;
+  store: string | null;
+  price: string | null;
+  imageUrl: string | null;
+  chosen: boolean;
+  /** What it is, for the tile when there is no photo. */
+  kind?: "place" | "product" | "link";
+  /** "Pastelería", "Restaurante": the place's category in the page's language. */
+  category?: string | null;
+  /** "Alfama, Lisboa": where it is (a business, never a person's address). */
+  area?: string | null;
+  /** One line of the business's own words (its site's description). */
+  description?: string | null;
+  /** "Abierto · cierra a las 20:00", read from its opening hours when the page is drawn. */
+  hours?: string | null;
+  openNow?: boolean | null;
+  /** A map search for the place; only a link. */
+  mapUrl?: string | null;
+  mapLabel?: string | null;
+};
+export type ListItemStatus = "needed" | "chosen" | "done";
+export type ListItemView = { id: string; title: string; note: string | null; budget: string | null; status: ListItemStatus; statusLabel: string; options: ListOptionView[] };
+export type ListBlock = { type: "list"; variant: "collapsible"; sectionId: string; title: string; progress: string; openLabel: string; items: ListItemView[] };
+
+export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock;
 
 export type PageSection = { id: string; label: string; heading: string; blocks: Block[] };
 

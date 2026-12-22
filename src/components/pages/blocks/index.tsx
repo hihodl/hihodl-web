@@ -2,6 +2,7 @@ import type { Block } from "@/lib/pages/types";
 
 import { Compare } from "./Compare";
 import { Hero } from "./Hero";
+import { List } from "./List";
 import { Parts } from "./Parts";
 import { Stats } from "./Stats";
 import { Text } from "./Text";
@@ -22,6 +23,8 @@ export function BlockView({ block, mood }: { block: Block } & Look) {
       return Array.isArray(block.items) ? <Parts block={block} mood={mood} /> : null;
     case "compare":
       return Array.isArray(block.items) ? <Compare block={block} mood={mood} /> : null;
+    case "list":
+      return Array.isArray(block.items) ? <List block={block} mood={mood} /> : null;
     case "text":
       return typeof block.body === "string" ? <Text block={block} mood={mood} /> : null;
     default:

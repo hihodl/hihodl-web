@@ -99,6 +99,135 @@ const page = (id: string, mood: PageMood, ground: PageGround, accent: string, ti
   sections: sections(),
 });
 
+const ex = (path: string) => `https://example.com/${path}`;
+const opt = (id: string, name: string, store: string, price: string, chosen = false) => ({ id, name, url: ex(id), store, price, imageUrl: null, chosen, kind: "product" as const });
+const CHEESECAKE = "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Souffl%C3%A9-style_cheesecake_001.jpg/250px-Souffl%C3%A9-style_cheesecake_001.jpg";
+const map = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+/** A place found for an item: what a real one carries once the server has read its site and OSM. */
+const place = (id: string, name: string, extra: { category: string; area: string; price?: string; description?: string; hours?: string; openNow?: boolean; imageUrl?: string; chosen?: boolean }) => ({
+  id,
+  name,
+  url: ex(id),
+  store: null,
+  price: extra.price ?? null,
+  imageUrl: extra.imageUrl ?? null,
+  chosen: extra.chosen ?? false,
+  kind: "place" as const,
+  category: extra.category,
+  area: extra.area,
+  description: extra.description ?? null,
+  hours: extra.hours ?? null,
+  openNow: extra.openNow ?? null,
+  mapUrl: map(`${name} ${extra.area}`),
+  mapLabel: "Mapa",
+});
+
+/** Anything bought day to day: an online supermarket, a wholesaler, a product's own page. */
+const shop = (id: string, name: string, extra: { kind: "place" | "product" | "link"; category: string; area?: string; store?: string; price?: string; description?: string; hours?: string; openNow?: boolean }) => ({
+  id,
+  name,
+  url: ex(id),
+  store: extra.store ?? null,
+  price: extra.price ?? null,
+  imageUrl: null,
+  chosen: false,
+  kind: extra.kind,
+  category: extra.category,
+  area: extra.area ?? null,
+  description: extra.description ?? null,
+  hours: extra.hours ?? null,
+  openNow: extra.openNow ?? null,
+  mapUrl: extra.area ? map(`${name} ${extra.area}`) : null,
+  mapLabel: "Mapa",
+});
+
+/** A list page (Alex's example): a wedding's preparations, each thing with the options found for it. */
+const WEDDING: PageView = {
+  id: "list",
+  kind: "list",
+  title: "Boda de Ana y Leo",
+  subtitle: "Lo que falta para el 12 de junio",
+  asOf: "2026-12-22T10:00:00.000Z",
+  locale: "es-ES",
+  theme: { mood: "calm", accent: "#FFFFFF", ground: { kind: "gradient", id: "lake" } },
+  sections: [
+    {
+      id: "banquete",
+      label: "1 DE 3 ELEGIDOS",
+      heading: "Banquete",
+      blocks: [
+        {
+          type: "list",
+          variant: "collapsible",
+          sectionId: "banquete",
+          title: "Banquete",
+          progress: "1 de 3 elegidos",
+          openLabel: "Abrir",
+          items: [
+            {
+              id: "pastel",
+              title: "Pastel",
+              note: "Tres pisos, sin gluten para 6 personas",
+              budget: "450 €",
+              status: "needed",
+              statusLabel: "Falta",
+              options: [
+                place("o1", "Pastelaria do Bairro", { category: "Pastelería", area: "Alfama, Lisboa", price: "desde 420 €", description: "Tartas por encargo con fruta de temporada. Sin gluten bajo pedido.", hours: "Abierto · cierra a las 20:00", openNow: true }),
+                place("o2", "Doce Lume", { category: "Pastelería", area: "Príncipe Real, Lisboa", price: "desde 480 €", description: "Wedding cakes de varios pisos y mesa dulce.", hours: "Cerrado · abre mañana a las 9:00", openNow: false }),
+                place("o3", "Forno Azul", { category: "Obrador", area: "Campo de Ourique, Lisboa", price: "desde 390 €", description: "Tarta de queso al horno, la gigante para 60.", hours: "Abierto · cierra a las 19:30", openNow: true, imageUrl: CHEESECAKE }),
+              ],
+            },
+            {
+              id: "catering",
+              title: "Catering",
+              note: null,
+              budget: "6.000 €",
+              status: "chosen",
+              statusLabel: "Elegido",
+              options: [
+                place("o4", "Mesa Atlântica", { category: "Catering", area: "Cascais", price: "85 € / persona", description: "Menú Atlántico: pescado del día y vino verde.", chosen: true }),
+                place("o5", "Quinta Verde", { category: "Catering", area: "Sintra", price: "92 € / persona", description: "Menú mediterráneo en finca, con montaje incluido." }),
+              ],
+            },
+            { id: "vino", title: "Vino para 80", note: "Tinto y verde", budget: "900 €", status: "needed", statusLabel: "Falta", options: [
+              shop("v1", "Garrafa Garrafeira", { category: "Vinoteca", area: "Chiado, Lisboa", kind: "place", price: "desde 9 € / botella", description: "Te montan la selección de tinto y verde para el menú.", hours: "Abierto · cierra a las 20:00", openNow: true }),
+              shop("v2", "Vinhos por Caixa", { category: "Mayorista de vinos", store: "vinhosporcaixa.example", kind: "link", price: "desde 5,40 € / botella", description: "Cajas de 6 y 12, precio de mayorista a partir de 60 botellas." }),
+              shop("v3", "Vinho Verde, caja de 6", { category: "Supermercado online", store: "superonline.example", kind: "product", price: "23,90 €", description: "Entrega a domicilio al día siguiente." }),
+            ] },
+          ],
+        },
+      ],
+    },
+    {
+      id: "casa",
+      label: "1 DE 2 HECHOS",
+      heading: "Para la casa",
+      blocks: [
+        {
+          type: "list",
+          variant: "collapsible",
+          sectionId: "casa",
+          title: "Para la casa",
+          progress: "1 de 2 hechos",
+          openLabel: "Abrir",
+          items: [
+            { id: "alfombra", title: "Alfombra del salón", note: null, budget: "300 €", status: "done", statusLabel: "Hecho", options: [opt("o6", "Alfombra 2000", "Casa Home", "279 €", true)] },
+            {
+              id: "lampara",
+              title: "Lámpara de pie",
+              note: "Latón, luz cálida",
+              budget: null,
+              status: "needed",
+              statusLabel: "Falta",
+              options: [opt("o7", "Lámpara Arco Brass", "Casa Lume", "149 €"), opt("o8", "Floor Lamp Tripod", "Nordic Studio", "129 €")],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 /** Each sample on a different ground; ?ground=<id> in the gallery puts all of them on one. */
 export const GALLERY_PAGES: Array<{ id: string; note: string; page: PageView }> = [
   { id: "calm", note: "calm · Lake (HiChat's ground, the default)", page: page("calm", "calm", { kind: "gradient", id: "lake" }, C.eating_out, "My money · November") },
@@ -113,4 +242,5 @@ export const GALLERY_PAGES: Array<{ id: string; note: string; page: PageView }> 
       sections: [{ id: "numbers", label: "SPENDING · DECEMBER", heading: "The numbers.", blocks: [{ type: "text", body: "Nothing spent in this period." }] }],
     },
   },
+  { id: "list", note: "list · calm · Lake · a wedding to prepare (links are example.com)", page: WEDDING },
 ];
