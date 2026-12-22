@@ -323,5 +323,8 @@
   "page.asOf": "Cifras en directo, leídas el {date}.",
   "page.makeTitle": "Haz páginas como esta con HOLD",
   "page.makeBody": "Pide a tu asistente de IA un informe de tu dinero. Dibuja la página con tus cifras en directo, lista para enviar.",
-  "page.metaDescription": "Una página hecha con HOLD."
+  "page.metaDescription": "Una página hecha con HOLD.",
+  "page.background": "Fondo",
+  "page.backgroundHint": "Solo tú ves esto. Quien tenga el enlace verá el fondo nuevo.",
+  "page.backgroundFailed": "No se ha guardado. Inténtalo de nuevo."
 }

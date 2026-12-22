@@ -323,5 +323,8 @@
   "page.asOf": "Números ao vivo, lidos em {date}.",
   "page.makeTitle": "Crie páginas como esta com o HOLD",
   "page.makeBody": "Peça ao seu assistente de IA um relatório do seu dinheiro. Ele monta a página com seus números ao vivo, pronta para enviar.",
-  "page.metaDescription": "Uma página feita com o HOLD."
+  "page.metaDescription": "Uma página feita com o HOLD.",
+  "page.background": "Fundo",
+  "page.backgroundHint": "Só você vê isto. Quem tiver o link verá o novo fundo.",
+  "page.backgroundFailed": "Não foi salvo. Tente de novo."
 }

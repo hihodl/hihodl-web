@@ -54,7 +54,7 @@ const R = 15.91549;
 
 function Donut({ items, mood }: { items: PartItem[] } & Look) {
   const total = items.reduce((s, p) => s + fraction(p.share), 0) || 1;
-  const gap = items.length > 1 ? (mood === "bold" ? 1.6 : mood === "editorial" ? 0.9 : 1.1) : 0;
+  const gap = items.length > 1 ? (mood === "bold" ? 1.4 : mood === "editorial" ? 1 : 1.2) : 0;
   let at = 0;
   const arcs = items.map((p, i) => {
     const len = (fraction(p.share) / total) * 100;
@@ -76,11 +76,10 @@ function Donut({ items, mood }: { items: PartItem[] } & Look) {
               r={R}
               fill="none"
               className="pg-ring pg-arc pg-mark"
-              stroke={a.color}
-              strokeLinecap={mood === "calm" && a.len > 3 ? "round" : "butt"}
+              style={{ stroke: a.color, ["--d" as string]: `${a.i * 90}ms` }}
+              strokeLinecap="butt"
               strokeDasharray={`${a.len} ${100 - a.len}`}
               strokeDashoffset={-a.start}
-              style={{ ["--d" as string]: `${a.i * 90}ms` }}
             />
           ))}
         </svg>

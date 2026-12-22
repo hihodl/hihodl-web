@@ -323,5 +323,8 @@
   "page.asOf": "实时数据，读取于 {date}。",
   "page.makeTitle": "用 HOLD 制作这样的页面",
   "page.makeBody": "让你的 AI 助手生成一份资金报告。它会用你的实时数据绘制页面，随时可以发送。",
-  "page.metaDescription": "用 HOLD 制作的页面。"
+  "page.metaDescription": "用 HOLD 制作的页面。",
+  "page.background": "背景",
+  "page.backgroundHint": "只有你能看到这里。拿到链接的人都会看到新背景。",
+  "page.backgroundFailed": "没能保存，请重试。"
 }

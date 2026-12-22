@@ -323,5 +323,8 @@
   "page.asOf": "Angka langsung, dibaca pada {date}.",
   "page.makeTitle": "Buat halaman seperti ini dengan HOLD",
   "page.makeBody": "Minta asisten AI-mu membuat laporan uangmu. Ia menggambar halaman dari angka langsungmu, siap dikirim.",
-  "page.metaDescription": "Halaman yang dibuat dengan HOLD."
+  "page.metaDescription": "Halaman yang dibuat dengan HOLD.",
+  "page.background": "Latar",
+  "page.backgroundHint": "Hanya kamu yang melihat ini. Semua yang punya tautan akan melihat latar baru.",
+  "page.backgroundFailed": "Gagal disimpan. Coba lagi."
 }

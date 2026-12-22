@@ -323,5 +323,8 @@
   "page.asOf": "أرقام مباشرة، قُرئت في {date}.",
   "page.makeTitle": "أنشئ صفحات مثل هذه مع HOLD",
   "page.makeBody": "اطلب من مساعدك الذكي تقريرًا عن أموالك. يرسم الصفحة من أرقامك المباشرة، جاهزة للإرسال.",
-  "page.metaDescription": "صفحة أُنشئت باستخدام HOLD."
+  "page.metaDescription": "صفحة أُنشئت باستخدام HOLD.",
+  "page.background": "الخلفية",
+  "page.backgroundHint": "أنت وحدك ترى هذا. كل من لديه الرابط سيرى الخلفية الجديدة.",
+  "page.backgroundFailed": "لم يتم الحفظ. حاول مرة أخرى."
 }

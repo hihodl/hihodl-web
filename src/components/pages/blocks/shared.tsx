@@ -1,14 +1,15 @@
-import { MONEY_CATEGORY_COLORS } from "@/lib/pages/types";
 import type { PageMood, Trend } from "@/lib/pages/types";
 
 /** What every block renderer is given besides its block. */
 export type Look = { mood: PageMood };
 
-const FALLBACK = Object.values(MONEY_CATEGORY_COLORS);
-const HEX = /^#[0-9a-f]{6}$/i;
-
-/** An item's own colour, or the palette's, by its place. Never anything but a hex. */
-export const colorOf = (color: string | undefined, i: number) => (color && HEX.test(color) ? color : FALLBACK[i % FALLBACK.length]);
+/**
+ * A mark's colour by its place, from the page's palette (style.ts, data-palette):
+ * the largest part is --pg-c0, the next --pg-c1... The server's per-category
+ * colours are not drawn (Alex, 22-Dec-2026: the rainbow fought HiChat's
+ * ground). Light, Dark and HOLD each set their own values of the same palette.
+ */
+export const colorOf = (_color: string | undefined, i: number) => `var(--pg-c${i % 8})`;
 
 /** A mark's size from a share the server sent, kept between 0 and 1. */
 export const fraction = (n: unknown) => (typeof n === "number" && Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);

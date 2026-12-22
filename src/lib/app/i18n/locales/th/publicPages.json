@@ -323,5 +323,8 @@
   "page.asOf": "ตัวเลขแบบสด อ่านเมื่อ {date}",
   "page.makeTitle": "สร้างหน้าแบบนี้ด้วย HOLD",
   "page.makeBody": "ขอรายงานเรื่องเงินจากผู้ช่วย AI ของคุณ ระบบจะวาดหน้าจากตัวเลขสดของคุณ พร้อมส่งได้ทันที",
-  "page.metaDescription": "หน้าที่สร้างด้วย HOLD"
+  "page.metaDescription": "หน้าที่สร้างด้วย HOLD",
+  "page.background": "พื้นหลัง",
+  "page.backgroundHint": "มีแค่คุณที่เห็นส่วนนี้ ทุกคนที่มีลิงก์จะเห็นพื้นหลังใหม่",
+  "page.backgroundFailed": "บันทึกไม่สำเร็จ ลองอีกครั้ง"
 }

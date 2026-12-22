@@ -323,5 +323,8 @@
   "page.asOf": "실시간 숫자, {date} 기준.",
   "page.makeTitle": "HOLD로 이런 페이지를 만들어 보세요",
   "page.makeBody": "AI 어시스턴트에게 내 돈 리포트를 요청하세요. 실시간 숫자로 페이지를 그려 바로 보낼 수 있습니다.",
-  "page.metaDescription": "HOLD로 만든 페이지."
+  "page.metaDescription": "HOLD로 만든 페이지.",
+  "page.background": "배경",
+  "page.backgroundHint": "나만 볼 수 있어요. 링크가 있는 모든 사람에게 새 배경이 보여요.",
+  "page.backgroundFailed": "저장하지 못했어요. 다시 시도해 주세요."
 }

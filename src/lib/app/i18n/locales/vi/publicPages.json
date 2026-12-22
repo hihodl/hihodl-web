@@ -323,5 +323,8 @@
   "page.asOf": "Số liệu trực tiếp, đọc lúc {date}.",
   "page.makeTitle": "Tạo những trang như thế này với HOLD",
   "page.makeBody": "Hãy nhờ trợ lý AI lập báo cáo về tiền của bạn. Trợ lý vẽ trang từ số liệu trực tiếp của bạn, sẵn sàng để gửi.",
-  "page.metaDescription": "Một trang được tạo bằng HOLD."
+  "page.metaDescription": "Một trang được tạo bằng HOLD.",
+  "page.background": "Nền",
+  "page.backgroundHint": "Chỉ bạn thấy mục này. Mọi người có liên kết sẽ thấy nền mới.",
+  "page.backgroundFailed": "Chưa lưu được. Hãy thử lại."
 }

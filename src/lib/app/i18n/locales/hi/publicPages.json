@@ -323,5 +323,8 @@
   "page.asOf": "लाइव आंकड़े, {date} को पढ़े गए।",
   "page.makeTitle": "HOLD के साथ ऐसे पेज बनाएं",
   "page.makeBody": "अपने AI असिस्टेंट से अपने पैसों की रिपोर्ट मांगें। वह आपके लाइव आंकड़ों से पेज बनाता है, भेजने के लिए तैयार।",
-  "page.metaDescription": "HOLD से बना एक पेज।"
+  "page.metaDescription": "HOLD से बना एक पेज।",
+  "page.background": "बैकग्राउंड",
+  "page.backgroundHint": "यह सिर्फ़ आपको दिखता है। लिंक वाले सभी लोग नया बैकग्राउंड देखेंगे।",
+  "page.backgroundFailed": "सेव नहीं हुआ। फिर से कोशिश करें।"
 }

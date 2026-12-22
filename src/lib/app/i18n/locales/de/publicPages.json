@@ -323,5 +323,8 @@
   "page.asOf": "Live-Zahlen, gelesen am {date}.",
   "page.makeTitle": "Mach Seiten wie diese mit HOLD",
   "page.makeBody": "Bitte deinen KI-Assistenten um einen Bericht über dein Geld. Er zeichnet die Seite aus deinen Live-Zahlen, bereit zum Senden.",
-  "page.metaDescription": "Eine mit HOLD erstellte Seite."
+  "page.metaDescription": "Eine mit HOLD erstellte Seite.",
+  "page.background": "Hintergrund",
+  "page.backgroundHint": "Nur du siehst das. Alle mit dem Link sehen den neuen Hintergrund.",
+  "page.backgroundFailed": "Nicht gespeichert. Versuch es noch einmal."
 }

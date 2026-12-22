@@ -323,5 +323,8 @@
   "page.asOf": "Canlı rakamlar, {date} tarihinde okundu.",
   "page.makeTitle": "HOLD ile bunun gibi sayfalar yap",
   "page.makeBody": "Yapay zekâ asistanından paran için bir rapor iste. Sayfayı canlı rakamlarınla çizer, göndermeye hazır.",
-  "page.metaDescription": "HOLD ile yapılmış bir sayfa."
+  "page.metaDescription": "HOLD ile yapılmış bir sayfa.",
+  "page.background": "Arka plan",
+  "page.backgroundHint": "Bunu yalnızca sen görüyorsun. Bağlantıya sahip herkes yeni arka planı görür.",
+  "page.backgroundFailed": "Kaydedilemedi. Tekrar dene."
 }

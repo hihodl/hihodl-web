@@ -323,5 +323,8 @@
   "page.asOf": "Live cijfers, gelezen op {date}.",
   "page.makeTitle": "Maak pagina's zoals deze met HOLD",
   "page.makeBody": "Vraag je AI-assistent om een overzicht van je geld. Die tekent de pagina uit je live cijfers, klaar om te versturen.",
-  "page.metaDescription": "Een pagina gemaakt met HOLD."
+  "page.metaDescription": "Een pagina gemaakt met HOLD.",
+  "page.background": "Achtergrond",
+  "page.backgroundHint": "Alleen jij ziet dit. Iedereen met de link ziet de nieuwe achtergrond.",
+  "page.backgroundFailed": "Niet opgeslagen. Probeer het opnieuw."
 }

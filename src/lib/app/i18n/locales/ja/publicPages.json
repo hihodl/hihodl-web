@@ -323,5 +323,8 @@
   "page.asOf": "リアルタイムの数字（{date}時点）。",
   "page.makeTitle": "HOLDでこんなページを作ろう",
   "page.makeBody": "AIアシスタントにお金のレポートを頼んでみてください。リアルタイムの数字からページを作り、そのまま送れます。",
-  "page.metaDescription": "HOLDで作られたページ。"
+  "page.metaDescription": "HOLDで作られたページ。",
+  "page.background": "背景",
+  "page.backgroundHint": "これはあなただけに表示されます。リンクを持つ全員に新しい背景が表示されます。",
+  "page.backgroundFailed": "保存できませんでした。もう一度お試しください。"
 }

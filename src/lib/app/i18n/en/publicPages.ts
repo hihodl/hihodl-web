@@ -341,6 +341,9 @@ const publicPages = {
   "page.makeTitle": "Make pages like this with HOLD",
   "page.makeBody": "Ask your AI assistant for a report of your money. It draws the page from your live numbers, ready to send.",
   "page.metaDescription": "A page made with HOLD.",
+  "page.background": "Background",
+  "page.backgroundHint": "Only you see this. Everyone with the link sees the new background.",
+  "page.backgroundFailed": "Couldn't save it. Try again.",
 
   /* ── Shared ── */
   "goToHold": "Go to HOLD",

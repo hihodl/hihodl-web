@@ -7,6 +7,7 @@ import { Refresh } from "@/app/f/[token]/Refresh";
 import { Frame, Note } from "@/app/t/[token]/Frame";
 import { OpenInHold } from "@/app/t/[token]/OpenInHold";
 import { CTA, QUIET } from "@/app/t/[token]/parts";
+import { OwnerGround } from "@/components/pages/OwnerGround";
 import { PageDoc } from "@/components/pages/PageDoc";
 import { PageFoot } from "@/components/pages/PageFoot";
 import { DownloadLink } from "@/components/site/DownloadLink";
@@ -92,6 +93,12 @@ export default async function SharedPage({ params }: Params) {
       <main className="flex flex-1 flex-col pb-6 pt-2">
         <PageDoc page={page} meta={<PageFoot.AsOf at={page.asOf} />} foot={<PageFoot inApp={inApp} />} />
       </main>
+      <OwnerGround
+        handle={decodeURIComponent(params.handle)}
+        name={decodeURIComponent(params.name)}
+        ground={page.theme?.ground ?? null}
+        labels={{ title: t("publicPages.page.background"), hint: t("publicPages.page.backgroundHint"), failed: t("publicPages.page.backgroundFailed") }}
+      />
     </Frame>
   );
 }
