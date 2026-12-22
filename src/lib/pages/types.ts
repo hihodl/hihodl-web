@@ -38,6 +38,9 @@ export type PlaceBlock = { type: "place"; name: string; area: string | null; map
  * which day. Null: nothing to sell for those nights. Absent: not read.
  */
 export type StayView = { hotelId: string; name: string; photoUrl: string | null; area: string | null; stars: number | null; rating: string | null; note: string | null; mapUrl: string | null; mapLabel: string; price?: string | null; priceNote?: string };
+/** Each route's cheapest fare for one adult, the whole trip (backend page-flights.ts). */
+export type FlightView = { origin: string; destination: string; from: string; to: string; note: string | null; price?: string | null; priceNote?: string; details?: string };
+export type FlightsBlock = { type: "flights"; datesText?: string; items: FlightView[] };
 export type StaysBlock = { type: "stays"; checkin?: string; nightsText?: string; items: StayView[] };
 
 /**
@@ -74,7 +77,7 @@ export type ListItemStatus = "needed" | "chosen" | "done";
 export type ListItemView = { id: string; title: string; note: string | null; budget: string | null; status: ListItemStatus; statusLabel: string; options: ListOptionView[] };
 export type ListBlock = { type: "list"; variant: "collapsible"; sectionId: string; title: string; progress: string; openLabel: string; items: ListItemView[]; /** Amazon's required sentence, when a link here carries our tag. */ disclosure?: string };
 
-export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock | CountdownBlock | TimelineBlock | TableBlock | QaBlock | ButtonBlock | PlaceBlock | StaysBlock;
+export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock | CountdownBlock | TimelineBlock | TableBlock | QaBlock | ButtonBlock | PlaceBlock | StaysBlock | FlightsBlock;
 
 export type PageSection = { id: string; label: string; heading: string; blocks: Block[] };
 

@@ -1,5 +1,5 @@
 import { t } from "@/lib/app/i18n";
-import type { ButtonBlock, CountdownBlock, PlaceBlock, QaBlock, StaysBlock, TableBlock, TimelineBlock } from "@/lib/pages/types";
+import type { ButtonBlock, CountdownBlock, FlightsBlock, PlaceBlock, QaBlock, StaysBlock, TableBlock, TimelineBlock } from "@/lib/pages/types";
 
 import { DIM, SUB, type Look } from "./shared";
 
@@ -224,6 +224,48 @@ export function Stays({ block, mood, path }: { block: StaysBlock; path?: string 
             </li>
           );
         })}
+      </ul>
+    </div>
+  );
+}
+
+/** How to get there: a row for each city people come from, with its cheapest fare. */
+export function Flights({ block, mood }: { block: FlightsBlock } & Look) {
+  return (
+    <div data-build>
+      {block.datesText ? (
+        <p dir="auto" className={`pg-tab mb-4 text-[15px] font-bold ${SUB}`}>
+          {block.datesText}
+        </p>
+      ) : null}
+      <ul className={rule(mood)}>
+        {block.items.map((f) => (
+          <li key={`${f.origin}${f.destination}`} className="flex items-start justify-between gap-4 border-b border-[var(--hair)] py-4">
+            <div className="min-w-0">
+              <p dir="auto" className={strong(mood)}>
+                {f.from} → {f.to}
+              </p>
+              {f.note ? (
+                <p dir="auto" className="mt-1 text-[14.5px] font-semibold leading-[20px]">
+                  {f.note}
+                </p>
+              ) : null}
+              {f.details ? (
+                <p dir="auto" className={`mt-1 text-[13px] font-medium leading-[18px] ${SUB}`}>
+                  {f.details}
+                </p>
+              ) : null}
+            </div>
+            <div className="max-w-[46%] shrink-0 text-end">
+              {f.price ? <p className="pg-tab text-[19px] font-extrabold leading-[24px] tracking-[-0.02em]">{f.price}</p> : null}
+              {f.priceNote ? (
+                <p dir="auto" className={`text-[12.5px] font-medium leading-[17px] ${SUB}`}>
+                  {f.priceNote}
+                </p>
+              ) : null}
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   );
