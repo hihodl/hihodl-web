@@ -314,5 +314,14 @@
   "trip.voteFailed": "投票できませんでした。もう一度お試しください。",
   "trip.toPick": "候補",
   "trip.dayRoute": "この日のルートを見る",
-  "trip.waysCredit": "移動時間: {name}"
+  "trip.waysCredit": "移動時間: {name}",
+  "page.holdOnlyTitle": "このページはHOLDを使っている人向けです。",
+  "page.holdOnlyBody": "アプリで開いてご覧ください。",
+  "page.missingTitle": "このリンクは使えなくなりました。",
+  "page.missingBody": "共有した人が共有を停止したか、リンクの期限が切れた可能性があります。リンクをすべてコピーしたか確認してください。",
+  "page.unreachableTitle": "現在このページを読み込めません。",
+  "page.asOf": "リアルタイムの数字（{date}時点）。",
+  "page.makeTitle": "HOLDでこんなページを作ろう",
+  "page.makeBody": "AIアシスタントにお金のレポートを頼んでみてください。リアルタイムの数字からページを作り、そのまま送れます。",
+  "page.metaDescription": "HOLDで作られたページ。"
 }

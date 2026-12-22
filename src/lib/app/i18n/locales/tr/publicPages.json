@@ -314,5 +314,14 @@
   "trip.voteFailed": "Oy kaydedilmedi. Tekrar dene.",
   "trip.toPick": "Seçenekler",
   "trip.dayRoute": "Günün rotasını gör",
-  "trip.waysCredit": "Yol süreleri: {name}"
+  "trip.waysCredit": "Yol süreleri: {name}",
+  "page.holdOnlyTitle": "Bu sayfa HOLD kullananlar için.",
+  "page.holdOnlyBody": "Görmek için uygulamada aç.",
+  "page.missingTitle": "Bu bağlantı artık çalışmıyor.",
+  "page.missingBody": "Paylaşan kişi paylaşmayı durdurmuş ya da bağlantının süresi dolmuş olabilir. Tamamını kopyaladığından emin ol.",
+  "page.unreachableTitle": "Bu sayfayı şu anda yükleyemedik.",
+  "page.asOf": "Canlı rakamlar, {date} tarihinde okundu.",
+  "page.makeTitle": "HOLD ile bunun gibi sayfalar yap",
+  "page.makeBody": "Yapay zekâ asistanından paran için bir rapor iste. Sayfayı canlı rakamlarınla çizer, göndermeye hazır.",
+  "page.metaDescription": "HOLD ile yapılmış bir sayfa."
 }

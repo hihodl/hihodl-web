@@ -314,5 +314,14 @@
   "trip.voteFailed": "Je stem is niet opgeslagen. Probeer het opnieuw.",
   "trip.toPick": "Om uit te kiezen",
   "trip.dayRoute": "Bekijk de route van de dag",
-  "trip.waysCredit": "Reistijden: {name}"
+  "trip.waysCredit": "Reistijden: {name}",
+  "page.holdOnlyTitle": "Deze pagina is voor mensen met HOLD.",
+  "page.holdOnlyBody": "Open hem in de app om hem te zien.",
+  "page.missingTitle": "Deze link werkt niet meer.",
+  "page.missingBody": "Wie hem deelde, deelt hem misschien niet meer, of de link is verlopen. Controleer of je hem helemaal hebt gekopieerd.",
+  "page.unreachableTitle": "We konden deze pagina nu niet laden.",
+  "page.asOf": "Live cijfers, gelezen op {date}.",
+  "page.makeTitle": "Maak pagina's zoals deze met HOLD",
+  "page.makeBody": "Vraag je AI-assistent om een overzicht van je geld. Die tekent de pagina uit je live cijfers, klaar om te versturen.",
+  "page.metaDescription": "Een pagina gemaakt met HOLD."
 }

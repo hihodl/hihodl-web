@@ -314,5 +314,14 @@
   "trip.voteFailed": "บันทึกโหวตไม่สำเร็จ ลองอีกครั้ง",
   "trip.toPick": "ให้เลือก",
   "trip.dayRoute": "ดูเส้นทางของวันนี้",
-  "trip.waysCredit": "เวลาเดินทาง: {name}"
+  "trip.waysCredit": "เวลาเดินทาง: {name}",
+  "page.holdOnlyTitle": "หน้านี้สำหรับผู้ใช้ HOLD",
+  "page.holdOnlyBody": "เปิดในแอปเพื่อดู",
+  "page.missingTitle": "ลิงก์นี้ใช้ไม่ได้แล้ว",
+  "page.missingBody": "ผู้ที่แชร์อาจหยุดแชร์แล้ว หรือลิงก์หมดอายุ ตรวจสอบว่าคัดลอกลิงก์มาครบ",
+  "page.unreachableTitle": "ไม่สามารถโหลดหน้านี้ได้ในขณะนี้",
+  "page.asOf": "ตัวเลขแบบสด อ่านเมื่อ {date}",
+  "page.makeTitle": "สร้างหน้าแบบนี้ด้วย HOLD",
+  "page.makeBody": "ขอรายงานเรื่องเงินจากผู้ช่วย AI ของคุณ ระบบจะวาดหน้าจากตัวเลขสดของคุณ พร้อมส่งได้ทันที",
+  "page.metaDescription": "หน้าที่สร้างด้วย HOLD"
 }

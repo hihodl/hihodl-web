@@ -314,5 +314,14 @@
   "trip.voteFailed": "Suara tidak tersimpan. Coba lagi.",
   "trip.toPick": "Untuk dipilih",
   "trip.dayRoute": "Lihat rute hari ini",
-  "trip.waysCredit": "Waktu tempuh: {name}"
+  "trip.waysCredit": "Waktu tempuh: {name}",
+  "page.holdOnlyTitle": "Halaman ini untuk pengguna HOLD.",
+  "page.holdOnlyBody": "Buka di aplikasi untuk melihatnya.",
+  "page.missingTitle": "Tautan ini sudah tidak berfungsi.",
+  "page.missingBody": "Orang yang membagikannya mungkin sudah berhenti membagikan, atau tautannya sudah berakhir. Pastikan kamu menyalinnya secara lengkap.",
+  "page.unreachableTitle": "Kami tidak bisa memuat halaman ini sekarang.",
+  "page.asOf": "Angka langsung, dibaca pada {date}.",
+  "page.makeTitle": "Buat halaman seperti ini dengan HOLD",
+  "page.makeBody": "Minta asisten AI-mu membuat laporan uangmu. Ia menggambar halaman dari angka langsungmu, siap dikirim.",
+  "page.metaDescription": "Halaman yang dibuat dengan HOLD."
 }

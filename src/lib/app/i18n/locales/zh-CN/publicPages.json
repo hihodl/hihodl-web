@@ -314,5 +314,14 @@
   "trip.voteFailed": "投票没有保存成功,请再试一次。",
   "trip.toPick": "待选",
   "trip.dayRoute": "查看当天路线",
-  "trip.waysCredit": "路程时间:{name}"
+  "trip.waysCredit": "路程时间:{name}",
+  "page.holdOnlyTitle": "此页面仅供 HOLD 用户查看。",
+  "page.holdOnlyBody": "在应用中打开即可查看。",
+  "page.missingTitle": "此链接已失效。",
+  "page.missingBody": "分享者可能已停止分享，或链接已过期。请检查是否完整复制了链接。",
+  "page.unreachableTitle": "暂时无法加载此页面。",
+  "page.asOf": "实时数据，读取于 {date}。",
+  "page.makeTitle": "用 HOLD 制作这样的页面",
+  "page.makeBody": "让你的 AI 助手生成一份资金报告。它会用你的实时数据绘制页面，随时可以发送。",
+  "page.metaDescription": "用 HOLD 制作的页面。"
 }

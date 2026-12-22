@@ -34,6 +34,10 @@ const nextConfig = {
       doc("/.well-known/poppy.json", "poppy"),
       doc("/auth.md", "auth-md"),
       doc("/.well-known/search", "search"),
+      // A shared page (Pages v1): hihodl.xyz/@<handle>/<name>. An app folder
+      // starting with "@" would be a parallel route, so it lives at
+      // /pages/[handle]/[name].
+      { source: "/@:handle/:name", destination: "/pages/:handle/:name" },
     ];
   },
 
@@ -106,6 +110,24 @@ const nextConfig = {
       },
       {
         source: "/b/:token*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      // A shared page (Pages v1, /@<handle>/<name>, served from /pages/), the
+      // same as a shared trip.
+      {
+        source: "/@:handle/:name",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+      {
+        source: "/pages/:path*",
         headers: [
           { key: "Cache-Control", value: "private, no-store, max-age=0" },
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
