@@ -9,6 +9,7 @@ import { ListingWizard } from "@/components/creator/ListingWizard";
 
 export const metadata: Metadata = { title: "Edit draft" };
 
-export default function EditListingPage({ params }: { params: { spaceId: string } }) {
-  return <ListingWizard spaceId={params.spaceId} />;
+export default async function EditListingPage(props: { params: Promise<{ spaceId: string }> }) {
+ const params = await props.params;
+ return <ListingWizard spaceId={params.spaceId} />;
 }

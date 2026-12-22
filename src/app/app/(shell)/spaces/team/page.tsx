@@ -44,7 +44,7 @@ export const metadata: Metadata = { title: "Team" };
 async function preview(code: string): Promise<SeatLookup> {
   try {
     const res = await fetch(`${AD_SPACE_API}/public/team/invite/${encodeURIComponent(code)}`, {
-      headers: upstreamHeaders(headers()),
+      headers: upstreamHeaders(await headers()),
       cache: "no-store",
       signal: AbortSignal.timeout(4_000),
     });
@@ -63,7 +63,8 @@ async function preview(code: string): Promise<SeatLookup> {
   }
 }
 
-export default async function TeamPage({ searchParams }: { searchParams: { seat?: string; tab?: string } }) {
+export default async function TeamPage(props: { searchParams: Promise<{ seat?: string; tab?: string }> }) {
+  const searchParams = await props.searchParams;
   const seat = isSeatCode(searchParams.seat) ? searchParams.seat : null;
   if (!seat) return <TeamScreen tab={searchParams.tab ?? null} />;
   const lookup = await preview(seat);

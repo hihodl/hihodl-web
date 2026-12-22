@@ -11,7 +11,8 @@ import { GroupInsights } from "@/components/app/payments/GroupInsights";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Group insights" };
 
-export default function GroupInsightsPage({ params }: { params: { groupId: string } }) {
-  if (!/^[A-Za-z0-9_-]{1,64}$/.test(params.groupId)) notFound();
-  return <GroupInsights groupId={params.groupId} />;
+export default async function GroupInsightsPage(props: { params: Promise<{ groupId: string }> }) {
+ const params = await props.params;
+ if (!/^[A-Za-z0-9_-]{1,64}$/.test(params.groupId)) notFound();
+ return <GroupInsights groupId={params.groupId} />;
 }

@@ -16,7 +16,8 @@ import { getSponsorPage } from "@/lib/ad-space/server";
 const CACHE = "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400";
 const SHORT = { "Cache-Control": "public, max-age=60, s-maxage=60" };
 
-export async function GET(_req: Request, { params }: { params: { lumaKey: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ lumaKey: string }> }) {
+  const params = await props.params;
   const found = await getSponsorPage(params.lumaKey, 300);
 
   if (found.kind === "found") {

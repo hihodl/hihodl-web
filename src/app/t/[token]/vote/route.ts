@@ -12,7 +12,8 @@ import { TRIP_PAGE_TOKEN_RE } from "@/lib/trip-page/server";
  */
 export const dynamic = "force-dynamic";
 
-export async function POST(req: Request, { params }: { params: { token: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   if (!TRIP_PAGE_TOKEN_RE.test(params.token)) return NextResponse.json({ error: "not_found" }, { status: 404 });
   let body: unknown;
   try {
@@ -23,7 +24,7 @@ export async function POST(req: Request, { params }: { params: { token: string }
   try {
     const res = await fetch(`${API_BASE}/trip-pages/${encodeURIComponent(params.token)}/votes`, {
       method: "POST",
-      headers: upstreamHeaders(headers(), { "content-type": "application/json" }),
+      headers: upstreamHeaders(await headers(), { "content-type": "application/json" }),
       body: JSON.stringify(body),
       cache: "no-store",
       signal: AbortSignal.timeout(8_000),

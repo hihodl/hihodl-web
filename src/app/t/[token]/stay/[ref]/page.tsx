@@ -23,9 +23,10 @@ import { decimal, kilometres, money } from "../../words";
  */
 export const dynamic = "force-dynamic";
 
-const load = cache((token: string, ref: string) => getTripStay(token, ref, headers()));
+const load = cache(async (token: string, ref: string) => getTripStay(token, ref, await headers()));
 
-export async function generateMetadata({ params }: { params: { token: string; ref: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ token: string; ref: string }> }): Promise<Metadata> {
+  const params = await props.params;
   await applyRequestLocale();
   const found = await load(params.token, params.ref);
   return {
@@ -36,7 +37,8 @@ export async function generateMetadata({ params }: { params: { token: string; re
   };
 }
 
-export default async function TripStayPage({ params }: { params: { token: string; ref: string } }) {
+export default async function TripStayPage(props: { params: Promise<{ token: string; ref: string }> }) {
+  const params = await props.params;
   await applyRequestLocale();
   const d = await load(params.token, params.ref);
   if (!d) notFound();

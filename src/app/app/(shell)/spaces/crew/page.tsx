@@ -12,9 +12,10 @@ import { CrewScreen } from "@/components/app/spaces/CrewScreen";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Crew" };
 
-export default function CrewPage({ searchParams }: { searchParams: { crew?: string; join?: string } }) {
-  const crewId = typeof searchParams.crew === "string" && /^[0-9a-f-]{36}$/i.test(searchParams.crew) ? searchParams.crew : null;
-  // Link codes are 24 random bytes, base64url: anything else is not one.
-  const join = typeof searchParams.join === "string" && /^[A-Za-z0-9_-]{16,128}$/.test(searchParams.join) ? searchParams.join : null;
-  return <CrewScreen crewId={crewId} join={join} />;
+export default async function CrewPage(props: { searchParams: Promise<{ crew?: string; join?: string }> }) {
+ const searchParams = await props.searchParams;
+ const crewId = typeof searchParams.crew === "string" && /^[0-9a-f-]{36}$/i.test(searchParams.crew) ? searchParams.crew : null;
+ // Link codes are 24 random bytes, base64url: anything else is not one.
+ const join = typeof searchParams.join === "string" && /^[A-Za-z0-9_-]{16,128}$/.test(searchParams.join) ? searchParams.join : null;
+ return <CrewScreen crewId={crewId} join={join} />;
 }

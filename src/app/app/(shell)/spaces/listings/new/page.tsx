@@ -13,7 +13,10 @@ import { parseInspiredByParam } from "@/lib/creator/inspired-by";
 
 export const metadata: Metadata = { title: "New listing" };
 
-export default function NewListingPage({ searchParams }: { searchParams: { template?: string; inspiredBy?: string; claim?: string } }) {
+export default async function NewListingPage(
+  props: { searchParams: Promise<{ template?: string; inspiredBy?: string; claim?: string }> }
+) {
+  const searchParams = await props.searchParams;
   const claim = searchParams.claim && /^[A-Za-z0-9-]{1,64}$/.test(searchParams.claim) ? searchParams.claim : null;
   return (
     <ListingWizard

@@ -65,8 +65,9 @@ function money(cents: number): { whole: string; frac: string } {
   return { whole: Number(whole).toLocaleString("en-US"), frac: `.${frac}` };
 }
 
-export default async function ReceiptPage({ params }: { params: { token: string } }) {
-  const found = await getReceipt(params.token, headers());
+export default async function ReceiptPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
+  const found = await getReceipt(params.token, await headers());
   if (found.kind === "missing") notFound();
 
   return (

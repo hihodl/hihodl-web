@@ -25,7 +25,8 @@ function short(id: string): string {
   return id.length > 12 ? `${id.slice(0, 4)}…${id.slice(-4)}` : id;
 }
 
-export async function GET(req: Request, { params }: { params: { token: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const found = await getReceipt(params.token, req.headers);
   if (found.kind === "missing") return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
   if (found.kind !== "found") return new Response("Try again in a moment", { status: 503, headers: { "Cache-Control": "no-store" } });

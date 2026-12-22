@@ -20,7 +20,8 @@ import { getPublicCreator } from "@/lib/ad-space/server";
 
 const CACHE = "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400";
 
-export async function GET(_req: Request, { params }: { params: { handle: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ handle: string }> }) {
+  const params = await props.params;
   const found = await getPublicCreator(params.handle, 300);
   if (found.kind === "missing") return new Response("Not found", { status: 404 });
 

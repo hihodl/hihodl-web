@@ -819,7 +819,7 @@ function AmountLine({
   onChange,
   label,
 }: {
-  inputRef: React.RefObject<HTMLInputElement>;
+  inputRef: React.RefObject<HTMLInputElement | null>;
   symbol: string;
   fixedText: string | null;
   text: string;

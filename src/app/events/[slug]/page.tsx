@@ -41,7 +41,8 @@ function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const found = await getPublicEvent(params.slug);
   if (found.kind !== "found") {
     return { title: "HiSpace", robots: { index: false, follow: false } };
@@ -91,13 +92,14 @@ function eventMetadata({ event, tabs }: EventPageData): Metadata {
   };
 }
 
-export default async function EventPage({
-  params,
-  searchParams,
-}: {
-  params: Params;
-  searchParams: SearchParams;
-}) {
+export default async function EventPage(
+  props: {
+    params: Promise<Params>;
+    searchParams: Promise<SearchParams>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   // Slugs are lowercase. "/events/TOKEN2049-Singapore-2026", typed from a
   // poster, is the same event: send it to the one address that exists.
   const lower = params.slug.toLowerCase();

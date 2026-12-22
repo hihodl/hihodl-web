@@ -33,8 +33,9 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
-export default async function OfferPage({ params }: { params: { token: string } }) {
-  const found = await getOffer(params.token, headers());
+export default async function OfferPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
+  const found = await getOffer(params.token, await headers());
   if (found.kind === "missing") notFound();
 
   // The full space carries what the checkout needs (chains, fee, the spot).

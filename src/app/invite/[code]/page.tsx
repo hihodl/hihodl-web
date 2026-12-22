@@ -17,13 +17,14 @@ import InviteRedirect from "./InviteRedirect";
 
 const BANNER = { url: "/banner-social.png", width: 1200, height: 630, alt: "HOLD", type: "image/png" };
 
-export async function generateMetadata({ searchParams }: { searchParams: { group?: string | string[] } }): Promise<Metadata> {
+export async function generateMetadata(props: { searchParams: Promise<{ group?: string | string[] }> }): Promise<Metadata> {
+  const searchParams = await props.searchParams;
   const group = searchParams.group;
   if (!isGroupCode(group)) return {};
   let card = null;
   try {
     const res = await fetch(`${API_BASE}/group-cards/${encodeURIComponent(group)}`, {
-      headers: upstreamHeaders(headers()),
+      headers: upstreamHeaders(await headers()),
       // A rename shows within minutes; a chat app reads a card once per share.
       next: { revalidate: 300 },
       signal: AbortSignal.timeout(3000),

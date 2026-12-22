@@ -36,9 +36,10 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
-export default async function EnquiryPage({ params }: { params: { token: string } }) {
+export default async function EnquiryPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const language = await applyRequestLocale();
-  const found = await getEnquiry(params.token, headers());
+  const found = await getEnquiry(params.token, await headers());
   if (found.kind === "missing") notFound();
 
   // The full space carries the seller's company and logo, the spot's price, and its address.

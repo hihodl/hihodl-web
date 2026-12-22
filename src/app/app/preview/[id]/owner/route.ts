@@ -22,7 +22,8 @@ export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "private, no-store, max-age=0", "X-Robots-Tag": "noindex" };
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const auth = request.headers.get("authorization") ?? "";
   const token = /^Bearer ([A-Za-z0-9_.-]{1,8192})$/.exec(auth)?.[1] ?? null;
   if (!token) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE });

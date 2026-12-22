@@ -22,8 +22,8 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
 };
 
-export default function WelcomeLayout({ children }: { children: ReactNode }) {
-  const base = spacesBaseFor(headers().get("host"));
+export default async function WelcomeLayout({ children }: { children: ReactNode }) {
+  const base = spacesBaseFor((await headers()).get("host"));
   return (
     <SpacesBaseProvider base={base}>
       <SpacesGround>{children}</SpacesGround>

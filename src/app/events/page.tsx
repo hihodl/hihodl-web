@@ -49,7 +49,8 @@ function href(packagesOnly: boolean, city: string | null): string {
   return s ? `/events?${s}` : "/events";
 }
 
-export default async function EventsIndex({ searchParams }: { searchParams: SearchParams }) {
+export default async function EventsIndex(props: { searchParams: Promise<SearchParams> }) {
+  const searchParams = await props.searchParams;
   const language = await applyRequestLocale();
   const packagesOnly = one(searchParams.packages) === "1";
   const rows = await listUpcomingEvents({ hasPackages: packagesOnly });

@@ -31,11 +31,12 @@ export const dynamic = "force-dynamic";
 
 type Params = { token: string };
 
-const load = cache((token: string) => getSponsorReport(token, headers()));
+const load = cache(async (token: string) => getSponsorReport(token, await headers()));
 
 const NOINDEX: Metadata["robots"] = { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } };
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   await applyRequestLocale();
   const found = await load(params.token);
   const base: Metadata = { robots: NOINDEX, referrer: "no-referrer", alternates: { canonical: null } };
@@ -75,7 +76,8 @@ const PRINT_CSS = `
 }
 `;
 
-export default async function ReportPage({ params }: { params: Params }) {
+export default async function ReportPage(props: { params: Promise<Params> }) {
+  const params = await props.params;
   await applyRequestLocale();
   const found = await load(params.token);
   if (found.kind === "missing") notFound();

@@ -52,13 +52,14 @@ function milestone(searchParams: SearchParams, fallback: number): string {
   return typeof m === "string" && /^\d{1,4}$/.test(m) ? m : String(fallback);
 }
 
-export async function generateMetadata({
-  params,
-  searchParams,
-}: {
-  params: Params;
-  searchParams: SearchParams;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<Params>;
+    searchParams: Promise<SearchParams>;
+  }
+): Promise<Metadata> {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const found = await getPublicSpace(params.handle, params.slug);
   if (found.kind !== "found") {
     return { title: "HiSpace", robots: { index: false, follow: false } };
@@ -106,7 +107,8 @@ function spaceMetadata(s: Space, searchParams: SearchParams): Metadata {
   };
 }
 
-export default async function AdSpacePage({ params }: { params: Params }) {
+export default async function AdSpacePage(props: { params: Promise<Params> }) {
+  const params = await props.params;
   // The viewer's language, before anything below draws a word.
   const language = await applyRequestLocale();
   const found = await getPublicSpace(params.handle, params.slug);

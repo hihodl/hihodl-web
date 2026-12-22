@@ -38,7 +38,8 @@ type Params = { slug: string };
 
 export const revalidate = 10;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const found = await getPublicBrief(params.slug);
   if (found.kind !== "found") {
     return { title: "Brief · HiSpace", robots: { index: false, follow: false } };
@@ -72,7 +73,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-export default async function BriefPage({ params }: { params: Params }) {
+export default async function BriefPage(props: { params: Promise<Params> }) {
+  const params = await props.params;
   const found = await getPublicBrief(params.slug);
   if (found.kind === "missing") notFound();
 
