@@ -22,7 +22,7 @@ import type { PageGround, PageView, PublicPage, StayView } from "./types";
 export const PAGE_HANDLE_RE = /^[a-z0-9_]{1,40}$/;
 export const PAGE_NAME_RE = /^[a-z0-9-]{2,64}$/;
 
-export type PageLookup = { kind: "found"; page: PageView } | { kind: "hold_only" } | { kind: "missing" } | { kind: "unreachable" };
+export type PageLookup = { kind: "found"; page: PageView; canUse: boolean } | { kind: "hold_only" } | { kind: "missing" } | { kind: "unreachable" };
 
 const isPage = (p: unknown): p is PageView => {
   const v = p as PageView | null;
@@ -40,7 +40,7 @@ export async function getSharedPage(handle: string, name: string, from: Headers 
     if (res.status === 404 || res.status === 400) return { kind: "missing" };
     if (!res.ok) return { kind: "unreachable" };
     const data = ((await res.json()) as { data?: Partial<PublicPage> })?.data;
-    if (data?.access === "link" && isPage(data.page)) return { kind: "found", page: data.page };
+    if (data?.access === "link" && isPage(data.page)) return { kind: "found", page: data.page, canUse: (data as { canUse?: unknown }).canUse === true };
     return data?.access === "hold" ? { kind: "hold_only" } : { kind: "unreachable" };
   } catch {
     return { kind: "unreachable" };

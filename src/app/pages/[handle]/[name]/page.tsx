@@ -140,7 +140,7 @@ export default async function SharedPage(props: Params) {
           page={page}
           path={`/${inApp}`}
           meta={page.kind === "money" ? <PageFoot.AsOf at={page.asOf} /> : null}
-          foot={<PageFoot inApp={inApp} />}
+          foot={<PageFoot inApp={inApp} canUse={found.canUse} />}
         />
       </main>
       <OwnerGround

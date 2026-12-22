@@ -1,5 +1,5 @@
 import { t } from "@/lib/app/i18n";
-import type { ButtonBlock, CountdownBlock, FlightsBlock, PlaceBlock, QaBlock, StaysBlock, TableBlock, TimelineBlock } from "@/lib/pages/types";
+import type { ButtonBlock, CountdownBlock, FlightsBlock, PayBlock, PhotoBlock, PlaceBlock, QaBlock, StaysBlock, TableBlock, TimelineBlock } from "@/lib/pages/types";
 
 import { DIM, SUB, type Look } from "./shared";
 
@@ -124,6 +124,55 @@ export function LinkButton({ block }: { block: ButtonBlock }) {
       </a>
       {/* Where it goes, so a button never hides its address. */}
       <p className={`mt-2 text-[12.5px] font-semibold ${DIM}`}>{new URL(url).hostname.replace(/^www\./, "")}</p>
+    </div>
+  );
+}
+
+/** The maker's photo in its own shape; its room is kept before it arrives, so nothing jumps. */
+export function Photo({ block }: { block: PhotoBlock }) {
+  const url = https(block.url);
+  if (!url) return null;
+  return (
+    <figure data-build>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a private photo behind a short link */}
+      <img
+        src={url}
+        alt={block.caption ?? ""}
+        width={block.width}
+        height={block.height}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        className="h-auto max-h-[80vh] w-full rounded-[24px] border border-[var(--line)] bg-[var(--card)] object-cover"
+      />
+      {block.caption ? (
+        <figcaption dir="auto" className={`mt-3 text-[14px] font-medium leading-[20px] ${SUB}`}>
+          {block.caption}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+/** Paying the page's maker through their pay link. Only ever hihodl.xyz's own pay page. */
+export function Pay({ block, mood }: { block: PayBlock } & Look) {
+  if (!/^https:\/\/hihodl\.xyz\/pay\/[A-Za-z0-9_-]+$/.test(block.url)) return null;
+  return (
+    <div data-build className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[var(--line)] bg-[var(--card)] p-5">
+      <div className="min-w-0">
+        <p dir="auto" className={strong(mood)}>
+          {block.title}
+        </p>
+        {block.note ? (
+          <p dir="auto" className={`mt-1 text-[14px] font-medium ${SUB}`}>
+            {block.note}
+          </p>
+        ) : null}
+      </div>
+      <a href={block.url} target="_blank" rel="noopener noreferrer nofollow" className={PILL}>
+        <span dir="auto" className="truncate">
+          {block.label}
+        </span>
+      </a>
     </div>
   );
 }
