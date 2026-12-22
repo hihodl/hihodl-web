@@ -95,7 +95,7 @@ export default async function SharedTripPage({ params }: { params: { token: stri
     );
   }
   return (
-    <Frame bar tint={found.trip.tint}>
+    <Frame bar>
       <Trip trip={found.trip} token={params.token} />
     </Frame>
   );

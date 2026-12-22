@@ -5,12 +5,15 @@ import { PageDoc } from "@/components/pages/PageDoc";
 import { PageFoot } from "@/components/pages/PageFoot";
 import { applyRequestLocale } from "@/lib/app/i18n/server";
 import { GALLERY_PAGES } from "@/lib/pages/sample";
+import { GROUND_COLOURS, GROUND_GRADIENTS, groundCss, type PageGround } from "@/lib/pages/grounds";
 import { MONEY_CATEGORY_COLORS } from "@/lib/pages/types";
 
 /**
  * /pages/gallery: every block of a shared page in every variant and every mood,
- * with sample money, light and dark (the switch top right), to judge the look
- * before a real page exists. Linked from nowhere, never indexed. A static
+ * with sample money, in the HOLD / Light / Dark looks (the switch top right),
+ * to judge the look before a real page exists. Every ground a maker can pick
+ * is shown; `?ground=<id>` puts the whole gallery on one (e.g. ?ground=pine,
+ * ?ground=colour:rose). `?look=light|dark` opens it in that look. Linked from nowhere, never indexed. A static
  * segment beside /pages/[handle]/[name], which needs two segments.
  */
 
@@ -23,10 +26,25 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function PagesGallery() {
+const readParam = (v: string | string[] | undefined): PageGround | null => {
+  const s = Array.isArray(v) ? v[0] : v;
+  if (!s) return null;
+  const [kind, id] = s.includes(":") ? s.split(":") : ["ground", s];
+  if (kind === "ground" && GROUND_GRADIENTS[id]) return { kind: "gradient", id };
+  if (kind === "colour" && GROUND_COLOURS[id]) return { kind: "colour", id };
+  return null;
+};
+
+export default async function PagesGallery({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
   await applyRequestLocale();
+  const forced = readParam(searchParams?.ground);
+  const look = searchParams?.look === "light" || searchParams?.look === "dark" ? searchParams.look : undefined;
+  const grounds: Array<{ value: string; g: PageGround }> = [
+    ...Object.keys(GROUND_GRADIENTS).map((id) => ({ value: id, g: { kind: "gradient", id } as PageGround })),
+    ...Object.keys(GROUND_COLOURS).map((id) => ({ value: `colour:${id}`, g: { kind: "colour", id } as PageGround })),
+  ];
   return (
-    <Frame>
+    <Frame ground={forced} look={look}>
       <main className="flex flex-1 flex-col pb-10 pt-2">
         <div className="mx-auto w-full max-w-[880px]">
           <p className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--sub)]">Pages v1 · review</p>
@@ -38,6 +56,16 @@ export default async function PagesGallery() {
               </a>
             ))}
           </nav>
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Grounds a maker can pick">
+            {grounds.map(({ value, g }) => (
+              <li key={value}>
+                <a href={`?ground=${value}`} title={value} className="flex flex-col items-center gap-1 text-[11px] font-bold text-[color:var(--sub)]">
+                  <span className="h-12 w-9 rounded-[10px] border border-[var(--chip-line)]" style={{ background: groundCss(g) }} />
+                  {g.id}
+                </a>
+              </li>
+            ))}
+          </ul>
           <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5" aria-label="Category palette">
             {Object.entries(MONEY_CATEGORY_COLORS).map(([k, c]) => (
               <li key={k} className="flex items-center gap-1.5 text-[12px] font-bold text-[color:var(--sub)]">
@@ -50,7 +78,7 @@ export default async function PagesGallery() {
         {GALLERY_PAGES.map((g) => (
           <div key={g.id} className="mt-16 sm:mt-24">
             <p className="mx-auto mb-4 w-full max-w-[880px] border-b border-dashed border-[var(--chip-line)] pb-2 font-mono text-[12px] text-[color:var(--dim)]">{g.note}</p>
-            <PageDoc anchor={g.id} page={g.page} meta={<PageFoot.AsOf at={g.page.asOf} />} foot={g.id === "empty" ? <PageFoot /> : null} />
+            <PageDoc anchor={g.id} page={forced ? { ...g.page, theme: { ...g.page.theme, ground: forced } } : g.page} meta={<PageFoot.AsOf at={g.page.asOf} />} foot={g.id === "empty" ? <PageFoot /> : null} />
           </div>
         ))}
       </main>

@@ -1,3 +1,4 @@
+import type { PageGround } from "./grounds";
 import { MONEY_CATEGORY_COLORS as C, type Block, type PageMood, type PageSection, type PageView } from "./types";
 
 /**
@@ -87,30 +88,27 @@ const sections = (): PageSection[] => [
   },
 ];
 
-const page = (id: string, mood: PageMood, theme: PageView["theme"]["cover"], accent: string, title: string): PageView => ({
+const page = (id: string, mood: PageMood, ground: PageGround, accent: string, title: string): PageView => ({
   id,
   kind: "money",
   title,
   subtitle: "1 Nov – 30 Nov 2026",
   asOf: "2026-12-01T09:12:00.000Z",
   locale: "en",
-  theme: { mood, accent, cover: theme },
+  theme: { mood, accent, ground },
   sections: sections(),
 });
 
+/** Each sample on a different ground; ?ground=<id> in the gallery puts all of them on one. */
 export const GALLERY_PAGES: Array<{ id: string; note: string; page: PageView }> = [
-  { id: "calm", note: "calm · colour field (eating out → groceries)", page: page("calm", "calm", { type: "field", colors: [C.eating_out, C.groceries] }, C.eating_out, "My money · November") },
-  { id: "bold", note: "bold · colour field (travel → bills)", page: page("bold", "bold", { type: "field", colors: [C.travel, C.bills] }, C.travel, "My money · November") },
-  {
-    id: "editorial",
-    note: "editorial · photo with a tint",
-    page: page("editorial", "editorial", { type: "photo", url: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=1600&q=80", tint: C.bills }, C.bills, "November, in money"),
-  },
+  { id: "calm", note: "calm · Lake (HiChat's ground, the default)", page: page("calm", "calm", { kind: "gradient", id: "lake" }, C.eating_out, "My money · November") },
+  { id: "bold", note: "bold · Night", page: page("bold", "bold", { kind: "gradient", id: "night" }, C.travel, "My money · November") },
+  { id: "editorial", note: "editorial · Dusk", page: page("editorial", "editorial", { kind: "gradient", id: "dusk" }, C.bills, "November, in money") },
   {
     id: "empty",
-    note: "empty period · calm, default accent",
+    note: "empty period · calm · colour Violet",
     page: {
-      ...page("empty", "calm", { type: "field", colors: ["#5B8CFF", "#1E293B"] }, "#5B8CFF", "My money · December"),
+      ...page("empty", "calm", { kind: "colour", id: "violet" }, "#5B8CFF", "My money · December"),
       subtitle: "1 Dec – 31 Dec 2026",
       sections: [{ id: "numbers", label: "SPENDING · DECEMBER", heading: "The numbers.", blocks: [{ type: "text", body: "Nothing spent in this period." }] }],
     },
