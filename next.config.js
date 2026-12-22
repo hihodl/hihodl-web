@@ -1,14 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    dangerouslyAllowSVG: true,
-    contentDispositionType: "attachment",
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-    remotePatterns: [
-      { protocol: "https", hostname: "storage.tally.so" },
-      { protocol: "https", hostname: "res.cloudinary.com" }
-    ]
-  },
+  // next/image only ever draws our own files in /public. No remote hosts and no
+  // SVG: Next 14 has an unpatched remote code execution in the optimizer with
+  // SVG files (fixed in 15.5), and anyone can upload to a shared image host.
   // /rewards is the HiPoints page. Two names for one thing was costing us the
   // only word customers actually use in the app. Permanent because the old URL
   // is in the sitemap and in the footer of every page we have shipped.
