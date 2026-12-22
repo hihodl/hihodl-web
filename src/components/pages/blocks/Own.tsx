@@ -153,47 +153,64 @@ export function Place({ block, mood }: { block: PlaceBlock } & Look) {
 /** Places to sleep as cards with their own photo (Alex, 22-Dec-2026: never a table of areas). */
 export function Stays({ block, mood }: { block: StaysBlock } & Look) {
   return (
-    <ul data-build className="grid gap-4 sm:grid-cols-2">
-      {block.items.map((s) => {
-        const photo = https(s.photoUrl);
-        const map = https(s.mapUrl);
-        return (
-          <li key={s.hotelId} className="flex flex-col overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--card)]">
-            {photo ? (
-              // eslint-disable-next-line @next/next/no-img-element -- the supplier's own photo
-              <img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" className="aspect-[16/10] w-full object-cover" />
-            ) : null}
-            <div className="flex flex-1 flex-col p-4">
-              <div className="flex items-start justify-between gap-3">
-                <p dir="auto" className={`min-w-0 ${strong(mood)}`}>
-                  {s.name}
-                </p>
-                {s.rating ? <span className="pg-tab shrink-0 rounded-full bg-[var(--chip)] px-2.5 py-1 text-[13px] font-extrabold">{s.rating}</span> : null}
-              </div>
-              {s.stars ? (
-                <p role="img" aria-label={`${s.stars}/5`} className={`mt-1 text-[12px] tracking-[0.12em] ${SUB}`}>
-                  {"★".repeat(Math.min(5, s.stars))}
-                </p>
+    <div data-build>
+      {block.nightsText ? (
+        <p dir="auto" className={`pg-tab mb-4 text-[15px] font-bold ${SUB}`}>
+          {block.nightsText}
+        </p>
+      ) : null}
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {block.items.map((s) => {
+          const photo = https(s.photoUrl);
+          const map = https(s.mapUrl);
+          return (
+            <li key={s.hotelId} className="flex flex-col overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--card)]">
+              {photo ? (
+                // eslint-disable-next-line @next/next/no-img-element -- the supplier's own photo
+                <img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" className="aspect-[16/10] w-full object-cover" />
               ) : null}
-              {s.note ? (
-                <p dir="auto" className="mt-2 text-[14.5px] font-semibold leading-[20px]">
-                  {s.note}
-                </p>
-              ) : null}
-              <div className="mt-auto flex items-end justify-between gap-3 pt-3">
-                <p dir="auto" className={`min-w-0 text-[13px] font-medium leading-[18px] ${SUB}`}>
-                  {s.area}
-                </p>
-                {map ? (
-                  <a href={map} target="_blank" rel="noopener noreferrer nofollow" aria-label={`${s.mapLabel}: ${s.name}`} className="inline-flex h-9 shrink-0 items-center rounded-full bg-[var(--solid)] px-4 text-[13.5px] font-extrabold text-[color:var(--on-solid)]">
-                    {s.mapLabel}
-                  </a>
+              <div className="flex flex-1 flex-col p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <p dir="auto" className={`min-w-0 ${strong(mood)}`}>
+                    {s.name}
+                  </p>
+                  {s.rating ? <span className="pg-tab shrink-0 rounded-full bg-[var(--chip)] px-2.5 py-1 text-[13px] font-extrabold">{s.rating}</span> : null}
+                </div>
+                {s.stars ? (
+                  <p role="img" aria-label={`${s.stars}/5`} className={`mt-1 text-[12px] tracking-[0.12em] ${SUB}`}>
+                    {"★".repeat(Math.min(5, s.stars))}
+                  </p>
                 ) : null}
+                {s.note ? (
+                  <p dir="auto" className="mt-2 text-[14.5px] font-semibold leading-[20px]">
+                    {s.note}
+                  </p>
+                ) : null}
+                {s.area ? (
+                  <p dir="auto" className={`mt-2 text-[13px] font-medium leading-[18px] ${SUB}`}>
+                    {s.area}
+                  </p>
+                ) : null}
+                <div className="mt-auto flex items-end justify-between gap-3 pt-3">
+                  <div className="min-w-0">
+                    {s.price ? <p className="pg-tab text-[22px] font-extrabold leading-[26px] tracking-[-0.02em]">{s.price}</p> : null}
+                    {s.priceNote ? (
+                      <p dir="auto" className={`text-[12.5px] font-medium leading-[17px] ${SUB}`}>
+                        {s.priceNote}
+                      </p>
+                    ) : null}
+                  </div>
+                  {map ? (
+                    <a href={map} target="_blank" rel="noopener noreferrer nofollow" aria-label={`${s.mapLabel}: ${s.name}`} className="inline-flex h-9 shrink-0 items-center rounded-full bg-[var(--solid)] px-4 text-[13.5px] font-extrabold text-[color:var(--on-solid)]">
+                      {s.mapLabel}
+                    </a>
+                  ) : null}
+                </div>
               </div>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
