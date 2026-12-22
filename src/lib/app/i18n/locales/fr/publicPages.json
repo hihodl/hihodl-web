@@ -326,5 +326,8 @@
   "page.metaDescription": "Une page créée avec HOLD.",
   "page.background": "Fond",
   "page.backgroundHint": "Vous seul voyez ceci. Toute personne ayant le lien verra le nouveau fond.",
-  "page.backgroundFailed": "Impossible d'enregistrer. Réessayez."
+  "page.backgroundFailed": "Impossible d'enregistrer. Réessayez.",
+  "page.backgroundGradients": "Dégradés",
+  "page.backgroundColours": "Couleurs",
+  "page.backgroundDone": "OK"
 }

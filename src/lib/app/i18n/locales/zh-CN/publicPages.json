@@ -326,5 +326,8 @@
   "page.metaDescription": "用 HOLD 制作的页面。",
   "page.background": "背景",
   "page.backgroundHint": "只有你能看到这里。拿到链接的人都会看到新背景。",
-  "page.backgroundFailed": "没能保存，请重试。"
+  "page.backgroundFailed": "没能保存，请重试。",
+  "page.backgroundGradients": "渐变",
+  "page.backgroundColours": "颜色",
+  "page.backgroundDone": "完成"
 }

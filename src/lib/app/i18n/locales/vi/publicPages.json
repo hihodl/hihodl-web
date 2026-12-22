@@ -326,5 +326,8 @@
   "page.metaDescription": "Một trang được tạo bằng HOLD.",
   "page.background": "Nền",
   "page.backgroundHint": "Chỉ bạn thấy mục này. Mọi người có liên kết sẽ thấy nền mới.",
-  "page.backgroundFailed": "Chưa lưu được. Hãy thử lại."
+  "page.backgroundFailed": "Chưa lưu được. Hãy thử lại.",
+  "page.backgroundGradients": "Dải màu",
+  "page.backgroundColours": "Màu",
+  "page.backgroundDone": "Xong"
 }

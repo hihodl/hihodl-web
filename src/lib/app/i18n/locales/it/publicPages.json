@@ -326,5 +326,8 @@
   "page.metaDescription": "Una pagina creata con HOLD.",
   "page.background": "Sfondo",
   "page.backgroundHint": "Lo vedi solo tu. Chi ha il link vedrà il nuovo sfondo.",
-  "page.backgroundFailed": "Non salvato. Riprova."
+  "page.backgroundFailed": "Non salvato. Riprova.",
+  "page.backgroundGradients": "Sfumature",
+  "page.backgroundColours": "Colori",
+  "page.backgroundDone": "Fatto"
 }

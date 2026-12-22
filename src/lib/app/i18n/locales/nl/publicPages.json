@@ -326,5 +326,8 @@
   "page.metaDescription": "Een pagina gemaakt met HOLD.",
   "page.background": "Achtergrond",
   "page.backgroundHint": "Alleen jij ziet dit. Iedereen met de link ziet de nieuwe achtergrond.",
-  "page.backgroundFailed": "Niet opgeslagen. Probeer het opnieuw."
+  "page.backgroundFailed": "Niet opgeslagen. Probeer het opnieuw.",
+  "page.backgroundGradients": "Verlopen",
+  "page.backgroundColours": "Kleuren",
+  "page.backgroundDone": "Klaar"
 }

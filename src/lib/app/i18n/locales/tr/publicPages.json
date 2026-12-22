@@ -326,5 +326,8 @@
   "page.metaDescription": "HOLD ile yapılmış bir sayfa.",
   "page.background": "Arka plan",
   "page.backgroundHint": "Bunu yalnızca sen görüyorsun. Bağlantıya sahip herkes yeni arka planı görür.",
-  "page.backgroundFailed": "Kaydedilemedi. Tekrar dene."
+  "page.backgroundFailed": "Kaydedilemedi. Tekrar dene.",
+  "page.backgroundGradients": "Geçişler",
+  "page.backgroundColours": "Renkler",
+  "page.backgroundDone": "Tamam"
 }

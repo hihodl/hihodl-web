@@ -42,7 +42,7 @@ export function Frame({ children, ground = null, bar = false, look }: { children
           <Link href="/" aria-label="HOLD">
             <Wordmark className="h-[18px] w-auto" />
           </Link>
-          {bar ? null : <ThemeSwitch light={t("publicPages.trip.light")} dark={t("publicPages.trip.dark")} />}
+          {bar ? null : <ThemeSwitch light={t("publicPages.trip.light")} dark={t("publicPages.trip.dark")} background={t("publicPages.page.background")} />}
         </header>
         {children}
       </div>

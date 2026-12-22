@@ -326,5 +326,8 @@
   "page.metaDescription": "หน้าที่สร้างด้วย HOLD",
   "page.background": "พื้นหลัง",
   "page.backgroundHint": "มีแค่คุณที่เห็นส่วนนี้ ทุกคนที่มีลิงก์จะเห็นพื้นหลังใหม่",
-  "page.backgroundFailed": "บันทึกไม่สำเร็จ ลองอีกครั้ง"
+  "page.backgroundFailed": "บันทึกไม่สำเร็จ ลองอีกครั้ง",
+  "page.backgroundGradients": "ไล่สี",
+  "page.backgroundColours": "สี",
+  "page.backgroundDone": "เสร็จ"
 }

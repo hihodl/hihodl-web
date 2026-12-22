@@ -326,5 +326,8 @@
   "page.metaDescription": "HOLDで作られたページ。",
   "page.background": "背景",
   "page.backgroundHint": "これはあなただけに表示されます。リンクを持つ全員に新しい背景が表示されます。",
-  "page.backgroundFailed": "保存できませんでした。もう一度お試しください。"
+  "page.backgroundFailed": "保存できませんでした。もう一度お試しください。",
+  "page.backgroundGradients": "グラデーション",
+  "page.backgroundColours": "カラー",
+  "page.backgroundDone": "完了"
 }

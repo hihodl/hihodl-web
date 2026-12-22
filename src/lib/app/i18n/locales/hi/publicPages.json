@@ -326,5 +326,8 @@
   "page.metaDescription": "HOLD से बना एक पेज।",
   "page.background": "बैकग्राउंड",
   "page.backgroundHint": "यह सिर्फ़ आपको दिखता है। लिंक वाले सभी लोग नया बैकग्राउंड देखेंगे।",
-  "page.backgroundFailed": "सेव नहीं हुआ। फिर से कोशिश करें।"
+  "page.backgroundFailed": "सेव नहीं हुआ। फिर से कोशिश करें।",
+  "page.backgroundGradients": "ग्रेडिएंट",
+  "page.backgroundColours": "रंग",
+  "page.backgroundDone": "हो गया"
 }

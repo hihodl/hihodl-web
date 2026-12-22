@@ -11,15 +11,14 @@ const MOODS: readonly PageMood[] = ["calm", "bold", "editorial"];
 /**
  * A whole page: its cover, then its sections, each a small caps label, a
  * plain sentence for a heading and its blocks. The look comes from the
- * page's theme and palette: the mood sets the type scale and rhythm, the
- * palette colours the marks by rank (style.ts), and the cover is glass over
+ * page's theme: the mood sets the type scale and rhythm, the tonal palette
+ * colours the marks by rank (style.ts), and the cover is glass over
  * the page's ground, never a colour or a photo of its own (Alex, 22-Dec-2026).
  * `meta`: the line under the title (when the numbers were read). `foot`: what
  * comes after the last section.
  */
-export type PagePalette = "tonal" | "soft";
 
-export function PageDoc({ page, meta, foot, anchor, palette = "tonal" }: { page: PageView; meta?: ReactNode; foot?: ReactNode; anchor?: string; palette?: PagePalette }) {
+export function PageDoc({ page, meta, foot, anchor }: { page: PageView; meta?: ReactNode; foot?: ReactNode; anchor?: string }) {
   const mood: PageMood = MOODS.includes(page.theme?.mood) ? page.theme.mood : "calm";
   const sections = (Array.isArray(page.sections) ? page.sections : []).filter((s) => s && Array.isArray(s.blocks));
   return (
@@ -27,7 +26,6 @@ export function PageDoc({ page, meta, foot, anchor, palette = "tonal" }: { page:
       id={anchor}
       lang={page.locale || undefined}
       data-mood={mood}
-      data-palette={palette}
       suppressHydrationWarning
       className="pg relative mx-auto w-full max-w-[880px] scroll-mt-6"
     >
