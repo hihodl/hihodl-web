@@ -19,7 +19,7 @@ import {
  * with sample money, in the HOLD / Light / Dark looks (the switch top right),
  * to judge the look before a real page exists. Every ground a maker can pick
  * is shown; `?ground=<id>` puts the whole gallery on one (e.g. ?ground=pine,
- * ?ground=colour:rose). `?look=light|dark` opens it in that look; `?owner=open` opens (and `?owner=0` hides) the maker's Background picker (saves nothing)
+ * ?ground=colour:rose). `?look=light|dark` opens it in that look; `?only=<id>` shows one sample; `?open=1` unfolds every list item; `?owner=open` opens (and `?owner=0` hides) the maker's Background picker (saves nothing)
  * (option A, tonal, is the default). Linked from nowhere, never indexed. A static
  * segment beside /pages/[handle]/[name], which needs two segments.
  */
@@ -86,7 +86,7 @@ export default async function PagesGallery({
             ))}
           </nav>
         </div>
-        {GALLERY_PAGES.map((g) => (
+        {GALLERY_PAGES.filter((g) => !searchParams?.only || g.id === searchParams.only).map((g) => (
           <div key={g.id} className="mt-16 sm:mt-24">
             <p className="mx-auto mb-4 w-full max-w-[880px] border-b border-dashed border-[var(--chip-line)] pb-2 font-mono text-[12px] text-[color:var(--dim)]">
               {g.note}
@@ -98,7 +98,7 @@ export default async function PagesGallery({
                   ? { ...g.page, theme: { ...g.page.theme, ground: forced } }
                   : g.page
               }
-              meta={<PageFoot.AsOf at={g.page.asOf} />}
+              meta={g.page.kind === "money" ? <PageFoot.AsOf at={g.page.asOf} /> : null}
               foot={g.id === "empty" ? <PageFoot /> : null}
             />
           </div>
@@ -120,6 +120,10 @@ export default async function PagesGallery({
             done: t("publicPages.page.backgroundDone"),
           }}
         />
+      ) : null}
+      {searchParams?.open === "1" ? (
+        // Review only: unfolds every list item so a screenshot shows the options.
+        <script dangerouslySetInnerHTML={{ __html: "document.querySelectorAll('.pg details').forEach(function(d){d.open=true})" }} />
       ) : null}
     </Frame>
   );

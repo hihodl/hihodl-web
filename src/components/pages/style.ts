@@ -41,6 +41,10 @@ export const PAGE_CSS = `
 .pg{--pg-c0:#FFFFFF;--pg-c1:rgba(255,255,255,.72);--pg-c2:rgba(255,255,255,.54);--pg-c3:rgba(255,255,255,.40);--pg-c4:rgba(255,255,255,.30);--pg-c5:rgba(255,255,255,.22);--pg-c6:rgba(255,255,255,.16);--pg-c7:rgba(255,255,255,.11);--pg-accent:#FFFFFF;--pg-on-accent:#0F0F1A}
 .trip[data-theme=light] .pg{--pg-c0:#1D1D1F;--pg-c1:rgba(29,29,31,.70);--pg-c2:rgba(29,29,31,.52);--pg-c3:rgba(29,29,31,.38);--pg-c4:rgba(29,29,31,.28);--pg-c5:rgba(29,29,31,.20);--pg-c6:rgba(29,29,31,.14);--pg-c7:rgba(29,29,31,.09);--pg-accent:#1D1D1F;--pg-on-accent:#F5F5F7}
 .trip[data-theme=dark] .pg{--pg-c0:#F5F5F7;--pg-accent:#F5F5F7;--pg-on-accent:#1D1D1F}
+/* The ink of a list option's name, the one thing on a page that is a link (Alex, 22-Dec-2026). */
+.pg{--pg-link:#A8D8FF}
+.trip[data-theme=light] .pg{--pg-link:#0066CC}
+.trip[data-theme=dark] .pg{--pg-link:#6CB6FF}
 .pg-anim [data-build]{opacity:0;transform:translate3d(0,22px,0);filter:blur(10px);transition:opacity .7s var(--pg-ease),transform 1s var(--pg-ease),filter .7s var(--pg-ease)}
 .pg-anim:not(.pg-live) [data-build]{animation:pg-safe .01s 2.5s forwards}
 .pg-anim [data-build][data-built]{opacity:1;transform:none;filter:none}

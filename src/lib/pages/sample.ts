@@ -99,6 +99,85 @@ const page = (id: string, mood: PageMood, ground: PageGround, accent: string, ti
   sections: sections(),
 });
 
+const ex = (path: string) => `https://example.com/${path}`;
+const opt = (id: string, name: string, store: string, price: string, chosen = false) => ({ id, name, url: ex(id), store, price, imageUrl: null, chosen });
+
+/** A list page (Alex's example): a wedding's preparations, each thing with the options found for it. */
+const WEDDING: PageView = {
+  id: "list",
+  kind: "list",
+  title: "Boda de Ana y Leo",
+  subtitle: "Lo que falta para el 12 de junio",
+  asOf: "2026-12-22T10:00:00.000Z",
+  locale: "es-ES",
+  theme: { mood: "calm", accent: "#FFFFFF", ground: { kind: "gradient", id: "lake" } },
+  sections: [
+    {
+      id: "banquete",
+      label: "1 DE 3 ELEGIDOS",
+      heading: "Banquete",
+      blocks: [
+        {
+          type: "list",
+          variant: "collapsible",
+          sectionId: "banquete",
+          title: "Banquete",
+          progress: "1 de 3 elegidos",
+          openLabel: "Abrir",
+          items: [
+            {
+              id: "pastel",
+              title: "Pastel",
+              note: "Tres pisos, sin gluten para 6 personas",
+              budget: "450 €",
+              status: "needed",
+              statusLabel: "Falta",
+              options: [opt("o1", "Tarta Naked Tres Pisos", "Pastelaria do Bairro", "420 €"), opt("o2", "Wedding Cake Clásica", "Doce Lume", "480 €"), opt("o3", "Tarta de Queso Gigante", "Forno Azul", "390 €")],
+            },
+            {
+              id: "catering",
+              title: "Catering",
+              note: null,
+              budget: "6.000 €",
+              status: "chosen",
+              statusLabel: "Elegido",
+              options: [opt("o4", "Menú Atlántico", "Mesa Atlântica", "85 € / persona", true), opt("o5", "Menú Mediterráneo", "Quinta Verde", "92 € / persona")],
+            },
+            { id: "vino", title: "Vino para 80", note: "Tinto y verde", budget: "900 €", status: "needed", statusLabel: "Falta", options: [] },
+          ],
+        },
+      ],
+    },
+    {
+      id: "casa",
+      label: "1 DE 2 HECHOS",
+      heading: "Para la casa",
+      blocks: [
+        {
+          type: "list",
+          variant: "collapsible",
+          sectionId: "casa",
+          title: "Para la casa",
+          progress: "1 de 2 hechos",
+          openLabel: "Abrir",
+          items: [
+            { id: "alfombra", title: "Alfombra del salón", note: null, budget: "300 €", status: "done", statusLabel: "Hecho", options: [opt("o6", "Alfombra 2000", "Casa Home", "279 €", true)] },
+            {
+              id: "lampara",
+              title: "Lámpara de pie",
+              note: "Latón, luz cálida",
+              budget: null,
+              status: "needed",
+              statusLabel: "Falta",
+              options: [opt("o7", "Lámpara Arco Brass", "Casa Lume", "149 €"), opt("o8", "Floor Lamp Tripod", "Nordic Studio", "129 €")],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 /** Each sample on a different ground; ?ground=<id> in the gallery puts all of them on one. */
 export const GALLERY_PAGES: Array<{ id: string; note: string; page: PageView }> = [
   { id: "calm", note: "calm · Lake (HiChat's ground, the default)", page: page("calm", "calm", { kind: "gradient", id: "lake" }, C.eating_out, "My money · November") },
@@ -113,4 +192,5 @@ export const GALLERY_PAGES: Array<{ id: string; note: string; page: PageView }> 
       sections: [{ id: "numbers", label: "SPENDING · DECEMBER", heading: "The numbers.", blocks: [{ type: "text", body: "Nothing spent in this period." }] }],
     },
   },
+  { id: "list", note: "list · calm · Lake · a wedding to prepare (links are example.com)", page: WEDDING },
 ];
