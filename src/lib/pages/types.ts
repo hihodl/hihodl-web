@@ -32,6 +32,9 @@ export type TableBlock = { type: "table"; columns: string[]; rows: string[][] };
 export type QaBlock = { type: "qa"; items: Array<{ q: string; a: string }> };
 export type ButtonBlock = { type: "button"; label: string; url: string };
 export type PlaceBlock = { type: "place"; name: string; area: string | null; mapUrl: string; mapLabel: string };
+/** Places to sleep, each as the supplier has it. No price: a page outlives it. */
+export type StayView = { hotelId: string; name: string; photoUrl: string | null; area: string | null; stars: number | null; rating: string | null; note: string | null; mapUrl: string | null; mapLabel: string };
+export type StaysBlock = { type: "stays"; items: StayView[] };
 
 /**
  * A list page's section (hihodl-backend server/services/pages/list-page.ts).
@@ -67,7 +70,7 @@ export type ListItemStatus = "needed" | "chosen" | "done";
 export type ListItemView = { id: string; title: string; note: string | null; budget: string | null; status: ListItemStatus; statusLabel: string; options: ListOptionView[] };
 export type ListBlock = { type: "list"; variant: "collapsible"; sectionId: string; title: string; progress: string; openLabel: string; items: ListItemView[]; /** Amazon's required sentence, when a link here carries our tag. */ disclosure?: string };
 
-export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock | CountdownBlock | TimelineBlock | TableBlock | QaBlock | ButtonBlock | PlaceBlock;
+export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock | CountdownBlock | TimelineBlock | TableBlock | QaBlock | ButtonBlock | PlaceBlock | StaysBlock;
 
 export type PageSection = { id: string; label: string; heading: string; blocks: Block[] };
 

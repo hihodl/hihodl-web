@@ -1,11 +1,11 @@
-import type { ButtonBlock, CountdownBlock, PlaceBlock, QaBlock, TableBlock, TimelineBlock } from "@/lib/pages/types";
+import type { ButtonBlock, CountdownBlock, PlaceBlock, QaBlock, StaysBlock, TableBlock, TimelineBlock } from "@/lib/pages/types";
 
 import { DIM, SUB, type Look } from "./shared";
 
 /**
  * The pieces a maker puts on their own page (22-Dec-2026, backend
  * page-look.ts): a countdown, a programme, a table, questions and answers, a
- * button, a place. Every word comes written; nothing here is HTML from anyone.
+ * button, a place, places to sleep. Every word comes written; nothing here is HTML from anyone.
  */
 const strong = (mood: Look["mood"]) => (mood === "bold" ? "text-[19px] font-black tracking-[-0.02em]" : mood === "editorial" ? "pg-serif text-[22px]" : "text-[16.5px] font-bold");
 const rule = (mood: Look["mood"]) => (mood === "bold" ? "border-t-2 border-[var(--ink)]" : "border-t border-[var(--line)]");
@@ -147,5 +147,53 @@ export function Place({ block, mood }: { block: PlaceBlock } & Look) {
         </a>
       ) : null}
     </div>
+  );
+}
+
+/** Places to sleep as cards with their own photo (Alex, 22-Dec-2026: never a table of areas). */
+export function Stays({ block, mood }: { block: StaysBlock } & Look) {
+  return (
+    <ul data-build className="grid gap-4 sm:grid-cols-2">
+      {block.items.map((s) => {
+        const photo = https(s.photoUrl);
+        const map = https(s.mapUrl);
+        return (
+          <li key={s.hotelId} className="flex flex-col overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--card)]">
+            {photo ? (
+              // eslint-disable-next-line @next/next/no-img-element -- the supplier's own photo
+              <img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" className="aspect-[16/10] w-full object-cover" />
+            ) : null}
+            <div className="flex flex-1 flex-col p-4">
+              <div className="flex items-start justify-between gap-3">
+                <p dir="auto" className={`min-w-0 ${strong(mood)}`}>
+                  {s.name}
+                </p>
+                {s.rating ? <span className="pg-tab shrink-0 rounded-full bg-[var(--chip)] px-2.5 py-1 text-[13px] font-extrabold">{s.rating}</span> : null}
+              </div>
+              {s.stars ? (
+                <p role="img" aria-label={`${s.stars}/5`} className={`mt-1 text-[12px] tracking-[0.12em] ${SUB}`}>
+                  {"★".repeat(Math.min(5, s.stars))}
+                </p>
+              ) : null}
+              {s.note ? (
+                <p dir="auto" className="mt-2 text-[14.5px] font-semibold leading-[20px]">
+                  {s.note}
+                </p>
+              ) : null}
+              <div className="mt-auto flex items-end justify-between gap-3 pt-3">
+                <p dir="auto" className={`min-w-0 text-[13px] font-medium leading-[18px] ${SUB}`}>
+                  {s.area}
+                </p>
+                {map ? (
+                  <a href={map} target="_blank" rel="noopener noreferrer nofollow" aria-label={`${s.mapLabel}: ${s.name}`} className="inline-flex h-9 shrink-0 items-center rounded-full bg-[var(--solid)] px-4 text-[13.5px] font-extrabold text-[color:var(--on-solid)]">
+                    {s.mapLabel}
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
