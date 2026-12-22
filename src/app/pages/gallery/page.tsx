@@ -10,7 +10,6 @@ import { GALLERY_PAGES } from "@/lib/pages/sample";
 import {
   GROUND_COLOURS,
   GROUND_GRADIENTS,
-  groundCss,
   type PageGround,
 } from "@/lib/pages/grounds";
 
@@ -19,7 +18,7 @@ import {
  * with sample money, in the HOLD / Light / Dark looks (the switch top right),
  * to judge the look before a real page exists. Every ground a maker can pick
  * is shown; `?ground=<id>` puts the whole gallery on one (e.g. ?ground=pine,
- * ?ground=colour:rose). `?look=light|dark` opens it in that look; `?owner=1` (or `open`, with the sheet up) shows the maker's Background picker (saves nothing)
+ * ?ground=colour:rose). `?look=light|dark` opens it in that look; `?owner=open` opens (and `?owner=0` hides) the maker's Background picker (saves nothing)
  * (option A, tonal, is the default). Linked from nowhere, never indexed. A static
  * segment beside /pages/[handle]/[name], which needs two segments.
  */
@@ -55,21 +54,12 @@ export default async function PagesGallery({
 }) {
   await applyRequestLocale();
   const forced = readParam(searchParams?.ground);
-  const owner = searchParams?.owner === "1" || searchParams?.owner === "open";
+  // The gallery plays the maker: the H carries the arrow that opens Background (`?owner=0` reads it as anybody else).
+  const owner = searchParams?.owner !== "0";
   const look =
     searchParams?.look === "light" || searchParams?.look === "dark"
       ? searchParams.look
       : undefined;
-  const grounds: Array<{ value: string; g: PageGround }> = [
-    ...Object.keys(GROUND_GRADIENTS).map((id) => ({
-      value: id,
-      g: { kind: "gradient", id } as PageGround,
-    })),
-    ...Object.keys(GROUND_COLOURS).map((id) => ({
-      value: `colour:${id}`,
-      g: { kind: "colour", id } as PageGround,
-    })),
-  ];
   return (
     <Frame ground={forced} look={look}>
       <main className="flex flex-1 flex-col pb-10 pt-2">
@@ -91,26 +81,6 @@ export default async function PagesGallery({
               </a>
             ))}
           </nav>
-          <ul
-            className="mt-5 flex flex-wrap gap-2"
-            aria-label="Grounds a maker can pick"
-          >
-            {grounds.map(({ value, g }) => (
-              <li key={value}>
-                <a
-                  href={`?ground=${value}`}
-                  title={value}
-                  className="flex flex-col items-center gap-1 text-[11px] font-bold text-[color:var(--sub)]"
-                >
-                  <span
-                    className="h-12 w-9 rounded-[10px] border border-[var(--chip-line)]"
-                    style={{ background: groundCss(g) }}
-                  />
-                  {g.id}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
         {GALLERY_PAGES.map((g) => (
           <div key={g.id} className="mt-16 sm:mt-24">

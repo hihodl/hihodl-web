@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { setOwnerGround, useOwnerGround } from "@/lib/pages/owner-ground-store";
+
 import { read } from "@/lib/app/hold-api";
 import { accessToken } from "@/lib/creator/session";
 import {
@@ -104,7 +106,11 @@ function Swatch({
   );
 }
 
-/** `preview`: the gallery shows the picker without a session and saves nothing (`startOpen`: with the sheet up). */
+/**
+ * `preview`: the gallery shows the picker without a session and saves nothing (`startOpen`: with the sheet up).
+ * No button of its own: the H of the look switch opens it (owner-ground-store).
+ * On a phone each row swipes; from `sm` up every swatch shows, wrapped.
+ */
 export function OwnerGround({
   handle,
   name,
@@ -123,7 +129,8 @@ export function OwnerGround({
   const [pageId, setPageId] = useState<string | null>(
     preview ? "preview" : null,
   );
-  const [open, setOpen] = useState(preview && startOpen);
+  const { open } = useOwnerGround();
+  const setOpen = (o: boolean) => setOwnerGround({ open: o });
   const [current, setCurrent] = useState<PageGround | null>(ground);
   const [failed, setFailed] = useState(false);
 
@@ -145,6 +152,22 @@ export function OwnerGround({
       gone = true;
     };
   }, [handle, name, preview]);
+
+  // The H in the look switch carries the arrow once the page is known to be the reader's.
+  useEffect(() => {
+    setOwnerGround({
+      editable: !!pageId,
+      open: !!pageId && preview && startOpen,
+    });
+    if (!pageId) return;
+    const esc = (e: KeyboardEvent) =>
+      e.key === "Escape" && setOwnerGround({ open: false });
+    window.addEventListener("keydown", esc);
+    return () => {
+      window.removeEventListener("keydown", esc);
+      setOwnerGround({ editable: false, open: false });
+    };
+  }, [pageId, preview, startOpen]);
 
   if (!pageId) return null;
 
@@ -172,7 +195,7 @@ export function OwnerGround({
       <ul
         role="radiogroup"
         aria-label={title}
-        className="mt-3 flex snap-x scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-3 flex snap-x scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-2 pt-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
       >
         {choices.map((g) => (
           <Swatch key={valueOf(g)} g={g} on={same(current, g)} onPick={pick} />
@@ -204,7 +227,7 @@ export function OwnerGround({
             role="dialog"
             aria-modal="true"
             aria-label={labels.title}
-            className="w-full max-w-[460px] animate-[pg-sheet_.32s_cubic-bezier(.16,1,.3,1)] overflow-hidden rounded-[32px] border border-white/[0.14] bg-[rgba(16,26,36,.62)] pb-4 text-white shadow-[0_20px_60px_rgba(0,0,0,.45)] backdrop-blur-[40px] backdrop-saturate-150 motion-reduce:animate-none"
+            className="w-full max-w-[460px] sm:max-w-[600px] animate-[pg-sheet_.32s_cubic-bezier(.16,1,.3,1)] overflow-hidden rounded-[32px] border border-white/[0.14] bg-[rgba(16,26,36,.62)] pb-4 text-white shadow-[0_20px_60px_rgba(0,0,0,.45)] backdrop-blur-[40px] backdrop-saturate-150 motion-reduce:animate-none"
           >
             <style>
               {
@@ -239,21 +262,7 @@ export function OwnerGround({
               </button>
             </div>
           </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-haspopup="dialog"
-            className="flex h-11 items-center gap-2.5 rounded-full bg-white pl-1.5 pr-4 text-[14px] font-extrabold text-[#0F0F1A] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.18)] transition-transform duration-150 ease-out active:scale-[0.97]"
-          >
-            <span
-              aria-hidden
-              className="h-8 w-8 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.10)]"
-              style={{ background: groundCss(current) }}
-            />
-            {labels.title}
-          </button>
-        )}
+        ) : null}
       </div>
     </>
   );
