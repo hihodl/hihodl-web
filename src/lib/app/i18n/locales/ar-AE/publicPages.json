@@ -314,5 +314,14 @@
   "trip.voteFailed": "لم يُحفظ التصويت. حاول مرة أخرى.",
   "trip.toPick": "للاختيار",
   "trip.dayRoute": "عرض مسار اليوم",
-  "trip.waysCredit": "أوقات التنقل: {name}"
+  "trip.waysCredit": "أوقات التنقل: {name}",
+  "page.holdOnlyTitle": "هذه الصفحة لمستخدمي HOLD.",
+  "page.holdOnlyBody": "افتحها في التطبيق لتراها.",
+  "page.missingTitle": "هذا الرابط لم يعد يعمل.",
+  "page.missingBody": "ربما توقف من شاركه عن المشاركة، أو انتهت صلاحية الرابط. تأكد من أنك نسخته كاملًا.",
+  "page.unreachableTitle": "تعذّر تحميل هذه الصفحة الآن.",
+  "page.asOf": "أرقام مباشرة، قُرئت في {date}.",
+  "page.makeTitle": "أنشئ صفحات مثل هذه مع HOLD",
+  "page.makeBody": "اطلب من مساعدك الذكي تقريرًا عن أموالك. يرسم الصفحة من أرقامك المباشرة، جاهزة للإرسال.",
+  "page.metaDescription": "صفحة أُنشئت باستخدام HOLD."
 }

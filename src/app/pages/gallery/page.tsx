@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+
+import { Frame } from "@/app/t/[token]/Frame";
+import { PageDoc } from "@/components/pages/PageDoc";
+import { PageFoot } from "@/components/pages/PageFoot";
+import { applyRequestLocale } from "@/lib/app/i18n/server";
+import { GALLERY_PAGES } from "@/lib/pages/sample";
+import { MONEY_CATEGORY_COLORS } from "@/lib/pages/types";
+
+/**
+ * /pages/gallery: every block of a shared page in every variant and every mood,
+ * with sample money, light and dark (the switch top right), to judge the look
+ * before a real page exists. Linked from nowhere, never indexed. A static
+ * segment beside /pages/[handle]/[name], which needs two segments.
+ */
+
+export const metadata: Metadata = {
+  title: "Pages gallery",
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+  referrer: "no-referrer",
+  alternates: { canonical: null },
+};
+
+export const dynamic = "force-dynamic";
+
+export default async function PagesGallery() {
+  await applyRequestLocale();
+  return (
+    <Frame>
+      <main className="flex flex-1 flex-col pb-10 pt-2">
+        <div className="mx-auto w-full max-w-[880px]">
+          <p className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-[color:var(--sub)]">Pages v1 · review</p>
+          <h1 className="mt-2 text-[30px] font-extrabold leading-[34px] tracking-[-0.6px]">Every block, every variant, every mood.</h1>
+          <nav className="mt-4 flex flex-wrap gap-2">
+            {GALLERY_PAGES.map((g) => (
+              <a key={g.id} href={`#${g.id}`} className="inline-flex h-[30px] items-center rounded-[15px] border border-[var(--chip-line)] bg-[var(--chip)] px-3 text-[13px] font-extrabold">
+                {g.id}
+              </a>
+            ))}
+          </nav>
+          <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5" aria-label="Category palette">
+            {Object.entries(MONEY_CATEGORY_COLORS).map(([k, c]) => (
+              <li key={k} className="flex items-center gap-1.5 text-[12px] font-bold text-[color:var(--sub)]">
+                <span className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />
+                {k}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {GALLERY_PAGES.map((g) => (
+          <div key={g.id} className="mt-16 sm:mt-24">
+            <p className="mx-auto mb-4 w-full max-w-[880px] border-b border-dashed border-[var(--chip-line)] pb-2 font-mono text-[12px] text-[color:var(--dim)]">{g.note}</p>
+            <PageDoc anchor={g.id} page={g.page} meta={<PageFoot.AsOf at={g.page.asOf} />} foot={g.id === "empty" ? <PageFoot /> : null} />
+          </div>
+        ))}
+      </main>
+    </Frame>
+  );
+}

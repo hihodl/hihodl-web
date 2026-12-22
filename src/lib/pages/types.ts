@@ -1,0 +1,67 @@
+/**
+ * Pages v1: what hihodl.xyz/@<handle>/<name> draws (.brain/features/pages-v1-contract.md).
+ *
+ * A copy of the backend's shapes, kept in this one file so the two stay easy
+ * to compare: hihodl-backend server/services/pages/money-page.ts (PageView,
+ * Block, MONEY_CATEGORY_COLORS, PAGE_DEFAULT_ACCENT). Change it there first.
+ *
+ * Every value is a string the backend already formatted (currency, locale,
+ * the no-break and thin spaces Intl writes). Nothing here or in the renderers
+ * computes a number that is shown: `share`, `nowShare` and `beforeShare` only
+ * size a mark.
+ */
+
+export type Trend = "up" | "down" | "flat";
+export type PageMood = "calm" | "bold" | "editorial";
+export type PageKind = "money";
+
+export type HeroBlock = { type: "hero"; label: string; value: string; sub?: string; trend?: Trend };
+export type StatItem = { label: string; value: string; sub?: string; trend?: Trend };
+export type StatsBlock = { type: "stats"; variant: "tiles" | "row"; items: StatItem[] };
+/** `share`: 0..1 of the block's total. */
+export type PartItem = { label: string; value: string; share: number; color?: string };
+export type PartsBlock = { type: "parts"; variant: "bars" | "donut" | "stack"; items: PartItem[] };
+/** `nowShare`, `beforeShare`: 0..1 of the largest amount in the block. */
+export type CompareItem = { label: string; now: string; before: string; nowShare: number; beforeShare: number; change: string; trend: Trend };
+export type CompareBlock = { type: "compare"; variant: "list" | "paired_bars"; items: CompareItem[] };
+export type TextBlock = { type: "text"; body: string };
+
+export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock;
+
+export type PageSection = { id: string; label: string; heading: string; blocks: Block[] };
+
+export type PageCover = { type: "field"; colors: [string, string] } | { type: "photo"; url: string; tint: string };
+
+export type PageView = {
+  id: string;
+  kind: PageKind;
+  title: string;
+  subtitle: string | null;
+  /** ISO: when these numbers were read. */
+  asOf: string;
+  /** The maker's language: every word of the page is in it. */
+  locale: string;
+  theme: { mood: PageMood; accent: string; cover: PageCover };
+  sections: PageSection[];
+};
+
+/** GET {API}/pages-public/:handle/:name → { success, data: PublicPage }. */
+export type PublicPage = { access: "link"; page: PageView } | { access: "hold"; page: null };
+
+/** One fixed colour per money category, the same in the app (backend MONEY_CATEGORY_COLORS). */
+export const MONEY_CATEGORY_COLORS = {
+  groceries: "#2FBF71",
+  eating_out: "#FF8A3D",
+  transport: "#3B82F6",
+  bills: "#8B5CF6",
+  subscriptions: "#EC4899",
+  entertainment: "#FBBF24",
+  travel: "#06B6D4",
+  health: "#EF4444",
+  shopping: "#84CC16",
+  people: "#14B8A6",
+  other: "#94A3B8",
+} as const;
+
+/** The accent of a page with nothing to take a colour from (backend PAGE_DEFAULT_ACCENT). */
+export const PAGE_DEFAULT_ACCENT = "#5B8CFF";

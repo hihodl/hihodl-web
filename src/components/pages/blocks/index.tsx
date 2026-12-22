@@ -1,0 +1,30 @@
+import type { Block } from "@/lib/pages/types";
+
+import { Compare } from "./Compare";
+import { Hero } from "./Hero";
+import { Parts } from "./Parts";
+import { Stats } from "./Stats";
+import { Text } from "./Text";
+import type { Look } from "./shared";
+
+/**
+ * One block, by its type. A type or a variant this web does not know yet is
+ * skipped (the app and the backend may be newer), never an error.
+ */
+export function BlockView({ block, mood }: { block: Block } & Look) {
+  if (!block || typeof block !== "object") return null;
+  switch (block.type) {
+    case "hero":
+      return typeof block.value === "string" ? <Hero block={block} mood={mood} /> : null;
+    case "stats":
+      return Array.isArray(block.items) ? <Stats block={block} mood={mood} /> : null;
+    case "parts":
+      return Array.isArray(block.items) ? <Parts block={block} mood={mood} /> : null;
+    case "compare":
+      return Array.isArray(block.items) ? <Compare block={block} mood={mood} /> : null;
+    case "text":
+      return typeof block.body === "string" ? <Text block={block} mood={mood} /> : null;
+    default:
+      return null;
+  }
+}

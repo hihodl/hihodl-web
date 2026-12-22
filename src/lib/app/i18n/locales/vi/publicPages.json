@@ -314,5 +314,14 @@
   "trip.voteFailed": "Chưa lưu được phiếu bầu. Hãy thử lại.",
   "trip.toPick": "Để chọn",
   "trip.dayRoute": "Xem lộ trình trong ngày",
-  "trip.waysCredit": "Thời gian di chuyển: {name}"
+  "trip.waysCredit": "Thời gian di chuyển: {name}",
+  "page.holdOnlyTitle": "Trang này dành cho người dùng HOLD.",
+  "page.holdOnlyBody": "Mở trong ứng dụng để xem.",
+  "page.missingTitle": "Liên kết này không còn hoạt động.",
+  "page.missingBody": "Người chia sẻ có thể đã ngừng chia sẻ, hoặc liên kết đã hết hạn. Hãy kiểm tra xem bạn đã sao chép đầy đủ chưa.",
+  "page.unreachableTitle": "Chúng tôi chưa tải được trang này lúc này.",
+  "page.asOf": "Số liệu trực tiếp, đọc lúc {date}.",
+  "page.makeTitle": "Tạo những trang như thế này với HOLD",
+  "page.makeBody": "Hãy nhờ trợ lý AI lập báo cáo về tiền của bạn. Trợ lý vẽ trang từ số liệu trực tiếp của bạn, sẵn sàng để gửi.",
+  "page.metaDescription": "Một trang được tạo bằng HOLD."
 }

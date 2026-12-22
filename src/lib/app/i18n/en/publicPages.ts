@@ -331,6 +331,17 @@ const publicPages = {
   "trip.bringUmbrella": "Umbrella or raincoat",
   "trip.bringShoes": "Comfortable shoes",
 
+  /* ── A shared page (/p/<token>, Pages v1) ── */
+  "page.holdOnlyTitle": "This page is for people on HOLD.",
+  "page.holdOnlyBody": "Open it in the app to see it.",
+  "page.missingTitle": "This link doesn't work any more.",
+  "page.missingBody": "Whoever shared it may have stopped sharing, or the link has ended. Check that you copied all of it.",
+  "page.unreachableTitle": "We couldn't load this page just now.",
+  "page.asOf": "Live numbers, read {date}.",
+  "page.makeTitle": "Make pages like this with HOLD",
+  "page.makeBody": "Ask your AI assistant for a report of your money. It draws the page from your live numbers, ready to send.",
+  "page.metaDescription": "A page made with HOLD.",
+
   /* ── Shared ── */
   "goToHold": "Go to HOLD",
 } as const;

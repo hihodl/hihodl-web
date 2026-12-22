@@ -314,5 +314,14 @@
   "trip.voteFailed": "Kura haikuhifadhiwa. Jaribu tena.",
   "trip.toPick": "Vya kuchagua",
   "trip.dayRoute": "Tazama njia ya siku",
-  "trip.waysCredit": "Muda wa safari: {name}"
+  "trip.waysCredit": "Muda wa safari: {name}",
+  "page.holdOnlyTitle": "Ukurasa huu ni kwa watu walio kwenye HOLD.",
+  "page.holdOnlyBody": "Ufungue kwenye programu ili kuuona.",
+  "page.missingTitle": "Kiungo hiki hakifanyi kazi tena.",
+  "page.missingBody": "Aliyekishiriki huenda ameacha kukishiriki, au muda wa kiungo umeisha. Hakikisha umekinakili chote.",
+  "page.unreachableTitle": "Hatukuweza kupakia ukurasa huu sasa hivi.",
+  "page.asOf": "Takwimu za moja kwa moja, zilisomwa {date}.",
+  "page.makeTitle": "Tengeneza kurasa kama huu ukitumia HOLD",
+  "page.makeBody": "Mwombe msaidizi wako wa AI ripoti ya pesa zako. Anachora ukurasa kutoka takwimu zako za moja kwa moja, tayari kutuma.",
+  "page.metaDescription": "Ukurasa uliotengenezwa kwa HOLD."
 }

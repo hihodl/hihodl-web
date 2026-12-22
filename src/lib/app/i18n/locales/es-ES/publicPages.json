@@ -314,5 +314,14 @@
   "trip.voteFailed": "No se ha guardado el voto. Vuelve a intentarlo.",
   "trip.toPick": "Para elegir",
   "trip.dayRoute": "Ver la ruta del día",
-  "trip.waysCredit": "Tiempos de trayecto: {name}"
+  "trip.waysCredit": "Tiempos de trayecto: {name}",
+  "page.holdOnlyTitle": "Esta página es para gente con HOLD.",
+  "page.holdOnlyBody": "Ábrela en la app para verla.",
+  "page.missingTitle": "Este enlace ya no funciona.",
+  "page.missingBody": "Quien lo compartió puede haber dejado de compartirlo, o el enlace ha caducado. Comprueba que lo copiaste entero.",
+  "page.unreachableTitle": "No hemos podido cargar esta página ahora mismo.",
+  "page.asOf": "Cifras en directo, leídas el {date}.",
+  "page.makeTitle": "Haz páginas como esta con HOLD",
+  "page.makeBody": "Pide a tu asistente de IA un informe de tu dinero. Dibuja la página con tus cifras en directo, lista para enviar.",
+  "page.metaDescription": "Una página hecha con HOLD."
 }
