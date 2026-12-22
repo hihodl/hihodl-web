@@ -13,6 +13,7 @@ import { PageFoot } from "@/components/pages/PageFoot";
 import { DownloadLink } from "@/components/site/DownloadLink";
 import { t } from "@/lib/app/i18n";
 import { applyRequestLocale } from "@/lib/app/i18n/server";
+import { withAffiliateLinks } from "@/lib/pages/affiliate";
 import { getSharedPage } from "@/lib/pages/server";
 
 /**
@@ -125,7 +126,7 @@ export default async function SharedPage({ params }: Params) {
       </Frame>
     );
   }
-  const { page } = found;
+  const page = withAffiliateLinks(found.page);
   return (
     <Frame ground={page.theme?.ground ?? null}>
       <Refresh seconds={300} />

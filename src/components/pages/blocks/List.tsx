@@ -21,13 +21,20 @@ export function List({ block, mood }: { block: ListBlock } & Look) {
   const items = (Array.isArray(block.items) ? block.items : []).filter((it) => it && typeof it.title === "string");
   if (!items.length) return null;
   return (
-    <ul data-build className={mood === "bold" ? "border-t-2 border-[var(--ink)]" : "border-t border-[var(--line)]"}>
-      {items.map((it) => (
-        <li key={it.id} className="border-b border-[var(--hair)]">
-          {it.options?.length ? <Folding item={it} mood={mood} openLabel={block.openLabel} /> : <Row item={it} mood={mood} />}
-        </li>
-      ))}
-    </ul>
+    <>
+      {block.disclosure ? (
+        <p dir="auto" className={`mb-4 text-[13px] font-medium leading-[18px] ${SUB}`}>
+          {block.disclosure}
+        </p>
+      ) : null}
+      <ul data-build className={mood === "bold" ? "border-t-2 border-[var(--ink)]" : "border-t border-[var(--line)]"}>
+        {items.map((it) => (
+          <li key={it.id} className="border-b border-[var(--hair)]">
+            {it.options?.length ? <Folding item={it} mood={mood} openLabel={block.openLabel} /> : <Row item={it} mood={mood} />}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -92,7 +99,18 @@ function Folding({ item, mood, openLabel }: { item: ListItemView; openLabel: str
     <details className="group">
       <summary className="flex cursor-pointer list-none items-start gap-3 py-4 [&::-webkit-details-marker]:hidden">
         <Head item={item} mood={mood} picked={picked} />
-        <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className={`mt-1 shrink-0 transition-transform duration-200 group-open:rotate-180 ${DIM}`}>
+        <svg
+          aria-hidden
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={`mt-1 shrink-0 transition-transform duration-200 group-open:rotate-180 ${DIM}`}
+        >
           <path d="M6 9l6 6 6-6" />
         </svg>
       </summary>
@@ -139,7 +157,9 @@ function Tile({ kind }: { kind: ListOptionView["kind"] }) {
 function Option({ option, openLabel }: { option: ListOptionView; openLabel: string }) {
   const link = option.url && option.url.startsWith("https://") ? option.url : null;
   const map = option.mapUrl && option.mapUrl.startsWith("https://") ? option.mapUrl : null;
-  const what = [option.category, option.area ?? option.store].filter(Boolean).join(" · ");
+  const what = [option.category, option.area ?? option.store, option.paidLabel && `(${option.paidLabel})`].filter(Boolean).join(" · ");
+  // A paid link says which site it comes from (hihodl.xyz, never the page): Amazon does not allow hiding it.
+  const out = option.paidLabel ? ({ rel: "noopener nofollow sponsored", referrerPolicy: "origin" } as const) : ({ rel: "noopener noreferrer nofollow" } as const);
   const photo = option.imageUrl && option.imageUrl.startsWith("https://") ? option.imageUrl : null;
   return (
     <li className={`relative flex gap-3 rounded-[20px] border p-2.5 ${option.chosen ? "border-[var(--ink)] bg-[var(--card)]" : "border-[var(--line)] bg-[var(--chip)]"}`}>
@@ -152,7 +172,7 @@ function Option({ option, openLabel }: { option: ListOptionView; openLabel: stri
       <span className="flex min-w-0 flex-1 flex-col py-0.5">
         <span className="flex items-baseline gap-2">
           {link ? (
-            <a href={link} target="_blank" rel="noopener noreferrer nofollow" dir="auto" className="min-w-0 flex-1 truncate text-[15.5px] font-bold text-[color:var(--pg-link)] underline-offset-[3px] hover:underline">
+            <a href={link} target="_blank" {...out} dir="auto" className="min-w-0 flex-1 truncate text-[15.5px] font-bold text-[color:var(--pg-link)] underline-offset-[3px] hover:underline">
               {option.name}
             </a>
           ) : (
@@ -183,7 +203,12 @@ function Option({ option, openLabel }: { option: ListOptionView; openLabel: stri
             </span>
           ) : null}
           {map ? (
-            <a href={map} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex h-8 shrink-0 items-center rounded-full border border-[var(--chip-line)] px-3 text-[13px] font-extrabold transition-transform duration-150 ease-out active:scale-[0.96]">
+            <a
+              href={map}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex h-8 shrink-0 items-center rounded-full border border-[var(--chip-line)] px-3 text-[13px] font-extrabold transition-transform duration-150 ease-out active:scale-[0.96]"
+            >
               {option.mapLabel ?? "Map"}
             </a>
           ) : null}
@@ -191,7 +216,7 @@ function Option({ option, openLabel }: { option: ListOptionView; openLabel: stri
             <a
               href={link}
               target="_blank"
-              rel="noopener noreferrer nofollow"
+              {...out}
               tabIndex={-1}
               aria-hidden
               className="inline-flex h-8 shrink-0 items-center rounded-full border border-[var(--line)] bg-white px-3.5 text-[13px] font-extrabold text-[#0F0F1A] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.10)] transition-transform duration-150 ease-out active:scale-[0.96]"

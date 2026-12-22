@@ -53,10 +53,12 @@ export type ListOptionView = {
   /** A map search for the place; only a link. */
   mapUrl?: string | null;
   mapLabel?: string | null;
+  /** Set by affiliate.ts when the link carries our Amazon tag: "paid link", shown beside it. */
+  paidLabel?: string;
 };
 export type ListItemStatus = "needed" | "chosen" | "done";
 export type ListItemView = { id: string; title: string; note: string | null; budget: string | null; status: ListItemStatus; statusLabel: string; options: ListOptionView[] };
-export type ListBlock = { type: "list"; variant: "collapsible"; sectionId: string; title: string; progress: string; openLabel: string; items: ListItemView[] };
+export type ListBlock = { type: "list"; variant: "collapsible"; sectionId: string; title: string; progress: string; openLabel: string; items: ListItemView[]; /** Amazon's required sentence, when a link here carries our tag. */ disclosure?: string };
 
 export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock;
 
