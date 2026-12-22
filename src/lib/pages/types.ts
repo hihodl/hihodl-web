@@ -41,6 +41,10 @@ export type StayView = { hotelId: string; name: string; photoUrl: string | null;
 /** Each route's cheapest fare for one adult, the whole trip (backend page-flights.ts). */
 export type FlightView = { origin: string; destination: string; from: string; to: string; note: string | null; price?: string | null; priceNote?: string; details?: string };
 export type FlightsBlock = { type: "flights"; datesText?: string; items: FlightView[] };
+/** The maker's photo, through a link that ends in a couple of hours. */
+export type PhotoBlock = { type: "photo"; url: string; width: number; height: number; caption: string | null };
+/** One of the maker's pay links; `label` is written already ("Pagar 85 US$"). */
+export type PayBlock = { type: "pay"; url: string; title: string; note: string | null; amount: string | null; label: string };
 export type StaysBlock = { type: "stays"; checkin?: string; nightsText?: string; items: StayView[] };
 
 /**
@@ -77,7 +81,7 @@ export type ListItemStatus = "needed" | "chosen" | "done";
 export type ListItemView = { id: string; title: string; note: string | null; budget: string | null; status: ListItemStatus; statusLabel: string; options: ListOptionView[] };
 export type ListBlock = { type: "list"; variant: "collapsible"; sectionId: string; title: string; progress: string; openLabel: string; items: ListItemView[]; /** Amazon's required sentence, when a link here carries our tag. */ disclosure?: string };
 
-export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock | CountdownBlock | TimelineBlock | TableBlock | QaBlock | ButtonBlock | PlaceBlock | StaysBlock | FlightsBlock;
+export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock | CountdownBlock | TimelineBlock | TableBlock | QaBlock | ButtonBlock | PlaceBlock | StaysBlock | FlightsBlock | PhotoBlock | PayBlock;
 
 export type PageSection = { id: string; label: string; heading: string; blocks: Block[] };
 
@@ -102,7 +106,7 @@ export type PageView = {
 };
 
 /** GET {API}/pages-public/:handle/:name → { success, data: PublicPage }. */
-export type PublicPage = { access: "link"; page: PageView } | { access: "hold"; page: null };
+export type PublicPage = { access: "link"; page: PageView; /** Its maker lets readers make their own from it. */ canUse?: boolean } | { access: "hold"; page: null };
 
 /** One fixed colour per money category, the same in the app (backend MONEY_CATEGORY_COLORS). */
 export const MONEY_CATEGORY_COLORS = {
