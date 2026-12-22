@@ -15,10 +15,11 @@ const MOODS: readonly PageMood[] = ["calm", "bold", "editorial"];
  * colours the marks by rank (style.ts), and the cover is glass over
  * the page's ground, never a colour or a photo of its own (Alex, 22-Dec-2026).
  * `meta`: the line under the title (when the numbers were read). `foot`: what
- * comes after the last section.
+ * comes after the last section. `path`: where the page is ("/@ana/boda"), so
+ * a hotel on it opens its own sheet; without it (the gallery) it opens nothing.
  */
 
-export function PageDoc({ page, meta, foot, anchor }: { page: PageView; meta?: ReactNode; foot?: ReactNode; anchor?: string }) {
+export function PageDoc({ page, meta, foot, anchor, path }: { page: PageView; meta?: ReactNode; foot?: ReactNode; anchor?: string; path?: string }) {
   const mood: PageMood = MOODS.includes(page.theme?.mood) ? page.theme.mood : "calm";
   const sections = (Array.isArray(page.sections) ? page.sections : []).filter((s) => s && Array.isArray(s.blocks));
   return (
@@ -35,7 +36,7 @@ export function PageDoc({ page, meta, foot, anchor }: { page: PageView; meta?: R
       <Cover page={page} mood={mood} meta={meta} />
       <div className={`pg-sections ${mood === "editorial" ? "mt-16 sm:mt-24" : mood === "bold" ? "mt-10 sm:mt-14" : "mt-14 sm:mt-20"}`}>
         {sections.map((s, i) => (
-          <Section key={s.id || i} section={s} index={i} mood={mood} />
+          <Section key={s.id || i} section={s} index={i} mood={mood} path={path} />
         ))}
       </div>
       {foot}
@@ -43,8 +44,8 @@ export function PageDoc({ page, meta, foot, anchor }: { page: PageView; meta?: R
   );
 }
 
-function Section({ section, index, mood }: { section: PageSection; index: number; mood: PageMood }) {
-  const blocks = section.blocks.map((b, i) => <BlockView key={i} block={b} mood={mood} />);
+function Section({ section, index, mood, path }: { section: PageSection; index: number; mood: PageMood; path?: string }) {
+  const blocks = section.blocks.map((b, i) => <BlockView key={i} block={b} mood={mood} path={path} />);
   return (
     <section id={section.id ? `s-${section.id}` : undefined} className={mood === "editorial" ? "border-t border-[var(--line)] pt-5" : ""}>
       <header data-build className={mood === "bold" ? "mb-6" : mood === "editorial" ? "mb-10 sm:mb-12" : "mb-8"}>

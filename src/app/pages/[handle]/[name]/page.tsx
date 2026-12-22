@@ -138,6 +138,7 @@ export default async function SharedPage(props: Params) {
       <main className="flex flex-1 flex-col pb-6 pt-2">
         <PageDoc
           page={page}
+          path={`/${inApp}`}
           meta={page.kind === "money" ? <PageFoot.AsOf at={page.asOf} /> : null}
           foot={<PageFoot inApp={inApp} />}
         />

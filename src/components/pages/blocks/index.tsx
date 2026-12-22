@@ -13,7 +13,7 @@ import type { Look } from "./shared";
  * One block, by its type. A type or a variant this web does not know yet is
  * skipped (the app and the backend may be newer), never an error.
  */
-export function BlockView({ block, mood }: { block: Block } & Look) {
+export function BlockView({ block, mood, path }: { block: Block; path?: string } & Look) {
   if (!block || typeof block !== "object") return null;
   switch (block.type) {
     case "hero":
@@ -41,7 +41,7 @@ export function BlockView({ block, mood }: { block: Block } & Look) {
     case "place":
       return typeof block.name === "string" ? <Place block={block} mood={mood} /> : null;
     case "stays":
-      return Array.isArray(block.items) ? <Stays block={block} mood={mood} /> : null;
+      return Array.isArray(block.items) ? <Stays block={block} mood={mood} path={path} /> : null;
     default:
       return null;
   }
