@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { RefObject } from "react";
+import type { JSX, RefObject } from "react";
 
 /**
  * HeroGlobe — v4 of the payment globe.

@@ -9,7 +9,8 @@ import { notFound, redirect } from "next/navigation";
 
 import { appPrefixFor } from "@/lib/app/paths";
 
-export default function GroupShortPath({ params }: { params: { groupId: string } }) {
-  if (!/^[A-Za-z0-9_-]{1,64}$/.test(params.groupId)) notFound();
-  redirect(`${appPrefixFor(headers().get("host"))}/payments/groups/${params.groupId}`);
+export default async function GroupShortPath(props: { params: Promise<{ groupId: string }> }) {
+ const params = await props.params;
+ if (!/^[A-Za-z0-9_-]{1,64}$/.test(params.groupId)) notFound();
+ redirect(`${appPrefixFor((await headers()).get("host"))}/payments/groups/${params.groupId}`);
 }

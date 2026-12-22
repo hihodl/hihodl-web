@@ -10,6 +10,9 @@ import { InspireScreen } from "@/components/app/spaces/InspireScreen";
 
 export const metadata: Metadata = { title: "Inspire" };
 
-export default function InspirePage({ searchParams }: { searchParams: { event?: string; c?: string; surface?: string } }) {
-  return <InspireScreen event={searchParams.event ?? null} campaign={searchParams.c ?? null} surface={searchParams.surface ?? null} />;
+export default async function InspirePage(
+ props: { searchParams: Promise<{ event?: string; c?: string; surface?: string }> }
+) {
+ const searchParams = await props.searchParams;
+ return <InspireScreen event={searchParams.event ?? null} campaign={searchParams.c ?? null} surface={searchParams.surface ?? null} />;
 }

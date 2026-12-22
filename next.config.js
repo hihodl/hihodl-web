@@ -3,6 +3,11 @@ const nextConfig = {
   // next/image only ever draws our own files in /public. No remote hosts and no
   // SVG: Next 14 has an unpatched remote code execution in the optimizer with
   // SVG files (fixed in 15.5), and anyone can upload to a shared image host.
+  // Every reader gets the title, the link card and the robots tag in <head>, as
+  // before Next 15, which streams them into <body> for any browser it does not
+  // know as a bot: a link preview we have not heard of would show nothing.
+  htmlLimitedBots: /.*/,
+
   // /rewards is the HiPoints page. Two names for one thing was costing us the
   // only word customers actually use in the app. Permanent because the old URL
   // is in the sitemap and in the footer of every page we have shipped.
@@ -65,7 +70,7 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "X-DNS-Prefetch-Control", value: "on" },
         ],
       },
@@ -78,7 +83,7 @@ const nextConfig = {
           { key: "Cache-Control", value: "private, no-store, max-age=0" },
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
           { key: "Referrer-Policy", value: "no-referrer" },
-          { key: "Permissions-Policy", value: "camera=*, microphone=(), geolocation=(), interest-cohort=()" },
+          { key: "Permissions-Policy", value: "camera=*, microphone=(), geolocation=()" },
         ],
       },
       // A session's manage link is its only credential (hispace-in-the-room-v0.md).

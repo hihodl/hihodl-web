@@ -48,7 +48,8 @@ function sponsorPath(lumaKey: string): string {
   return `/sponsor/${encodeURIComponent(lumaKey)}`;
 }
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const found = await getSponsorPage(params.lumaKey);
   if (found.kind !== "found") {
     const name = found.kind === "notOnHold" ? found.luma?.name : null;
@@ -95,7 +96,8 @@ function sponsorMetadata(lumaKey: string, { event, packages, kind }: SponsorPage
   };
 }
 
-export default async function SponsorPage({ params }: { params: Params }) {
+export default async function SponsorPage(props: { params: Promise<Params> }) {
+  const params = await props.params;
   const language = await applyRequestLocale();
   const found = await getSponsorPage(params.lumaKey);
 

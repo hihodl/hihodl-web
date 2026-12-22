@@ -34,7 +34,7 @@ import { getSharedPage } from "@/lib/pages/server";
 
 export const dynamic = "force-dynamic";
 
-type Params = { params: { handle: string; name: string } };
+type Params = { params: Promise<{ handle: string; name: string }> };
 
 const NOINDEX: Metadata = {
   robots: {
@@ -47,15 +47,16 @@ const NOINDEX: Metadata = {
   alternates: { canonical: null },
 };
 
-const load = cache((handle: string, name: string) =>
+const load = cache(async (handle: string, name: string) =>
   getSharedPage(
     decodeURIComponent(handle),
     decodeURIComponent(name),
-    headers(),
+    await headers(),
   ),
 );
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+export async function generateMetadata(props: Params): Promise<Metadata> {
+  const params = await props.params;
   await applyRequestLocale();
   const found = await load(params.handle, params.name);
   if (found.kind === "hold_only") {
@@ -80,7 +81,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-export default async function SharedPage({ params }: Params) {
+export default async function SharedPage(props: Params) {
+  const params = await props.params;
   await applyRequestLocale();
   const found = await load(params.handle, params.name);
   if (found.kind === "missing") notFound();

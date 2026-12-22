@@ -56,7 +56,11 @@ const C = {
 
 const CACHE = "public, max-age=300, s-maxage=300, stale-while-revalidate=86400";
 
-export async function GET(_req: Request, { params }: { params: { handle: string; slug: string } }) {
+export async function GET(
+  _req: Request,
+  props: { params: Promise<{ handle: string; slug: string }> }
+) {
+  const params = await props.params;
   const found = await getPublicSpace(params.handle, params.slug, 30);
   if (found.kind === "missing") return new Response("Not found", { status: 404 });
 

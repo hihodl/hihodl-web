@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { readsFahrenheit } from "@/lib/app/i18n/server";
 
 import { currentIntl, t } from "@/lib/app/i18n";
 import { fmtFiat } from "@/lib/app/i18n/format";
@@ -55,4 +55,4 @@ export function currencyName(code: string): string {
 }
 
 /** Fahrenheit for a browser set to the United States first, Celsius for everybody else. */
-export const degrees = (c: number) => `${/^en-US\b/i.test(headers().get("accept-language") ?? "") ? Math.round((c * 9) / 5 + 32) : c}°`;
+export const degrees = (c: number) => `${readsFahrenheit() ? Math.round((c * 9) / 5 + 32) : c}°`;

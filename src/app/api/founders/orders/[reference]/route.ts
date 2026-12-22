@@ -20,10 +20,8 @@ export const dynamic = "force-dynamic";
 
 const REFERENCE_RE = /^[0-9a-z]{26}$/;
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { reference: string } },
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ reference: string }> }) {
+  const params = await props.params;
   // The checkout page polls every few seconds while a quote is live. This bounds
   // how hard a single client can drive our RPC provider.
   const limit = ipRateLimit(req, "founder-order-poll", { windowMs: 60_000, max: 60 });

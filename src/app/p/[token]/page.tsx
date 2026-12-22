@@ -30,8 +30,9 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
-export default async function ProductionPage({ params }: { params: { token: string } }) {
-  const found = await getProduction(params.token, headers());
+export default async function ProductionPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
+  const found = await getProduction(params.token, await headers());
   if (found.kind === "missing") notFound();
 
   return (

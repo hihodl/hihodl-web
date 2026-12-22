@@ -77,7 +77,8 @@ function descriptionOf({ name, row }: Resolved): string {
   return `Mobile data for ${name}${from}, paid from your HOLD balance in USDC or EURC. No card fees, no FX. Install in one tap before you fly.`;
 }
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const found = await resolve(params.country);
   if (!found) return { title: "eSIM", robots: { index: false, follow: false } };
   const path = esimPath(found.code);
@@ -114,7 +115,8 @@ function productJsonLd({ code, name, row }: Resolved) {
   };
 }
 
-export default async function EsimCountryPage({ params }: { params: Params }) {
+export default async function EsimCountryPage(props: { params: Promise<Params> }) {
+  const params = await props.params;
   const found = await resolve(params.country);
   if (!found) {
     redirectFromCode(params.country);

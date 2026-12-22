@@ -316,7 +316,7 @@ export function NetworkPill({
  */
 function useMenuPlace(
   open: boolean,
-  anchor: RefObject<HTMLElement>,
+  anchor: RefObject<HTMLElement | null>,
   rows: number,
 ): { left: number; top: number; width: number; maxHeight: number } | null {
   const [place, setPlace] = useState<{ left: number; top: number; width: number; maxHeight: number } | null>(null);

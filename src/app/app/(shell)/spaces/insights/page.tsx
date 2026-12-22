@@ -9,6 +9,9 @@ import { InsightsScreen } from "@/components/app/spaces/InsightsScreen";
 
 export const metadata: Metadata = { title: "Insights" };
 
-export default function InsightsPage({ searchParams }: { searchParams: { event?: string; view?: string; brand?: string } }) {
-  return <InsightsScreen event={searchParams.event ?? null} view={searchParams.view ?? null} brand={searchParams.brand ?? null} />;
+export default async function InsightsPage(
+ props: { searchParams: Promise<{ event?: string; view?: string; brand?: string }> }
+) {
+ const searchParams = await props.searchParams;
+ return <InsightsScreen event={searchParams.event ?? null} view={searchParams.view ?? null} brand={searchParams.brand ?? null} />;
 }

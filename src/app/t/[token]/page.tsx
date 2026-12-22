@@ -35,9 +35,10 @@ import { rangeOf } from "./words";
 
 export const dynamic = "force-dynamic";
 
-const load = cache((token: string) => getSharedTrip(token, headers()));
+const load = cache(async (token: string) => getSharedTrip(token, await headers()));
 
-export async function generateMetadata({ params }: { params: { token: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ token: string }> }): Promise<Metadata> {
+  const params = await props.params;
   await applyRequestLocale();
   const found = await load(params.token);
   const base: Metadata = {
@@ -66,7 +67,8 @@ export async function generateMetadata({ params }: { params: { token: string } }
 
 // ── the page ────────────────────────────────────────────────────────────────
 
-export default async function SharedTripPage({ params }: { params: { token: string } }) {
+export default async function SharedTripPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   await applyRequestLocale();
   const found = await load(params.token);
   if (found.kind === "missing") notFound();

@@ -15,6 +15,7 @@ import { XReturn } from "@/components/creator/XReturn";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "X account" };
 
-export default function XReturnPage({ searchParams }: { searchParams: { result?: string; ticket?: string } }) {
-  return <XReturn result={searchParams.result} ticket={searchParams.ticket} />;
+export default async function XReturnPage(props: { searchParams: Promise<{ result?: string; ticket?: string }> }) {
+ const searchParams = await props.searchParams;
+ return <XReturn result={searchParams.result} ticket={searchParams.ticket} />;
 }

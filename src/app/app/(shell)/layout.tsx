@@ -15,7 +15,7 @@ import type { ReactNode } from "react";
 import { SpacesApp } from "@/components/app/Shell";
 import { spacesBaseFor } from "@/lib/app/paths";
 
-export default function ShellLayout({ children }: { children: ReactNode }) {
-  const base = spacesBaseFor(headers().get("host"));
+export default async function ShellLayout({ children }: { children: ReactNode }) {
+  const base = spacesBaseFor((await headers()).get("host"));
   return <SpacesApp base={base}>{children}</SpacesApp>;
 }

@@ -58,13 +58,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function ListingPreviewPage({
-  params,
-  searchParams,
-}: {
-  params: Params;
-  searchParams: SearchParams;
-}) {
+export default async function ListingPreviewPage(
+  props: {
+    params: Promise<Params>;
+    searchParams: Promise<SearchParams>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   // `id` as the handle is the backend's own share shape for a space whose
   // creator has no handle on record; it maps to GET /public/spaces/:id.
   const found = await getPublicSpace("id", params.id, 0);

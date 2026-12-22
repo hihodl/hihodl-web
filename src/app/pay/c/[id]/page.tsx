@@ -25,16 +25,18 @@ import type { ShownPayLink } from "@/lib/pay-links/types";
 
 export const dynamic = "force-dynamic";
 
-const lookup = cache((id: string) => getCheckout(id, headers()));
+const lookup = cache(async (id: string) => getCheckout(id, await headers()));
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const [found, words] = await Promise.all([lookup(decodeURIComponent(params.id)), ogCopyFor(headers().get("accept-language"))]);
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
+  const [found, words] = await Promise.all([lookup(decodeURIComponent(params.id)), ogCopyFor((await headers()).get("accept-language"))]);
   const link = found.kind === "found" ? found.value.link : null;
   const preview = payPreview(link, false, words.copy, words.fmt, words.intl);
   return payPageMetadata("Checkout", { ...preview, lang: words.lang });
 }
 
-export default async function CheckoutPage({ params }: { params: { id: string } }) {
+export default async function CheckoutPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const found = await lookup(decodeURIComponent(params.id));
   if (found.kind === "missing") notFound();
   if (found.kind === "unreachable") return <PayPage state={{ kind: "unreachable" }} />;

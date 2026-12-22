@@ -34,7 +34,8 @@ export function generateStaticParams() {
   return Object.keys(DOCS).map((doc) => ({ doc }));
 }
 
-export function GET(_req: Request, { params }: { params: { doc: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ doc: string }> }) {
+  const params = await props.params;
   const doc = DOCS[params.doc];
   if (!doc) return new NextResponse("Not found", { status: 404 });
   const value = doc.body();

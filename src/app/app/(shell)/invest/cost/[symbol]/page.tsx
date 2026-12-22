@@ -4,6 +4,7 @@ import { CostBasisScreen } from "@/components/app/money/CostBasisScreen";
 
 export const metadata: Metadata = { title: "What you paid" };
 
-export default function CostBasisPage({ params }: { params: { symbol: string } }) {
+export default async function CostBasisPage(props: { params: Promise<{ symbol: string }> }) {
+  const params = await props.params;
   return <CostBasisScreen symbol={params.symbol} />;
 }

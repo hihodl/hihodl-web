@@ -4,6 +4,7 @@ import { SpacesSettingsScreen } from "@/components/app/spaces/SpacesSettingsScre
 
 export const metadata: Metadata = { title: "Settings" };
 
-export default function SpacesSettingsPage({ searchParams }: { searchParams: { screen?: string; item?: string } }) {
+export default async function SpacesSettingsPage(props: { searchParams: Promise<{ screen?: string; item?: string }> }) {
+  const searchParams = await props.searchParams;
   return <SpacesSettingsScreen screen={searchParams.screen} item={searchParams.item} />;
 }

@@ -48,11 +48,12 @@ const readParam = (v: string | string[] | undefined): PageGround | null => {
   return null;
 };
 
-export default async function PagesGallery({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function PagesGallery(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   // A review page with sample numbers: never on the live site, where it could
   // pass for somebody's real money. Local and preview deploys only.
   if (process.env.VERCEL_ENV === "production") notFound();

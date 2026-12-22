@@ -34,8 +34,9 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
-export default async function BookingPage({ params }: { params: { token: string } }) {
-  const found = await getBooking(params.token, headers());
+export default async function BookingPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
+  const found = await getBooking(params.token, await headers());
   if (found.kind === "missing") notFound();
 
   return (

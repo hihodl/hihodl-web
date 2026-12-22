@@ -18,7 +18,8 @@ import { getPublicBrief } from "@/lib/ad-space/server";
 
 const CACHE = "public, max-age=300, s-maxage=300, stale-while-revalidate=3600";
 
-export async function GET(_req: Request, { params }: { params: { slug: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const found = await getPublicBrief(params.slug.toLowerCase(), 60);
   if (found.kind === "missing") return new Response("Not found", { status: 404 });
 

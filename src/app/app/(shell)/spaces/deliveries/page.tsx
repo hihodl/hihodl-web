@@ -4,11 +4,12 @@ import { DeliveriesScreen } from "@/components/app/spaces/DeliveriesScreen";
 
 export const metadata: Metadata = { title: "Deliveries" };
 
-export default function DeliveriesPage({
-  searchParams,
-}: {
-  searchParams: { event?: string; listing?: string; item?: string; view?: string };
-}) {
+export default async function DeliveriesPage(
+  props: {
+    searchParams: Promise<{ event?: string; listing?: string; item?: string; view?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   return (
     <DeliveriesScreen
       event={searchParams.event ?? null}

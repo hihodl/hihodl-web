@@ -51,7 +51,8 @@ function today(): string {
 // The hub's own cache, matching the fetch inside `getPublicCreator`.
 export const revalidate = 30;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await props.params;
   const found = await getPublicCreator(params.handle);
   if (found.kind !== "found") {
     return { title: "HiSpace", robots: { index: false, follow: false } };
@@ -101,7 +102,9 @@ function creatorMetadata({ creator, groups, totals }: CreatorPageData): Metadata
   };
 }
 
-export default async function CreatorPage({ params, searchParams }: { params: Params; searchParams: SearchParams }) {
+export default async function CreatorPage(props: { params: Promise<Params>; searchParams: Promise<SearchParams> }) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const language = await applyRequestLocale();
   const found = await getPublicCreator(params.handle);
   if (found.kind === "missing") notFound();

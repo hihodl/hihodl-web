@@ -31,23 +31,25 @@ import type { PayLinkPublic, ShownPayLink } from "@/lib/pay-links/types";
 export const dynamic = "force-dynamic";
 
 /** One read per request, shared by the link card and the page. */
-const lookup = cache((raw: string) => (raw.startsWith("@") ? getPersonalPayLink(raw.slice(1), headers()) : getPayLink(raw, headers())));
+const lookup = cache(async (raw: string) => (raw.startsWith("@") ? getPersonalPayLink(raw.slice(1), await headers()) : getPayLink(raw, await headers())));
 
 /**
  * The link card: "Pay Alex L. in a minute" for a personal link, "Dinner · $40"
  * for a priced one, in the reader's language, over the HOLD banner.
  * Anything that can't be paid gets the plain HOLD card.
  */
-export async function generateMetadata({ params }: { params: { code: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ code: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const raw = decodeURIComponent(params.code);
-  const [found, words] = await Promise.all([lookup(raw), ogCopyFor(headers().get("accept-language"))]);
+  const [found, words] = await Promise.all([lookup(raw), ogCopyFor((await headers()).get("accept-language"))]);
   const link = found.kind === "found" ? found.value : null;
   const preview = payPreview(link, raw.startsWith("@"), words.copy, words.fmt, words.intl);
   // Only a link that can be paid offers the App Clip.
   return payPageMetadata("Pay link", { ...preview, lang: words.lang }, { appClip: link !== null });
 }
 
-export default async function PayLinkPage({ params }: { params: { code: string } }) {
+export default async function PayLinkPage(props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   // `/pay/@dana` arrives as `%40dana`.
   const raw = decodeURIComponent(params.code);
   const found = await lookup(raw);

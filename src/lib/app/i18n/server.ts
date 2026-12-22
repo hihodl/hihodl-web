@@ -25,14 +25,14 @@ import { getPrefs, setServerScope, type PrefsState } from "./store";
 /** The cookie the public pages' language switcher writes (one year, readable by the page). */
 export const LOCALE_COOKIE = "hold.locale";
 
-const scope = cache((): { prefs: PrefsState | null } => ({ prefs: null }));
+const scope = cache((): { prefs: PrefsState | null; fahrenheit: boolean } => ({ prefs: null, fahrenheit: false }));
 setServerScope(() => scope().prefs);
 
 /** The language this request should render in, and whether the viewer chose it themselves. */
-export function requestLocale(): { locale: LocaleCode; chosen: boolean } {
-  const saved = cookies().get(LOCALE_COOKIE)?.value;
+async function requestLocale(accept: string | null): Promise<{ locale: LocaleCode; chosen: boolean }> {
+  const saved = (await cookies()).get(LOCALE_COOKIE)?.value;
   if (isLocale(saved)) return { locale: saved, chosen: true };
-  return { locale: acceptLanguageLocale(headers().get("accept-language")) ?? "en", chosen: false };
+  return { locale: acceptLanguageLocale(accept) ?? "en", chosen: false };
 }
 
 /**
@@ -40,8 +40,10 @@ export function requestLocale(): { locale: LocaleCode; chosen: boolean } {
  * Call it first in the page, before anything is rendered.
  */
 export async function applyRequestLocale(): Promise<{ locale: LocaleCode; chosen: boolean }> {
-  const picked = requestLocale();
+  const accept = (await headers()).get("accept-language");
+  const picked = await requestLocale(accept);
   const box = scope();
+  box.fahrenheit = /^en-US\b/i.test(accept ?? "");
   if (box.prefs?.locale === picked.locale) return picked;
   const code = dictionaryOf(picked.locale);
   let dict: Readonly<Record<string, string>> = {};
@@ -55,6 +57,9 @@ export async function applyRequestLocale(): Promise<{ locale: LocaleCode; chosen
   box.prefs = { ...getPrefs(), locale: picked.locale, dict, intl: null };
   return picked;
 }
+
+/** Whether this request's browser is set to the United States first. Read after applyRequestLocale. */
+export const readsFahrenheit = (): boolean => scope().fahrenheit;
 
 /**
  * Run `build` in English whatever this request's language: a page's

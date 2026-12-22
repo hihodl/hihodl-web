@@ -39,14 +39,15 @@ const AMBER = "#F59E0B";
 const MESH =
   "linear-gradient(236deg,rgba(255,183,3,0) 8%,rgba(255,183,3,0.10) 22%,rgba(255,183,3,0.03) 40%,rgba(255,183,3,0) 60%),linear-gradient(180deg,#1a5276 0%,#0f3555 37.5%,#0a1929 75%,#0a1929 100%)";
 
-const load = cache((token: string) => getSharedFlight(token, headers()));
+const load = cache(async (token: string) => getSharedFlight(token, await headers()));
 
 function titleOf(f: SharedFlight): string {
   const city = f.to.city ?? f.to.iata;
   return f.firstName ? t("publicPages.flight.title", { name: f.firstName, city }) : t("publicPages.flight.titleNoName", { city });
 }
 
-export async function generateMetadata({ params }: { params: { token: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ token: string }> }): Promise<Metadata> {
+  const params = await props.params;
   await applyRequestLocale();
   const found = await load(params.token);
   const base: Metadata = {
@@ -98,7 +99,8 @@ function statusOf(f: SharedFlight): { text: string; amber: boolean } | null {
   return f.status ? { text: t("publicPages.flight.onTime"), amber: false } : { text: t("publicPages.flight.scheduled"), amber: false };
 }
 
-export default async function SharedFlightPage({ params }: { params: { token: string } }) {
+export default async function SharedFlightPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   await applyRequestLocale();
   const found = await load(params.token);
   if (found.kind === "missing") notFound();

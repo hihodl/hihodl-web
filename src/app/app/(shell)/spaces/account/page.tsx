@@ -8,7 +8,8 @@ import { redirect } from "next/navigation";
 
 import { appPrefixFor } from "@/lib/app/paths";
 
-export default function OldAccountPage({ searchParams }: { searchParams: { view?: string } }) {
-  const view = searchParams.view && /^[a-z-]{1,20}$/.test(searchParams.view) ? `?view=${searchParams.view}` : "";
-  redirect(`${appPrefixFor(headers().get("host"))}/account${view}`);
+export default async function OldAccountPage(props: { searchParams: Promise<{ view?: string }> }) {
+ const searchParams = await props.searchParams;
+ const view = searchParams.view && /^[a-z-]{1,20}$/.test(searchParams.view) ? `?view=${searchParams.view}` : "";
+ redirect(`${appPrefixFor((await headers()).get("host"))}/account${view}`);
 }
