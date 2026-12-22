@@ -15,7 +15,7 @@ import { REMEMBER_LOOK, type Look } from "./theme";
  *          picked another), white ink, glass cards
  *   light  Apple's #F5F5F7 ground, #1D1D1F ink, white cards
  *   dark   Apple's #1D1D1F ground, #F5F5F7 ink, #2C2C2E cards
- * Amber keeps its value in all three: it is only ever the one thing to do.
+ * The one thing to do is a white button with dark ink in all three (parts.tsx CTA), as in HiChat.
  */
 const PALETTE = `
 .trip{--veil:10,25,41;--ink:#fff;--sub:#D5DCE3;--dim:#A9B8C4;--card:rgba(13,24,32,.5);--line:rgba(255,255,255,.14);--hair:rgba(255,255,255,.10);--chip:rgba(255,255,255,.14);--chip-line:rgba(255,255,255,.26);--solid:#fff;--on-solid:#0a1929;--bar:rgba(13,24,32,.55);color-scheme:dark}

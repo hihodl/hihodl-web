@@ -25,7 +25,12 @@ import { CLOCK, SHORT_DAY, clock, clockText, currencyName, dayText, decimal, deg
 
 /** The pieces of a shared trip's page. What each one may say is settled by the server; none of them adds to it. */
 
-export const CTA = "flex h-[52px] w-full items-center justify-center rounded-[26px] bg-[#FFB703] px-6 text-center text-[16px] font-extrabold text-[#0A0500] transition-transform duration-150 ease-out active:scale-[0.97]";
+/**
+ * The one thing to do, as HiChat draws it (Alex, 22-Dec-2026): white with dark
+ * ink in every look, never amber. A hairline and a soft shadow keep it a button
+ * on Light's #F5F5F7 ground too.
+ */
+export const CTA = "flex h-[52px] w-full items-center justify-center rounded-[26px] border border-[var(--line)] bg-white px-6 text-center text-[16px] font-extrabold text-[#0F0F1A] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_18px_rgba(0,0,0,0.10)] transition-transform duration-150 ease-out active:scale-[0.97]";
 export const PLAIN = "flex h-[48px] w-full items-center justify-center rounded-[24px] border border-[var(--chip-line)] bg-[var(--chip)] px-6 text-center text-[15px] font-extrabold transition-transform duration-150 ease-out active:scale-[0.97]";
 export const QUIET = "text-[14px] font-bold underline decoration-[var(--chip-line)] underline-offset-4 hover:decoration-current";
 export const CARD = "rounded-[22px] border border-[var(--line)] bg-[var(--card)] backdrop-blur-xl";

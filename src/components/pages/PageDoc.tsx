@@ -1,44 +1,40 @@
 import type { ReactNode } from "react";
 
-import { luminance } from "@/lib/trip-page/tint";
-import { groundTop } from "@/lib/pages/grounds";
-import { PAGE_DEFAULT_ACCENT, type PageMood, type PageSection, type PageView } from "@/lib/pages/types";
+import type { PageMood, PageSection, PageView } from "@/lib/pages/types";
 
 import { BlockView } from "./blocks";
 import { Build } from "./Build";
 import { MOTION_ON, PAGE_CSS } from "./style";
 
-const HEX = /^#[0-9a-f]{6}$/i;
 const MOODS: readonly PageMood[] = ["calm", "bold", "editorial"];
-const hexOr = (c: unknown, or: string) => (typeof c === "string" && HEX.test(c) ? c : or);
-const rgb = (hex: string): [number, number, number] => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
-/** Dark ink on a light accent, white on a deep one. */
-const onAccent = (hex: string) => (luminance(rgb(hex)) > 0.36 ? "#0A1929" : "#FFFFFF");
 
 /**
  * A whole page: its cover, then its sections, each a small caps label, a
  * plain sentence for a heading and its blocks. The look comes from the
- * page's theme: the mood sets the type scale and rhythm, the accent colours
- * it, the cover opens it in the page's accent over its ground's tone (never a photo). `meta`: the line under the title (when the numbers
- * were read). `foot`: what comes after the last section.
+ * page's theme and palette: the mood sets the type scale and rhythm, the
+ * palette colours the marks by rank (style.ts), and the cover is glass over
+ * the page's ground, never a colour or a photo of its own (Alex, 22-Dec-2026).
+ * `meta`: the line under the title (when the numbers were read). `foot`: what
+ * comes after the last section.
  */
-export function PageDoc({ page, meta, foot, anchor }: { page: PageView; meta?: ReactNode; foot?: ReactNode; anchor?: string }) {
+export type PagePalette = "tonal" | "soft";
+
+export function PageDoc({ page, meta, foot, anchor, palette = "tonal" }: { page: PageView; meta?: ReactNode; foot?: ReactNode; anchor?: string; palette?: PagePalette }) {
   const mood: PageMood = MOODS.includes(page.theme?.mood) ? page.theme.mood : "calm";
-  const accent = hexOr(page.theme?.accent, PAGE_DEFAULT_ACCENT);
   const sections = (Array.isArray(page.sections) ? page.sections : []).filter((s) => s && Array.isArray(s.blocks));
   return (
     <article
       id={anchor}
       lang={page.locale || undefined}
       data-mood={mood}
+      data-palette={palette}
       suppressHydrationWarning
       className="pg relative mx-auto w-full max-w-[880px] scroll-mt-6"
-      style={{ ["--pg-accent" as string]: accent, ["--pg-on-accent" as string]: onAccent(accent) }}
     >
       <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />
       <script dangerouslySetInnerHTML={{ __html: MOTION_ON }} />
       <Build />
-      <Cover page={page} mood={mood} accent={accent} meta={meta} />
+      <Cover page={page} mood={mood} meta={meta} />
       <div className={`pg-sections ${mood === "editorial" ? "mt-16 sm:mt-24" : mood === "bold" ? "mt-10 sm:mt-14" : "mt-14 sm:mt-20"}`}>
         {sections.map((s, i) => (
           <Section key={s.id || i} section={s} index={i} mood={mood} />
@@ -96,22 +92,7 @@ const keepDot = (title: string) => title.replace(/ · /g, "\u00a0· ");
 
 // ── the cover ───────────────────────────────────────────────────────────────
 
-function Field({ accent, deep }: { accent: string; deep: string }) {
-  return (
-    <>
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background: `radial-gradient(120% 85% at 0% 0%, ${accent} 0%, transparent 62%), radial-gradient(110% 95% at 100% 100%, ${deep} 0%, transparent 68%), radial-gradient(70% 60% at 85% 10%, ${deep}99 0%, transparent 70%), linear-gradient(155deg, ${accent} 0%, #0B1622 100%)`,
-        }}
-      />
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,14,24,0)_35%,rgba(6,14,24,.62)_100%)]" />
-    </>
-  );
-}
-
-function Cover({ page, mood, accent, meta }: { page: PageView; mood: PageMood; accent: string; meta?: ReactNode }) {
+function Cover({ page, mood, meta }: { page: PageView; mood: PageMood; meta?: ReactNode }) {
   const sub = page.subtitle ? (
     <p dir="auto" className={`text-[16px] font-bold ${mood === "editorial" ? "pg-serif text-[21px] !font-light" : ""}`}>
       {page.subtitle}
@@ -127,22 +108,22 @@ function Cover({ page, mood, accent, meta }: { page: PageView; mood: PageMood; a
           </h1>
           {meta ? <div className="mt-5 text-[12.5px] text-[color:var(--dim)]">{meta}</div> : null}
         </div>
-        <div data-build className="relative mt-8 aspect-[16/7] w-full overflow-hidden sm:mt-10">
-          <Field accent={accent} deep={groundTop(page.theme?.ground)} />
-        </div>
+        <div data-build aria-hidden className="mt-8 h-px w-full bg-[var(--ink)] sm:mt-10" />
       </header>
     );
   }
   const bold = mood === "bold";
   return (
-    <header data-build className={`relative flex flex-col justify-end overflow-hidden text-white ${bold ? "min-h-[440px] rounded-[34px] p-5 sm:min-h-[520px] sm:p-9" : "min-h-[340px] rounded-[28px] p-5 sm:min-h-[400px] sm:p-8"}`}>
-      <Field accent={accent} deep={groundTop(page.theme?.ground)} />
+    <header
+      data-build
+      className={`relative flex flex-col justify-end overflow-hidden border border-[var(--line)] bg-[var(--card)] backdrop-blur-xl ${bold ? "min-h-[360px] rounded-[34px] p-5 sm:min-h-[440px] sm:p-9" : "min-h-[260px] rounded-[28px] p-5 sm:min-h-[320px] sm:p-8"}`}
+    >
       <div className="relative">
-        {sub ? <div className="text-white/80">{sub}</div> : null}
+        {sub ? <div className="text-[color:var(--sub)]">{sub}</div> : null}
         <h1 dir="auto" className={`pg-h1 mt-2 ${bold ? "max-w-[11ch]" : "max-w-[16ch]"}`}>
           {keepDot(page.title)}
         </h1>
-        {meta ? <div className="mt-4 text-[12.5px] font-semibold text-white/70">{meta}</div> : null}
+        {meta ? <div className="mt-4 text-[12.5px] font-semibold text-[color:var(--dim)]">{meta}</div> : null}
       </div>
     </header>
   );

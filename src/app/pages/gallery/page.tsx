@@ -6,14 +6,14 @@ import { PageFoot } from "@/components/pages/PageFoot";
 import { applyRequestLocale } from "@/lib/app/i18n/server";
 import { GALLERY_PAGES } from "@/lib/pages/sample";
 import { GROUND_COLOURS, GROUND_GRADIENTS, groundCss, type PageGround } from "@/lib/pages/grounds";
-import { MONEY_CATEGORY_COLORS } from "@/lib/pages/types";
 
 /**
  * /pages/gallery: every block of a shared page in every variant and every mood,
  * with sample money, in the HOLD / Light / Dark looks (the switch top right),
  * to judge the look before a real page exists. Every ground a maker can pick
  * is shown; `?ground=<id>` puts the whole gallery on one (e.g. ?ground=pine,
- * ?ground=colour:rose). `?look=light|dark` opens it in that look. Linked from nowhere, never indexed. A static
+ * ?ground=colour:rose). `?look=light|dark` opens it in that look; `?palette=soft` shows option B
+ * (option A, tonal, is the default). Linked from nowhere, never indexed. A static
  * segment beside /pages/[handle]/[name], which needs two segments.
  */
 
@@ -38,6 +38,7 @@ const readParam = (v: string | string[] | undefined): PageGround | null => {
 export default async function PagesGallery({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
   await applyRequestLocale();
   const forced = readParam(searchParams?.ground);
+  const palette = searchParams?.palette === "soft" ? "soft" : "tonal";
   const look = searchParams?.look === "light" || searchParams?.look === "dark" ? searchParams.look : undefined;
   const grounds: Array<{ value: string; g: PageGround }> = [
     ...Object.keys(GROUND_GRADIENTS).map((id) => ({ value: id, g: { kind: "gradient", id } as PageGround })),
@@ -66,11 +67,16 @@ export default async function PagesGallery({ searchParams }: { searchParams: Rec
               </li>
             ))}
           </ul>
-          <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5" aria-label="Category palette">
-            {Object.entries(MONEY_CATEGORY_COLORS).map(([k, c]) => (
-              <li key={k} className="flex items-center gap-1.5 text-[12px] font-bold text-[color:var(--sub)]">
-                <span className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />
-                {k}
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Palette">
+            {([["tonal", "A · tonal"], ["soft", "B · soft"]] as const).map(([id, label]) => (
+              <li key={id}>
+                <a
+                  href={id === "tonal" ? "?" : "?palette=soft"}
+                  aria-current={palette === id ? "true" : undefined}
+                  className={`inline-flex h-8 items-center rounded-full border px-3 text-[13px] font-bold ${palette === id ? "border-white bg-white text-[#0F0F1A]" : "border-[var(--chip-line)] text-[color:var(--sub)]"}`}
+                >
+                  {label}
+                </a>
               </li>
             ))}
           </ul>
@@ -78,7 +84,7 @@ export default async function PagesGallery({ searchParams }: { searchParams: Rec
         {GALLERY_PAGES.map((g) => (
           <div key={g.id} className="mt-16 sm:mt-24">
             <p className="mx-auto mb-4 w-full max-w-[880px] border-b border-dashed border-[var(--chip-line)] pb-2 font-mono text-[12px] text-[color:var(--dim)]">{g.note}</p>
-            <PageDoc anchor={g.id} page={forced ? { ...g.page, theme: { ...g.page.theme, ground: forced } } : g.page} meta={<PageFoot.AsOf at={g.page.asOf} />} foot={g.id === "empty" ? <PageFoot /> : null} />
+            <PageDoc palette={palette} anchor={g.id} page={forced ? { ...g.page, theme: { ...g.page.theme, ground: forced } } : g.page} meta={<PageFoot.AsOf at={g.page.asOf} />} foot={g.id === "empty" ? <PageFoot /> : null} />
           </div>
         ))}
       </main>
