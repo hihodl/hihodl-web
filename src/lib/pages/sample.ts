@@ -100,7 +100,46 @@ const page = (id: string, mood: PageMood, ground: PageGround, accent: string, ti
 });
 
 const ex = (path: string) => `https://example.com/${path}`;
-const opt = (id: string, name: string, store: string, price: string, chosen = false) => ({ id, name, url: ex(id), store, price, imageUrl: null, chosen });
+const opt = (id: string, name: string, store: string, price: string, chosen = false) => ({ id, name, url: ex(id), store, price, imageUrl: null, chosen, kind: "product" as const });
+const CHEESECAKE = "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Souffl%C3%A9-style_cheesecake_001.jpg/250px-Souffl%C3%A9-style_cheesecake_001.jpg";
+const map = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+/** A place found for an item: what a real one carries once the server has read its site and OSM. */
+const place = (id: string, name: string, extra: { category: string; area: string; price?: string; description?: string; hours?: string; openNow?: boolean; imageUrl?: string; chosen?: boolean }) => ({
+  id,
+  name,
+  url: ex(id),
+  store: null,
+  price: extra.price ?? null,
+  imageUrl: extra.imageUrl ?? null,
+  chosen: extra.chosen ?? false,
+  kind: "place" as const,
+  category: extra.category,
+  area: extra.area,
+  description: extra.description ?? null,
+  hours: extra.hours ?? null,
+  openNow: extra.openNow ?? null,
+  mapUrl: map(`${name} ${extra.area}`),
+  mapLabel: "Mapa",
+});
+
+/** Anything bought day to day: an online supermarket, a wholesaler, a product's own page. */
+const shop = (id: string, name: string, extra: { kind: "place" | "product" | "link"; category: string; area?: string; store?: string; price?: string; description?: string; hours?: string; openNow?: boolean }) => ({
+  id,
+  name,
+  url: ex(id),
+  store: extra.store ?? null,
+  price: extra.price ?? null,
+  imageUrl: null,
+  chosen: false,
+  kind: extra.kind,
+  category: extra.category,
+  area: extra.area ?? null,
+  description: extra.description ?? null,
+  hours: extra.hours ?? null,
+  openNow: extra.openNow ?? null,
+  mapUrl: extra.area ? map(`${name} ${extra.area}`) : null,
+  mapLabel: "Mapa",
+});
 
 /** A list page (Alex's example): a wedding's preparations, each thing with the options found for it. */
 const WEDDING: PageView = {
@@ -132,7 +171,11 @@ const WEDDING: PageView = {
               budget: "450 €",
               status: "needed",
               statusLabel: "Falta",
-              options: [opt("o1", "Tarta Naked Tres Pisos", "Pastelaria do Bairro", "420 €"), opt("o2", "Wedding Cake Clásica", "Doce Lume", "480 €"), opt("o3", "Tarta de Queso Gigante", "Forno Azul", "390 €")],
+              options: [
+                place("o1", "Pastelaria do Bairro", { category: "Pastelería", area: "Alfama, Lisboa", price: "desde 420 €", description: "Tartas por encargo con fruta de temporada. Sin gluten bajo pedido.", hours: "Abierto · cierra a las 20:00", openNow: true }),
+                place("o2", "Doce Lume", { category: "Pastelería", area: "Príncipe Real, Lisboa", price: "desde 480 €", description: "Wedding cakes de varios pisos y mesa dulce.", hours: "Cerrado · abre mañana a las 9:00", openNow: false }),
+                place("o3", "Forno Azul", { category: "Obrador", area: "Campo de Ourique, Lisboa", price: "desde 390 €", description: "Tarta de queso al horno, la gigante para 60.", hours: "Abierto · cierra a las 19:30", openNow: true, imageUrl: CHEESECAKE }),
+              ],
             },
             {
               id: "catering",
@@ -141,9 +184,16 @@ const WEDDING: PageView = {
               budget: "6.000 €",
               status: "chosen",
               statusLabel: "Elegido",
-              options: [opt("o4", "Menú Atlántico", "Mesa Atlântica", "85 € / persona", true), opt("o5", "Menú Mediterráneo", "Quinta Verde", "92 € / persona")],
+              options: [
+                place("o4", "Mesa Atlântica", { category: "Catering", area: "Cascais", price: "85 € / persona", description: "Menú Atlántico: pescado del día y vino verde.", chosen: true }),
+                place("o5", "Quinta Verde", { category: "Catering", area: "Sintra", price: "92 € / persona", description: "Menú mediterráneo en finca, con montaje incluido." }),
+              ],
             },
-            { id: "vino", title: "Vino para 80", note: "Tinto y verde", budget: "900 €", status: "needed", statusLabel: "Falta", options: [] },
+            { id: "vino", title: "Vino para 80", note: "Tinto y verde", budget: "900 €", status: "needed", statusLabel: "Falta", options: [
+              shop("v1", "Garrafa Garrafeira", { category: "Vinoteca", area: "Chiado, Lisboa", kind: "place", price: "desde 9 € / botella", description: "Te montan la selección de tinto y verde para el menú.", hours: "Abierto · cierra a las 20:00", openNow: true }),
+              shop("v2", "Vinhos por Caixa", { category: "Mayorista de vinos", store: "vinhosporcaixa.example", kind: "link", price: "desde 5,40 € / botella", description: "Cajas de 6 y 12, precio de mayorista a partir de 60 botellas." }),
+              shop("v3", "Vinho Verde, caja de 6", { category: "Supermercado online", store: "superonline.example", kind: "product", price: "23,90 €", description: "Entrega a domicilio al día siguiente." }),
+            ] },
           ],
         },
       ],

@@ -110,46 +110,97 @@ function Folding({ item, mood, openLabel }: { item: ListItemView; openLabel: str
   );
 }
 
-function Option({ option, openLabel }: { option: ListOptionView; openLabel: string }) {
-  const meta = [option.store, option.price].filter(Boolean).join(" · ");
-  const link = option.url && option.url.startsWith("https://") ? option.url : null;
+/** A category glyph for an option with no photo of its own (never a stock photo of something else). */
+function Tile({ kind }: { kind: ListOptionView["kind"] }) {
+  const d =
+    kind === "place"
+      ? "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21zM12 12.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z"
+      : kind === "product"
+        ? "M6 7h12l-1 13H7L6 7zM9 7V5.5a3 3 0 0 1 6 0V7"
+        : "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 6.8M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5";
   return (
-    <li className={`flex items-center gap-3 rounded-[18px] border p-2.5 pe-3 ${option.chosen ? "border-[var(--ink)] bg-[var(--card)]" : "border-[var(--line)] bg-[var(--chip)]"}`}>
-      {option.imageUrl && option.imageUrl.startsWith("https://") ? (
-        // eslint-disable-next-line @next/next/no-img-element -- a store's own photo, any host: next/image would need every host listed
-        <img src={option.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-12 w-12 shrink-0 rounded-[12px] bg-white object-cover" />
-      ) : null}
-      <span className="min-w-0 flex-1">
-        {link ? (
-          <a href={link} target="_blank" rel="noopener noreferrer nofollow" dir="auto" className="block truncate text-[15px] font-bold text-[color:var(--pg-link)] underline-offset-[3px] hover:underline">
-            {option.name}
-          </a>
-        ) : (
-          <span dir="auto" className="block truncate text-[15px] font-bold">
-            {option.name}
-          </span>
-        )}
-        {meta ? <span className={`pg-tab mt-0.5 block truncate text-[13px] font-semibold ${SUB}`}>{meta}</span> : null}
-      </span>
-      {option.chosen ? (
-        <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--solid)] text-[color:var(--on-solid)]">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
-          </svg>
+    <span aria-hidden className={`grid h-[88px] w-[88px] shrink-0 place-items-center rounded-[16px] bg-[var(--chip)] ${DIM}`}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d={d} />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * One option as a small card that sells it (Alex, 22-Dec-2026: "véndemelo
+ * más… que salga tipo Google Maps"): its photo (the store's product photo,
+ * the place's own site preview or Wikimedia; never a stock photo), the name as
+ * the link, what and where it is ("Pastelería · Alfama"), one line of its own
+ * words, and how it is now ("Abierto · cierra a las 20:00"). Every line is
+ * written by the server from a real source; no stars, since no source we may
+ * show gives a rating.
+ */
+function Option({ option, openLabel }: { option: ListOptionView; openLabel: string }) {
+  const link = option.url && option.url.startsWith("https://") ? option.url : null;
+  const map = option.mapUrl && option.mapUrl.startsWith("https://") ? option.mapUrl : null;
+  const what = [option.category, option.area ?? option.store].filter(Boolean).join(" · ");
+  const photo = option.imageUrl && option.imageUrl.startsWith("https://") ? option.imageUrl : null;
+  return (
+    <li className={`relative flex gap-3 rounded-[20px] border p-2.5 ${option.chosen ? "border-[var(--ink)] bg-[var(--card)]" : "border-[var(--line)] bg-[var(--chip)]"}`}>
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- a store's or a place's own photo, any host: next/image would need every host listed
+        <img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" className={`h-[88px] w-[88px] shrink-0 rounded-[16px] bg-white ${/logo/i.test(photo) ? "object-contain p-2" : "object-cover"}`} />
+      ) : (
+        <Tile kind={option.kind} />
+      )}
+      <span className="flex min-w-0 flex-1 flex-col py-0.5">
+        <span className="flex items-baseline gap-2">
+          {link ? (
+            <a href={link} target="_blank" rel="noopener noreferrer nofollow" dir="auto" className="min-w-0 flex-1 truncate text-[15.5px] font-bold text-[color:var(--pg-link)] underline-offset-[3px] hover:underline">
+              {option.name}
+            </a>
+          ) : (
+            <span dir="auto" className="min-w-0 flex-1 truncate text-[15.5px] font-bold">
+              {option.name}
+            </span>
+          )}
+          {option.price ? <span className="pg-tab shrink-0 text-[14.5px] font-extrabold">{option.price}</span> : null}
         </span>
-      ) : null}
-      {link ? (
-        <a
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          tabIndex={-1}
-          aria-hidden
-          className="inline-flex h-8 shrink-0 items-center rounded-full border border-[var(--line)] bg-white px-3.5 text-[13px] font-extrabold text-[#0F0F1A] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.10)] transition-transform duration-150 ease-out active:scale-[0.96]"
-        >
-          {openLabel}
-        </a>
-      ) : null}
+        {what ? <span className={`mt-0.5 block truncate text-[13px] font-semibold ${SUB}`}>{what}</span> : null}
+        {option.description ? (
+          <span dir="auto" className={`mt-0.5 line-clamp-2 text-[13px] font-medium leading-[18px] ${SUB}`}>
+            {option.description}
+          </span>
+        ) : null}
+        {option.hours ? (
+          <span className={`mt-1 flex items-start gap-1.5 text-[12.5px] font-bold leading-[17px] ${SUB}`}>
+            <span aria-hidden className={`mt-[5px] h-[7px] w-[7px] shrink-0 rounded-full ${option.openNow ? "bg-[#34C759]" : "bg-[var(--chip-line)]"}`} />
+            <span dir="auto">{option.hours}</span>
+          </span>
+        ) : null}
+        <span className="mt-2 flex items-center justify-end gap-2">
+          {option.chosen ? (
+            <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--solid)] text-[color:var(--on-solid)]">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            </span>
+          ) : null}
+          {map ? (
+            <a href={map} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex h-8 shrink-0 items-center rounded-full border border-[var(--chip-line)] px-3 text-[13px] font-extrabold transition-transform duration-150 ease-out active:scale-[0.96]">
+              {option.mapLabel ?? "Map"}
+            </a>
+          ) : null}
+          {link ? (
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              tabIndex={-1}
+              aria-hidden
+              className="inline-flex h-8 shrink-0 items-center rounded-full border border-[var(--line)] bg-white px-3.5 text-[13px] font-extrabold text-[#0F0F1A] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.10)] transition-transform duration-150 ease-out active:scale-[0.96]"
+            >
+              {openLabel}
+            </a>
+          ) : null}
+        </span>
+      </span>
     </li>
   );
 }
