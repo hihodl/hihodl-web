@@ -30,7 +30,9 @@ export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlo
 
 export type PageSection = { id: string; label: string; heading: string; blocks: Block[] };
 
-export type PageCover = { type: "field"; colors: [string, string] } | { type: "photo"; url: string; tint: string };
+import type { PageGround } from "./grounds";
+
+export type { PageGround };
 
 export type PageView = {
   id: string;
@@ -41,7 +43,8 @@ export type PageView = {
   asOf: string;
   /** The maker's language: every word of the page is in it. */
   locale: string;
-  theme: { mood: PageMood; accent: string; cover: PageCover };
+  /** ground: what the page sits on in its HOLD look, picked by its maker only (grounds.ts). */
+  theme: { mood: PageMood; accent: string; ground?: PageGround };
   sections: PageSection[];
 };
 

@@ -7,7 +7,7 @@ import { Refresh } from "@/app/f/[token]/Refresh";
 import { Frame, Note } from "@/app/t/[token]/Frame";
 import { OpenInHold } from "@/app/t/[token]/OpenInHold";
 import { CTA, QUIET } from "@/app/t/[token]/parts";
-import { PageDoc, tintOf } from "@/components/pages/PageDoc";
+import { PageDoc } from "@/components/pages/PageDoc";
 import { PageFoot } from "@/components/pages/PageFoot";
 import { DownloadLink } from "@/components/site/DownloadLink";
 import { t } from "@/lib/app/i18n";
@@ -87,7 +87,7 @@ export default async function SharedPage({ params }: Params) {
   }
   const { page } = found;
   return (
-    <Frame tint={tintOf(page)}>
+    <Frame ground={page.theme?.ground ?? null}>
       <Refresh seconds={300} />
       <main className="flex flex-1 flex-col pb-6 pt-2">
         <PageDoc page={page} meta={<PageFoot.AsOf at={page.asOf} />} foot={<PageFoot inApp={inApp} />} />

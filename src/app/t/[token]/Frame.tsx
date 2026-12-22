@@ -3,35 +3,39 @@ import type { ReactNode } from "react";
 
 import { Wordmark } from "@/components/site/Wordmark";
 import { currentLocale, t } from "@/lib/app/i18n";
-import { groundOf, type Ground } from "@/lib/trip-page/tint";
+import { groundCss, groundFoot, type PageGround } from "@/lib/pages/grounds";
 
 import { ThemeSwitch } from "./ThemeSwitch";
-import { THEME_KEY } from "./theme";
+import { REMEMBER_LOOK, type Look } from "./theme";
 
 /**
- * Every colour of a shared trip, dark (HOLD's own ground, the default) and
- * light. Amber keeps its value in both: it is only ever the one thing to do.
+ * Every colour of a shared page, trip or Pages (Alex, 22-Dec-2026), in three
+ * looks the reader picks for themselves:
+ *   HOLD   the default: the page's ground (HiChat's Lake unless its maker
+ *          picked another), white ink, glass cards
+ *   light  Apple's #F5F5F7 ground, #1D1D1F ink, white cards
+ *   dark   Apple's #1D1D1F ground, #F5F5F7 ink, #2C2C2E cards
+ * Amber keeps its value in all three: it is only ever the one thing to do.
  */
 const PALETTE = `
-.trip{--veil:10,25,41;--ink:#fff;--sub:#C8D0D9;--dim:#9FB7C2;--card:rgba(13,24,32,.66);--line:rgba(255,255,255,.12);--hair:rgba(255,255,255,.08);--chip:rgba(255,255,255,.14);--chip-line:rgba(255,255,255,.26);--solid:#fff;--on-solid:#0a1929;--bar:rgba(13,32,48,.72);--ground:#0a1929;--mesh:linear-gradient(236deg,rgba(255,183,3,0) 8%,rgba(255,183,3,.10) 22%,rgba(255,183,3,.03) 40%,rgba(255,183,3,0) 60%),linear-gradient(180deg,#1a5276 0%,#0f3555 37.5%,#0a1929 75%,#0a1929 100%);color-scheme:dark}
-.trip[data-theme=light]{--ink:#0A1929;--sub:#3F5568;--dim:#526A7C;--card:rgba(255,255,255,.82);--line:rgba(10,41,64,.12);--hair:rgba(10,41,64,.09);--chip:rgba(10,41,64,.06);--chip-line:rgba(10,41,64,.16);--solid:#0A1929;--on-solid:#fff;--bar:rgba(255,255,255,.78);--ground:#E9F1F5;--mesh:linear-gradient(180deg,#CFE3EC 0%,#E3EEF3 37.5%,#F1F6F8 100%);color-scheme:light}
+.trip{--veil:10,25,41;--ink:#fff;--sub:#D5DCE3;--dim:#A9B8C4;--card:rgba(13,24,32,.5);--line:rgba(255,255,255,.14);--hair:rgba(255,255,255,.10);--chip:rgba(255,255,255,.14);--chip-line:rgba(255,255,255,.26);--solid:#fff;--on-solid:#0a1929;--bar:rgba(13,24,32,.55);color-scheme:dark}
+.trip[data-theme=light]{--veil:29,29,31;--ink:#1D1D1F;--sub:#6E6E73;--dim:#86868B;--card:#FFFFFF;--line:rgba(0,0,0,.08);--hair:rgba(0,0,0,.06);--chip:rgba(0,0,0,.05);--chip-line:rgba(0,0,0,.12);--solid:#1D1D1F;--on-solid:#F5F5F7;--bar:rgba(245,245,247,.82);--ground:#F5F5F7;--mesh:#F5F5F7;color-scheme:light}
+.trip[data-theme=dark]{--veil:0,0,0;--ink:#F5F5F7;--sub:#A1A1A6;--dim:#86868B;--card:#2C2C2E;--line:rgba(255,255,255,.10);--hair:rgba(255,255,255,.07);--chip:rgba(255,255,255,.10);--chip-line:rgba(255,255,255,.20);--solid:#F5F5F7;--on-solid:#1D1D1F;--bar:rgba(29,29,31,.82);--ground:#1D1D1F;--mesh:#1D1D1F;color-scheme:dark}
 `;
-/** Before anything is drawn, so a page kept light never flashes dark. */
-const REMEMBER = `try{if(localStorage.getItem(${JSON.stringify(THEME_KEY)})==="light")document.currentScript.parentElement.dataset.theme="light"}catch(e){}`;
-
-const varsOf = (g: Ground) => `--veil:${g.veil};--ink:${g.ink};--sub:${g.sub};--dim:${g.dim};--card:${g.card};--bar:${g.bar};--solid:${g.solid};--on-solid:${g.onSolid};--ground:${g.ground};--mesh:linear-gradient(180deg,${g.top} 0%,${g.middle} 37.5%,${g.ground} 75%)`;
+/** The HOLD look's ground: the page's own, Lake unless its maker picked another. */
+const holdGround = (g: PageGround | null | undefined) => `.trip{--ground:${groundFoot(g)};--mesh:${groundCss(g)}}`;
 
 /**
- * The ground and the wordmark every state of a shared trip sits on. A trip
- * with a photo takes that photo's tone, light and dark; every other one keeps
- * HOLD's blue. `bar`: the page has its own bar, and light or dark is on it.
+ * The ground and the wordmark every state of a shared page sits on: HiChat's
+ * ground by default, or the one the page's maker picked (`ground`). Never a
+ * photo's tone (Alex, 22-Dec-2026). `bar`: the page has its own bar, and the
+ * HOLD / Light / Dark switch is on it.
  */
-export function Frame({ children, tint = null, bar = false }: { children: ReactNode; tint?: string | null; bar?: boolean }) {
-  const own = groundOf(tint);
+export function Frame({ children, ground = null, bar = false, look }: { children: ReactNode; ground?: PageGround | null; bar?: boolean; look?: Look }) {
   return (
-    <div dir={currentLocale() === "ar-AE" ? "rtl" : "ltr"} suppressHydrationWarning className="trip relative min-h-[100dvh] bg-[var(--ground)] text-[color:var(--ink)]">
-      <style dangerouslySetInnerHTML={{ __html: own ? `${PALETTE}.trip{${varsOf(own.dark)}}.trip[data-theme=light]{${varsOf(own.light)}}` : PALETTE }} />
-      <script dangerouslySetInnerHTML={{ __html: REMEMBER }} />
+    <div dir={currentLocale() === "ar-AE" ? "rtl" : "ltr"} suppressHydrationWarning data-theme={look && look !== "hold" ? look : undefined} className="trip relative min-h-[100dvh] bg-[var(--ground)] text-[color:var(--ink)]">
+      <style dangerouslySetInnerHTML={{ __html: `${holdGround(ground)}${PALETTE}` }} />
+      <script dangerouslySetInnerHTML={{ __html: REMEMBER_LOOK }} />
       <div aria-hidden className="pointer-events-none fixed inset-0 [background:var(--mesh)]" />
       <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-[1120px] flex-col px-4 pb-[max(24px,env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
         <header className="flex h-16 items-center justify-between">

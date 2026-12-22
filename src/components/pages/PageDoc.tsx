@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
 import { luminance } from "@/lib/trip-page/tint";
-import { PAGE_DEFAULT_ACCENT, type PageCover, type PageMood, type PageSection, type PageView } from "@/lib/pages/types";
+import { groundTop } from "@/lib/pages/grounds";
+import { PAGE_DEFAULT_ACCENT, type PageMood, type PageSection, type PageView } from "@/lib/pages/types";
 
 import { BlockView } from "./blocks";
 import { Build } from "./Build";
@@ -14,19 +15,11 @@ const rgb = (hex: string): [number, number, number] => [parseInt(hex.slice(1, 3)
 /** Dark ink on a light accent, white on a deep one. */
 const onAccent = (hex: string) => (luminance(rgb(hex)) > 0.36 ? "#0A1929" : "#FFFFFF");
 
-/** The ground colour a page's frame takes its tone from. */
-export function tintOf(page: Pick<PageView, "theme">): string | null {
-  const c = page.theme?.cover;
-  if (c?.type === "photo") return hexOr(c.tint, "") || null;
-  if (c?.type === "field") return hexOr(c.colors?.[0], "") || null;
-  return hexOr(page.theme?.accent, "") || null;
-}
-
 /**
  * A whole page: its cover, then its sections, each a small caps label, a
  * plain sentence for a heading and its blocks. The look comes from the
  * page's theme: the mood sets the type scale and rhythm, the accent colours
- * it, the cover opens it. `meta`: the line under the title (when the numbers
+ * it, the cover opens it in the page's accent over its ground's tone (never a photo). `meta`: the line under the title (when the numbers
  * were read). `foot`: what comes after the last section.
  */
 export function PageDoc({ page, meta, foot, anchor }: { page: PageView; meta?: ReactNode; foot?: ReactNode; anchor?: string }) {
@@ -103,26 +96,14 @@ const keepDot = (title: string) => title.replace(/ · /g, "\u00a0· ");
 
 // ── the cover ───────────────────────────────────────────────────────────────
 
-function Field({ cover, accent }: { cover: PageCover | undefined; accent: string }) {
-  if (cover?.type === "photo" && typeof cover.url === "string" && /^https:\/\//.test(cover.url)) {
-    const tint = hexOr(cover.tint, accent);
-    return (
-      <>
-        {/* eslint-disable-next-line @next/next/no-img-element -- a photo from any host the server allows. */}
-        <img src={cover.url} alt="" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
-        <div aria-hidden className="absolute inset-0 mix-blend-multiply" style={{ background: tint, opacity: 0.55 }} />
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,14,24,0)_30%,rgba(6,14,24,.78)_100%)]" />
-      </>
-    );
-  }
-  const [a, b] = cover?.type === "field" && Array.isArray(cover.colors) ? [hexOr(cover.colors[0], accent), hexOr(cover.colors[1], "#1E293B")] : [accent, "#1E293B"];
+function Field({ accent, deep }: { accent: string; deep: string }) {
   return (
     <>
       <div
         aria-hidden
         className="absolute inset-0"
         style={{
-          background: `radial-gradient(120% 85% at 0% 0%, ${a} 0%, transparent 62%), radial-gradient(110% 95% at 100% 100%, ${b} 0%, transparent 68%), radial-gradient(70% 60% at 85% 10%, ${b}99 0%, transparent 70%), linear-gradient(155deg, ${a} 0%, #0B1622 100%)`,
+          background: `radial-gradient(120% 85% at 0% 0%, ${accent} 0%, transparent 62%), radial-gradient(110% 95% at 100% 100%, ${deep} 0%, transparent 68%), radial-gradient(70% 60% at 85% 10%, ${deep}99 0%, transparent 70%), linear-gradient(155deg, ${accent} 0%, #0B1622 100%)`,
         }}
       />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,14,24,0)_35%,rgba(6,14,24,.62)_100%)]" />
@@ -147,7 +128,7 @@ function Cover({ page, mood, accent, meta }: { page: PageView; mood: PageMood; a
           {meta ? <div className="mt-5 text-[12.5px] text-[color:var(--dim)]">{meta}</div> : null}
         </div>
         <div data-build className="relative mt-8 aspect-[16/7] w-full overflow-hidden sm:mt-10">
-          <Field cover={page.theme?.cover} accent={accent} />
+          <Field accent={accent} deep={groundTop(page.theme?.ground)} />
         </div>
       </header>
     );
@@ -155,7 +136,7 @@ function Cover({ page, mood, accent, meta }: { page: PageView; mood: PageMood; a
   const bold = mood === "bold";
   return (
     <header data-build className={`relative flex flex-col justify-end overflow-hidden text-white ${bold ? "min-h-[440px] rounded-[34px] p-5 sm:min-h-[520px] sm:p-9" : "min-h-[340px] rounded-[28px] p-5 sm:min-h-[400px] sm:p-8"}`}>
-      <Field cover={page.theme?.cover} accent={accent} />
+      <Field accent={accent} deep={groundTop(page.theme?.ground)} />
       <div className="relative">
         {sub ? <div className="text-white/80">{sub}</div> : null}
         <h1 dir="auto" className={`pg-h1 mt-2 ${bold ? "max-w-[11ch]" : "max-w-[16ch]"}`}>
