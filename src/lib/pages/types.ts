@@ -25,6 +25,13 @@ export type PartsBlock = { type: "parts"; variant: "bars" | "donut" | "stack"; i
 export type CompareItem = { label: string; now: string; before: string; nowShare: number; beforeShare: number; change: string; trend: Trend };
 export type CompareBlock = { type: "compare"; variant: "list" | "paired_bars"; items: CompareItem[] };
 export type TextBlock = { type: "text"; body: string };
+/** The maker's own pieces (backend page-look.ts). `words` ("in 12 days") and `dateText` are written on each read. */
+export type CountdownBlock = { type: "countdown"; label: string | null; date: string; days: number; words: string; dateText: string };
+export type TimelineBlock = { type: "timeline"; items: Array<{ when: string | null; title: string; note: string | null }> };
+export type TableBlock = { type: "table"; columns: string[]; rows: string[][] };
+export type QaBlock = { type: "qa"; items: Array<{ q: string; a: string }> };
+export type ButtonBlock = { type: "button"; label: string; url: string };
+export type PlaceBlock = { type: "place"; name: string; area: string | null; mapUrl: string; mapLabel: string };
 
 /**
  * A list page's section (hihodl-backend server/services/pages/list-page.ts).
@@ -60,7 +67,7 @@ export type ListItemStatus = "needed" | "chosen" | "done";
 export type ListItemView = { id: string; title: string; note: string | null; budget: string | null; status: ListItemStatus; statusLabel: string; options: ListOptionView[] };
 export type ListBlock = { type: "list"; variant: "collapsible"; sectionId: string; title: string; progress: string; openLabel: string; items: ListItemView[]; /** Amazon's required sentence, when a link here carries our tag. */ disclosure?: string };
 
-export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock;
+export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock | CountdownBlock | TimelineBlock | TableBlock | QaBlock | ButtonBlock | PlaceBlock;
 
 export type PageSection = { id: string; label: string; heading: string; blocks: Block[] };
 

@@ -3,6 +3,7 @@ import type { Block } from "@/lib/pages/types";
 import { Compare } from "./Compare";
 import { Hero } from "./Hero";
 import { List } from "./List";
+import { Countdown, LinkButton, Place, Questions, Table, Timeline } from "./Own";
 import { Parts } from "./Parts";
 import { Stats } from "./Stats";
 import { Text } from "./Text";
@@ -27,6 +28,18 @@ export function BlockView({ block, mood }: { block: Block } & Look) {
       return Array.isArray(block.items) ? <List block={block} mood={mood} /> : null;
     case "text":
       return typeof block.body === "string" ? <Text block={block} mood={mood} /> : null;
+    case "countdown":
+      return typeof block.words === "string" ? <Countdown block={block} mood={mood} /> : null;
+    case "timeline":
+      return Array.isArray(block.items) ? <Timeline block={block} mood={mood} /> : null;
+    case "table":
+      return Array.isArray(block.columns) && Array.isArray(block.rows) ? <Table block={block} mood={mood} /> : null;
+    case "qa":
+      return Array.isArray(block.items) ? <Questions block={block} mood={mood} /> : null;
+    case "button":
+      return typeof block.label === "string" ? <LinkButton block={block} /> : null;
+    case "place":
+      return typeof block.name === "string" ? <Place block={block} mood={mood} /> : null;
     default:
       return null;
   }

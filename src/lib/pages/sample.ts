@@ -228,6 +228,24 @@ const WEDDING: PageView = {
   ],
 };
 
+/** An invitation: a list page made only of the maker's own sections. */
+const PARTY: PageView = {
+  id: "own",
+  kind: "list",
+  title: "Los 40 de Marta",
+  subtitle: "Trae ganas de bailar",
+  asOf: "2026-12-22T10:00:00.000Z",
+  locale: "es-ES",
+  theme: { mood: "bold", accent: "#5B8CFF", ground: { kind: "gradient", id: "dusk" } },
+  sections: [
+    { id: "own-1", label: "", heading: "Ya queda menos", blocks: [{ type: "countdown", label: "La fiesta", date: "2027-01-16", days: 25, words: "dentro de 25 días", dateText: "sábado, 16 de enero de 2027" }] },
+    { id: "own-2", label: "", heading: "El plan", blocks: [{ type: "timeline", items: [{ when: "19:00", title: "Bienvenida", note: "Vino y algo de picar" }, { when: "21:00", title: "Cena", note: null }, { when: "23:30", title: "Baile", note: "Hasta que el cuerpo aguante" }] }] },
+    { id: "own-3", label: "", heading: "Dónde", blocks: [{ type: "place", name: "Casa do Alentejo", area: "Baixa, Lisboa", mapUrl: "https://www.google.com/maps/search/?api=1&query=Casa%20do%20Alentejo%2C%20Lisboa", mapLabel: "Mapa" }] },
+    { id: "own-4", label: "", heading: "Dormir cerca", blocks: [{ type: "table", columns: ["Zona", "Andando", "Ambiente"], rows: [["Baixa", "5 min", "Céntrico"], ["Alfama", "15 min", "Tranquilo"]] }] },
+    { id: "own-5", label: "", heading: "Preguntas", blocks: [{ type: "qa", items: [{ q: "¿Puedo llevar a alguien?", a: "Sí, avísanos antes del 10 de enero." }, { q: "¿Hay que vestirse de algo?", a: "De ti, pero con brillo." }] }, { type: "button", label: "Fotos del año pasado", url: "https://example.com/fotos" }] },
+  ],
+};
+
 /** Each sample on a different ground; ?ground=<id> in the gallery puts all of them on one. */
 export const GALLERY_PAGES: Array<{ id: string; note: string; page: PageView }> = [
   { id: "calm", note: "calm · Lake (HiChat's ground, the default)", page: page("calm", "calm", { kind: "gradient", id: "lake" }, C.eating_out, "My money · November") },
@@ -243,4 +261,5 @@ export const GALLERY_PAGES: Array<{ id: string; note: string; page: PageView }> 
     },
   },
   { id: "list", note: "list · calm · Lake · a wedding to prepare (links are example.com)", page: WEDDING },
+  { id: "own", note: "a page of the maker's own sections · bold · Dusk", page: PARTY },
 ];
