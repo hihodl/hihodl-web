@@ -80,6 +80,8 @@ export type PageView = {
   /** ground: what the page sits on in its HOLD look, picked by its maker only (grounds.ts). */
   theme: { mood: PageMood; accent: string; ground?: PageGround };
   sections: PageSection[];
+  /** Options are still arriving: these words, in the page's language, take the line under the title and the page reads itself again. */
+  finding?: string;
 };
 
 /** GET {API}/pages-public/:handle/:name → { success, data: PublicPage }. */
