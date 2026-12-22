@@ -126,10 +126,13 @@ export default async function SharedPage({ params }: Params) {
       </Frame>
     );
   }
-  const page = withAffiliateLinks(found.page);
+  const shared = withAffiliateLinks(found.page);
+  // Its options are still arriving: said under the title, and read again every few seconds until they are in.
+  const finding = typeof shared.finding === "string" && shared.finding ? shared.finding : null;
+  const page = finding ? { ...shared, subtitle: finding } : shared;
   return (
     <Frame ground={page.theme?.ground ?? null}>
-      <Refresh seconds={300} />
+      {finding ? <Refresh key="finding" seconds={3} atLeast={3} /> : <Refresh key="idle" seconds={300} />}
       <main className="flex flex-1 flex-col pb-6 pt-2">
         <PageDoc
           page={page}
