@@ -32,9 +32,13 @@ export type TableBlock = { type: "table"; columns: string[]; rows: string[][] };
 export type QaBlock = { type: "qa"; items: Array<{ q: string; a: string }> };
 export type ButtonBlock = { type: "button"; label: string; url: string };
 export type PlaceBlock = { type: "place"; name: string; area: string | null; mapUrl: string; mapLabel: string };
-/** Places to sleep, each as the supplier has it. No price: a page outlives it. */
-export type StayView = { hotelId: string; name: string; photoUrl: string | null; area: string | null; stars: number | null; rating: string | null; note: string | null; mapUrl: string | null; mapLabel: string };
-export type StaysBlock = { type: "stays"; items: StayView[] };
+/**
+ * Places to sleep, each as the supplier has it. `price` is the whole stay for the
+ * nights in `nightsText`, read again every day by the server; `priceNote` says
+ * which day. Null: nothing to sell for those nights. Absent: not read.
+ */
+export type StayView = { hotelId: string; name: string; photoUrl: string | null; area: string | null; stars: number | null; rating: string | null; note: string | null; mapUrl: string | null; mapLabel: string; price?: string | null; priceNote?: string };
+export type StaysBlock = { type: "stays"; nightsText?: string; items: StayView[] };
 
 /**
  * A list page's section (hihodl-backend server/services/pages/list-page.ts).
