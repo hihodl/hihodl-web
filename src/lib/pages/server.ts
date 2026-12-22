@@ -2,7 +2,9 @@
 import { API_BASE } from "@/lib/ad-space/config";
 import { upstreamHeaders } from "@/lib/ad-space/server";
 
-import type { PageView, PublicPage } from "./types";
+import type { HotelSheet } from "@/lib/trip-page/server";
+
+import type { PageGround, PageView, PublicPage, StayView } from "./types";
 
 /**
  * Reading a shared page on the server, for hihodl.xyz/@<handle>/<name>
@@ -39,6 +41,33 @@ export async function getSharedPage(handle: string, name: string, from: Headers 
     if (!res.ok) return { kind: "unreachable" };
     const data = ((await res.json()) as { data?: Partial<PublicPage> })?.data;
     if (data?.access === "link" && isPage(data.page)) return { kind: "found", page: data.page };
+    return data?.access === "hold" ? { kind: "hold_only" } : { kind: "unreachable" };
+  } catch {
+    return { kind: "unreachable" };
+  }
+}
+
+/** One hotel a page shows, whole (backend pages/page-stay-sheet.ts). */
+export type PageStaySheet = HotelSheet & { stay: StayView; nightsText?: string; page: { title: string; ground: PageGround | null } };
+
+export type PageStayLookup = { kind: "found"; sheet: PageStaySheet } | { kind: "hold_only" } | { kind: "missing" } | { kind: "unreachable" };
+
+const HOTEL_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export async function getPageStay(handle: string, name: string, hotelId: string, checkin: string | null, from: Headers | null): Promise<PageStayLookup> {
+  if (!PAGE_HANDLE_RE.test(handle) || !PAGE_NAME_RE.test(name) || !HOTEL_ID_RE.test(hotelId)) return { kind: "missing" };
+  const nights = checkin && DAY_RE.test(checkin) ? `?in=${checkin}` : "";
+  try {
+    const res = await fetch(`${API_BASE}/pages-public/${encodeURIComponent(handle)}/${encodeURIComponent(name)}/stays/${encodeURIComponent(hotelId)}${nights}`, {
+      headers: upstreamHeaders(from),
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (res.status === 404 || res.status === 400) return { kind: "missing" };
+    if (!res.ok) return { kind: "unreachable" };
+    const data = ((await res.json()) as { data?: { access?: string; sheet?: PageStaySheet | null } })?.data;
+    if (data?.access === "link" && data.sheet?.stay && data.sheet.page && Array.isArray(data.sheet.photos)) return { kind: "found", sheet: data.sheet };
     return data?.access === "hold" ? { kind: "hold_only" } : { kind: "unreachable" };
   } catch {
     return { kind: "unreachable" };

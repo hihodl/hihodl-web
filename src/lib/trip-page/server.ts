@@ -35,11 +35,8 @@ export async function getSharedTrip(token: string, from: Headers | null): Promis
   }
 }
 
-/** One hotel still to choose on a trip's page, whole (backend trips/trip-page/page-stay.ts). */
-export interface StayDetail {
-  stay: StayOption;
-  currency: string;
-  people: number;
+/** What the supplier says of one hotel (backend trips/trip-page/page-stay.ts HotelSheet). */
+export interface HotelSheet {
   address: string | null;
   about: string | null;
   photos: string[];
@@ -49,6 +46,13 @@ export interface StayDetail {
   nearby: Array<{ name: string; km: number }>;
   guestsSay: { pros: string[]; cons: string[]; scores: Array<{ name: string; rating: number }> };
   rooms: Array<{ name: string; sizeM2: number | null; beds: string | null; sleeps: number | null; highlights: string[]; photo: string | null }>;
+}
+
+/** One hotel still to choose on a trip's page, whole. */
+export interface StayDetail extends HotelSheet {
+  stay: StayOption;
+  currency: string;
+  people: number;
 }
 
 export const STAY_REF_RE = /^s_[0-9a-f]{16}$/;

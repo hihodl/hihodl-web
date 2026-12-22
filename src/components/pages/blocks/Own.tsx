@@ -1,3 +1,4 @@
+import { t } from "@/lib/app/i18n";
 import type { ButtonBlock, CountdownBlock, PlaceBlock, QaBlock, StaysBlock, TableBlock, TimelineBlock } from "@/lib/pages/types";
 
 import { DIM, SUB, type Look } from "./shared";
@@ -150,8 +151,13 @@ export function Place({ block, mood }: { block: PlaceBlock } & Look) {
   );
 }
 
-/** Places to sleep as cards with their own photo (Alex, 22-Dec-2026: never a table of areas). */
-export function Stays({ block, mood }: { block: StaysBlock } & Look) {
+/**
+ * Places to sleep as cards with their own photo (Alex, 22-Dec-2026: never a
+ * table of areas). With `path`, the photo, the name and a line of words open
+ * the hotel's sheet; the link is on the name, stretched over the card.
+ */
+export function Stays({ block, mood, path }: { block: StaysBlock; path?: string } & Look) {
+  const nights = block.checkin ? `?in=${encodeURIComponent(block.checkin)}` : "";
   return (
     <div data-build>
       {block.nightsText ? (
@@ -163,8 +169,9 @@ export function Stays({ block, mood }: { block: StaysBlock } & Look) {
         {block.items.map((s) => {
           const photo = https(s.photoUrl);
           const map = https(s.mapUrl);
+          const sheet = path ? `${path}/stay/${encodeURIComponent(s.hotelId)}${nights}` : null;
           return (
-            <li key={s.hotelId} className="flex flex-col overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--card)]">
+            <li key={s.hotelId} className="relative flex flex-col overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--card)]">
               {photo ? (
                 // eslint-disable-next-line @next/next/no-img-element -- the supplier's own photo
                 <img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" className="aspect-[16/10] w-full object-cover" />
@@ -172,7 +179,13 @@ export function Stays({ block, mood }: { block: StaysBlock } & Look) {
               <div className="flex flex-1 flex-col p-4">
                 <div className="flex items-start justify-between gap-3">
                   <p dir="auto" className={`min-w-0 ${strong(mood)}`}>
-                    {s.name}
+                    {sheet ? (
+                      <a href={sheet} className="after:absolute after:inset-0">
+                        {s.name}
+                      </a>
+                    ) : (
+                      s.name
+                    )}
                   </p>
                   {s.rating ? <span className="pg-tab shrink-0 rounded-full bg-[var(--chip)] px-2.5 py-1 text-[13px] font-extrabold">{s.rating}</span> : null}
                 </div>
@@ -191,6 +204,7 @@ export function Stays({ block, mood }: { block: StaysBlock } & Look) {
                     {s.area}
                   </p>
                 ) : null}
+                {sheet ? <p className="mt-3 text-[13.5px] font-bold underline decoration-[var(--chip-line)] underline-offset-4">{t("publicPages.trip.seeHotel")}</p> : null}
                 <div className="mt-auto flex items-end justify-between gap-3 pt-3">
                   <div className="min-w-0">
                     {s.price ? <p className="pg-tab text-[22px] font-extrabold leading-[26px] tracking-[-0.02em]">{s.price}</p> : null}
@@ -201,7 +215,7 @@ export function Stays({ block, mood }: { block: StaysBlock } & Look) {
                     ) : null}
                   </div>
                   {map ? (
-                    <a href={map} target="_blank" rel="noopener noreferrer nofollow" aria-label={`${s.mapLabel}: ${s.name}`} className="inline-flex h-9 shrink-0 items-center rounded-full bg-[var(--solid)] px-4 text-[13.5px] font-extrabold text-[color:var(--on-solid)]">
+                    <a href={map} target="_blank" rel="noopener noreferrer nofollow" aria-label={`${s.mapLabel}: ${s.name}`} className="relative z-[1] inline-flex h-9 shrink-0 items-center rounded-full bg-[var(--solid)] px-4 text-[13.5px] font-extrabold text-[color:var(--on-solid)]">
                       {s.mapLabel}
                     </a>
                   ) : null}

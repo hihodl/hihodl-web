@@ -38,7 +38,7 @@ export type PlaceBlock = { type: "place"; name: string; area: string | null; map
  * which day. Null: nothing to sell for those nights. Absent: not read.
  */
 export type StayView = { hotelId: string; name: string; photoUrl: string | null; area: string | null; stars: number | null; rating: string | null; note: string | null; mapUrl: string | null; mapLabel: string; price?: string | null; priceNote?: string };
-export type StaysBlock = { type: "stays"; nightsText?: string; items: StayView[] };
+export type StaysBlock = { type: "stays"; checkin?: string; nightsText?: string; items: StayView[] };
 
 /**
  * A list page's section (hihodl-backend server/services/pages/list-page.ts).

@@ -37,6 +37,8 @@ const nextConfig = {
       // starting with "@" would be a parallel route, so it lives at
       // /pages/[handle]/[name].
       { source: "/@:handle/:name", destination: "/pages/:handle/:name" },
+      // One hotel of that page, whole.
+      { source: "/@:handle/:name/stay/:hotelId", destination: "/pages/:handle/:name/stay/:hotelId" },
     ];
   },
 
@@ -118,7 +120,7 @@ const nextConfig = {
       // A shared page (Pages v1, /@<handle>/<name>, served from /pages/), the
       // same as a shared trip.
       {
-        source: "/@:handle/:name",
+        source: "/@:handle/:name/:rest*",
         headers: [
           { key: "Cache-Control", value: "private, no-store, max-age=0" },
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
