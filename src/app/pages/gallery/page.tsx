@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { Frame } from "@/app/t/[token]/Frame";
 import { OwnerGround } from "@/components/pages/OwnerGround";
@@ -52,6 +53,9 @@ export default async function PagesGallery({
 }: {
   searchParams: Record<string, string | string[] | undefined>;
 }) {
+  // A review page with sample numbers: never on the live site, where it could
+  // pass for somebody's real money. Local and preview deploys only.
+  if (process.env.VERCEL_ENV === "production") notFound();
   await applyRequestLocale();
   const forced = readParam(searchParams?.ground);
   // The gallery plays the maker: the H carries the arrow that opens Background (`?owner=0` reads it as anybody else).
