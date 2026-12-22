@@ -326,5 +326,8 @@
   "page.metaDescription": "HOLD로 만든 페이지.",
   "page.background": "배경",
   "page.backgroundHint": "나만 볼 수 있어요. 링크가 있는 모든 사람에게 새 배경이 보여요.",
-  "page.backgroundFailed": "저장하지 못했어요. 다시 시도해 주세요."
+  "page.backgroundFailed": "저장하지 못했어요. 다시 시도해 주세요.",
+  "page.backgroundGradients": "그라데이션",
+  "page.backgroundColours": "색상",
+  "page.backgroundDone": "완료"
 }

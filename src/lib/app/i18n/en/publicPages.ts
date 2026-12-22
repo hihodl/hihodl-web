@@ -344,6 +344,9 @@ const publicPages = {
   "page.background": "Background",
   "page.backgroundHint": "Only you see this. Everyone with the link sees the new background.",
   "page.backgroundFailed": "Couldn't save it. Try again.",
+  "page.backgroundGradients": "Gradients",
+  "page.backgroundColours": "Colours",
+  "page.backgroundDone": "Done",
 
   /* ── Shared ── */
   "goToHold": "Go to HOLD",

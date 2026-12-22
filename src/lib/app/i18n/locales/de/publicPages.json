@@ -326,5 +326,8 @@
   "page.metaDescription": "Eine mit HOLD erstellte Seite.",
   "page.background": "Hintergrund",
   "page.backgroundHint": "Nur du siehst das. Alle mit dem Link sehen den neuen Hintergrund.",
-  "page.backgroundFailed": "Nicht gespeichert. Versuch es noch einmal."
+  "page.backgroundFailed": "Nicht gespeichert. Versuch es noch einmal.",
+  "page.backgroundGradients": "Verläufe",
+  "page.backgroundColours": "Farben",
+  "page.backgroundDone": "Fertig"
 }

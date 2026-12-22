@@ -36,12 +36,23 @@ export const dynamic = "force-dynamic";
 type Params = { params: { handle: string; name: string } };
 
 const NOINDEX: Metadata = {
-  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false },
+  },
   referrer: "no-referrer",
   alternates: { canonical: null },
 };
 
-const load = cache((handle: string, name: string) => getSharedPage(decodeURIComponent(handle), decodeURIComponent(name), headers()));
+const load = cache((handle: string, name: string) =>
+  getSharedPage(
+    decodeURIComponent(handle),
+    decodeURIComponent(name),
+    headers(),
+  ),
+);
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   await applyRequestLocale();
@@ -49,12 +60,23 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (found.kind === "hold_only") {
     const title = t("publicPages.page.holdOnlyTitle");
     const description = t("publicPages.page.metaDescription");
-    return { ...NOINDEX, title, description, openGraph: { title, description, siteName: "HOLD" } };
+    return {
+      ...NOINDEX,
+      title,
+      description,
+      openGraph: { title, description, siteName: "HOLD" },
+    };
   }
   if (found.kind !== "found") return { ...NOINDEX, title: "HOLD" };
   const title = found.page.title;
   const description = t("publicPages.page.metaDescription");
-  return { ...NOINDEX, title, description, openGraph: { title, description, siteName: "HOLD" }, twitter: { card: "summary", title, description } };
+  return {
+    ...NOINDEX,
+    title,
+    description,
+    openGraph: { title, description, siteName: "HOLD" },
+    twitter: { card: "summary", title, description },
+  };
 }
 
 export default async function SharedPage({ params }: Params) {
@@ -66,7 +88,10 @@ export default async function SharedPage({ params }: Params) {
   if (found.kind === "unreachable") {
     return (
       <Frame>
-        <Note title={t("publicPages.page.unreachableTitle")} body={t("publicPages.trip.unreachableBody")}>
+        <Note
+          title={t("publicPages.page.unreachableTitle")}
+          body={t("publicPages.trip.unreachableBody")}
+        >
           <Refresh seconds={60} />
         </Note>
       </Frame>
@@ -75,12 +100,26 @@ export default async function SharedPage({ params }: Params) {
   if (found.kind === "hold_only") {
     return (
       <Frame>
-        <Note title={t("publicPages.page.holdOnlyTitle")} body={t("publicPages.page.holdOnlyBody")}>
+        <Note
+          title={t("publicPages.page.holdOnlyTitle")}
+          body={t("publicPages.page.holdOnlyBody")}
+        >
           <div className="mt-5 flex w-full max-w-[340px] flex-col items-center gap-4">
-            <OpenInHold token={params.name} path={inApp} className={CTA} otherwise={<p className="text-[15px] font-bold">{t("publicPages.trip.holdOnlyPhone")}</p>}>
+            <OpenInHold
+              token={params.name}
+              path={inApp}
+              className={CTA}
+              otherwise={
+                <p className="text-[15px] font-bold">
+                  {t("publicPages.trip.holdOnlyPhone")}
+                </p>
+              }
+            >
               {t("publicPages.trip.openInHold")}
             </OpenInHold>
-            <DownloadLink className={QUIET}>{t("publicPages.trip.getHold")}</DownloadLink>
+            <DownloadLink className={QUIET}>
+              {t("publicPages.trip.getHold")}
+            </DownloadLink>
           </div>
         </Note>
       </Frame>
@@ -91,13 +130,24 @@ export default async function SharedPage({ params }: Params) {
     <Frame ground={page.theme?.ground ?? null}>
       <Refresh seconds={300} />
       <main className="flex flex-1 flex-col pb-6 pt-2">
-        <PageDoc page={page} meta={<PageFoot.AsOf at={page.asOf} />} foot={<PageFoot inApp={inApp} />} />
+        <PageDoc
+          page={page}
+          meta={<PageFoot.AsOf at={page.asOf} />}
+          foot={<PageFoot inApp={inApp} />}
+        />
       </main>
       <OwnerGround
         handle={decodeURIComponent(params.handle)}
         name={decodeURIComponent(params.name)}
         ground={page.theme?.ground ?? null}
-        labels={{ title: t("publicPages.page.background"), hint: t("publicPages.page.backgroundHint"), failed: t("publicPages.page.backgroundFailed") }}
+        labels={{
+          title: t("publicPages.page.background"),
+          hint: t("publicPages.page.backgroundHint"),
+          failed: t("publicPages.page.backgroundFailed"),
+          gradients: t("publicPages.page.backgroundGradients"),
+          colours: t("publicPages.page.backgroundColours"),
+          done: t("publicPages.page.backgroundDone"),
+        }}
       />
     </Frame>
   );

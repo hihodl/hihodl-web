@@ -326,5 +326,8 @@
   "page.metaDescription": "Una página hecha con HOLD.",
   "page.background": "Fondo",
   "page.backgroundHint": "Solo tú ves esto. Quien tenga el enlace verá el fondo nuevo.",
-  "page.backgroundFailed": "No se ha guardado. Inténtalo de nuevo."
+  "page.backgroundFailed": "No se ha guardado. Inténtalo de nuevo.",
+  "page.backgroundGradients": "Degradados",
+  "page.backgroundColours": "Colores",
+  "page.backgroundDone": "Listo"
 }

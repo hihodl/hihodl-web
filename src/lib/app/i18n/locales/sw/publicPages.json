@@ -326,5 +326,8 @@
   "page.metaDescription": "Ukurasa uliotengenezwa kwa HOLD.",
   "page.background": "Mandharinyuma",
   "page.backgroundHint": "Ni wewe tu unayeona hili. Kila mwenye kiungo ataona mandharinyuma mapya.",
-  "page.backgroundFailed": "Haijahifadhiwa. Jaribu tena."
+  "page.backgroundFailed": "Haijahifadhiwa. Jaribu tena.",
+  "page.backgroundGradients": "Mchanganyiko wa rangi",
+  "page.backgroundColours": "Rangi",
+  "page.backgroundDone": "Tayari"
 }
