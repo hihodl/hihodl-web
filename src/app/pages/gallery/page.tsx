@@ -14,7 +14,7 @@ import { GROUND_COLOURS, GROUND_GRADIENTS, groundCss, type PageGround } from "@/
  * with sample money, in the HOLD / Light / Dark looks (the switch top right),
  * to judge the look before a real page exists. Every ground a maker can pick
  * is shown; `?ground=<id>` puts the whole gallery on one (e.g. ?ground=pine,
- * ?ground=colour:rose). `?look=light|dark` opens it in that look; `?palette=soft` shows option B, `?owner=1` the maker's Background picker (saves nothing)
+ * ?ground=colour:rose). `?look=light|dark` opens it in that look; `?owner=1` shows the maker's Background picker (saves nothing)
  * (option A, tonal, is the default). Linked from nowhere, never indexed. A static
  * segment beside /pages/[handle]/[name], which needs two segments.
  */
@@ -40,7 +40,6 @@ const readParam = (v: string | string[] | undefined): PageGround | null => {
 export default async function PagesGallery({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
   await applyRequestLocale();
   const forced = readParam(searchParams?.ground);
-  const palette = searchParams?.palette === "soft" ? "soft" : "tonal";
   const owner = searchParams?.owner === "1";
   const look = searchParams?.look === "light" || searchParams?.look === "dark" ? searchParams.look : undefined;
   const grounds: Array<{ value: string; g: PageGround }> = [
@@ -70,24 +69,11 @@ export default async function PagesGallery({ searchParams }: { searchParams: Rec
               </li>
             ))}
           </ul>
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Palette">
-            {([["tonal", "A · tonal"], ["soft", "B · soft"]] as const).map(([id, label]) => (
-              <li key={id}>
-                <a
-                  href={id === "tonal" ? "?" : "?palette=soft"}
-                  aria-current={palette === id ? "true" : undefined}
-                  className={`inline-flex h-8 items-center rounded-full border px-3 text-[13px] font-bold ${palette === id ? "border-white bg-white text-[#0F0F1A]" : "border-[var(--chip-line)] text-[color:var(--sub)]"}`}
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
         {GALLERY_PAGES.map((g) => (
           <div key={g.id} className="mt-16 sm:mt-24">
             <p className="mx-auto mb-4 w-full max-w-[880px] border-b border-dashed border-[var(--chip-line)] pb-2 font-mono text-[12px] text-[color:var(--dim)]">{g.note}</p>
-            <PageDoc palette={palette} anchor={g.id} page={forced ? { ...g.page, theme: { ...g.page.theme, ground: forced } } : g.page} meta={<PageFoot.AsOf at={g.page.asOf} />} foot={g.id === "empty" ? <PageFoot /> : null} />
+            <PageDoc anchor={g.id} page={forced ? { ...g.page, theme: { ...g.page.theme, ground: forced } } : g.page} meta={<PageFoot.AsOf at={g.page.asOf} />} foot={g.id === "empty" ? <PageFoot /> : null} />
           </div>
         ))}
       </main>
