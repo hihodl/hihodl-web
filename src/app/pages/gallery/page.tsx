@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 
 import { Frame } from "@/app/t/[token]/Frame";
+import { OwnerGround } from "@/components/pages/OwnerGround";
 import { PageDoc } from "@/components/pages/PageDoc";
 import { PageFoot } from "@/components/pages/PageFoot";
+import { t } from "@/lib/app/i18n";
 import { applyRequestLocale } from "@/lib/app/i18n/server";
 import { GALLERY_PAGES } from "@/lib/pages/sample";
 import { GROUND_COLOURS, GROUND_GRADIENTS, groundCss, type PageGround } from "@/lib/pages/grounds";
@@ -12,7 +14,7 @@ import { GROUND_COLOURS, GROUND_GRADIENTS, groundCss, type PageGround } from "@/
  * with sample money, in the HOLD / Light / Dark looks (the switch top right),
  * to judge the look before a real page exists. Every ground a maker can pick
  * is shown; `?ground=<id>` puts the whole gallery on one (e.g. ?ground=pine,
- * ?ground=colour:rose). `?look=light|dark` opens it in that look; `?palette=soft` shows option B
+ * ?ground=colour:rose). `?look=light|dark` opens it in that look; `?palette=soft` shows option B, `?owner=1` the maker's Background picker (saves nothing)
  * (option A, tonal, is the default). Linked from nowhere, never indexed. A static
  * segment beside /pages/[handle]/[name], which needs two segments.
  */
@@ -39,6 +41,7 @@ export default async function PagesGallery({ searchParams }: { searchParams: Rec
   await applyRequestLocale();
   const forced = readParam(searchParams?.ground);
   const palette = searchParams?.palette === "soft" ? "soft" : "tonal";
+  const owner = searchParams?.owner === "1";
   const look = searchParams?.look === "light" || searchParams?.look === "dark" ? searchParams.look : undefined;
   const grounds: Array<{ value: string; g: PageGround }> = [
     ...Object.keys(GROUND_GRADIENTS).map((id) => ({ value: id, g: { kind: "gradient", id } as PageGround })),
@@ -88,6 +91,15 @@ export default async function PagesGallery({ searchParams }: { searchParams: Rec
           </div>
         ))}
       </main>
+      {owner ? (
+        <OwnerGround
+          preview
+          handle="gallery"
+          name="gallery"
+          ground={forced}
+          labels={{ title: t("publicPages.page.background"), hint: t("publicPages.page.backgroundHint"), failed: t("publicPages.page.backgroundFailed") }}
+        />
+      ) : null}
     </Frame>
   );
 }

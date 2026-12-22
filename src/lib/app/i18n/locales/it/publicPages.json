@@ -323,5 +323,8 @@
   "page.asOf": "Numeri in tempo reale, letti il {date}.",
   "page.makeTitle": "Crea pagine come questa con HOLD",
   "page.makeBody": "Chiedi al tuo assistente IA un resoconto dei tuoi soldi. Disegna la pagina dai tuoi numeri in tempo reale, pronta da inviare.",
-  "page.metaDescription": "Una pagina creata con HOLD."
+  "page.metaDescription": "Una pagina creata con HOLD.",
+  "page.background": "Sfondo",
+  "page.backgroundHint": "Lo vedi solo tu. Chi ha il link vedrà il nuovo sfondo.",
+  "page.backgroundFailed": "Non salvato. Riprova."
 }

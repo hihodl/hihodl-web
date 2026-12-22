@@ -323,5 +323,8 @@
   "page.asOf": "Takwimu za moja kwa moja, zilisomwa {date}.",
   "page.makeTitle": "Tengeneza kurasa kama huu ukitumia HOLD",
   "page.makeBody": "Mwombe msaidizi wako wa AI ripoti ya pesa zako. Anachora ukurasa kutoka takwimu zako za moja kwa moja, tayari kutuma.",
-  "page.metaDescription": "Ukurasa uliotengenezwa kwa HOLD."
+  "page.metaDescription": "Ukurasa uliotengenezwa kwa HOLD.",
+  "page.background": "Mandharinyuma",
+  "page.backgroundHint": "Ni wewe tu unayeona hili. Kila mwenye kiungo ataona mandharinyuma mapya.",
+  "page.backgroundFailed": "Haijahifadhiwa. Jaribu tena."
 }
