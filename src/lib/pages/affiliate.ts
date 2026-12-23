@@ -49,12 +49,14 @@ const SENTENCE: Record<string, string> = {
 };
 const PAID: Record<string, string> = { en: "paid link", es: "enlace de pago", pt: "link pago", fr: "lien rémunéré", de: "bezahlter Link", it: "link a pagamento" };
 
-/** Something to do sold by Tiqets, opened with our partner number: the reader is told it pays us. */
+/** Something to do sold by Tiqets or Civitatis, opened with our partner number: the reader is told it pays us. */
 function partnerLink(o: ListOptionView): boolean {
-  if (!o.experienceId || !o.url) return false;
+  if (!o.url) return false;
   try {
     const u = new URL(o.url);
-    return u.protocol === "https:" && /(^|\.)tiqets\.com$/.test(u.hostname) && !!u.searchParams.get("partner");
+    if (u.protocol !== "https:") return false;
+    if (/^(www\.)?civitatis\.com$/.test(u.hostname)) return !!u.searchParams.get("aid");
+    return !!o.experienceId && /(^|\.)tiqets\.com$/.test(u.hostname) && !!u.searchParams.get("partner");
   } catch {
     return false;
   }
