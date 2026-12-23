@@ -50,7 +50,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-base sm:text-lg text-[#94a3b8ff] font-['Inter'] font-[400]">
-              Last updated: December 11, 2026
+              Last updated: December 23, 2026
             </p>
           </div>
 
@@ -131,7 +131,7 @@ export default function PrivacyPage() {
                     <li><em>Staying signed in.</em> After you sign in, we keep that site&apos;s session (its cookies), encrypted, so the next task starts signed in. To have them removed, write to <a href="mailto:privacy@hihodl.xyz" className="text-brand-ffb703 underline underline-offset-2 hover:opacity-80 transition">privacy@hihodl.xyz</a> and we delete them.</li>
                     <li><em>What the site needs.</em> For a reservation, the site receives your name, email address and phone number from your profile, as it would if you booked yourself. These go to that task only and are not stored with it.</li>
                     <li><em>A check-in you schedule.</em> The passengers&apos; names and travel document details (type, number, expiry date and issuing country) are kept encrypted until the check-in ends or you cancel it, and are then deleted. The flight is kept without its booking reference.</li>
-                    <li><em>The result.</em> We keep a screenshot of the last screen of each task as proof of what happened and, for a check-in, the boarding pass the airline showed, so you can see them in the app.</li>
+                    <li><em>The result.</em> We keep a screenshot of the last screen of each task as proof of what happened and, for a check-in, the boarding pass the airline showed, so you can see them in the app. We delete both from the task after 30 days. A boarding pass that was added to a flight in your plan stays with that flight until you remove it.</li>
                   </ul>
                 </div>
                 <div>
