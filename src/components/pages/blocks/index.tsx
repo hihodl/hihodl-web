@@ -25,7 +25,7 @@ export function BlockView({ block, mood, path }: { block: Block; path?: string }
     case "compare":
       return Array.isArray(block.items) ? <Compare block={block} mood={mood} /> : null;
     case "list":
-      return Array.isArray(block.items) ? <List block={block} mood={mood} /> : null;
+      return Array.isArray(block.items) ? <List block={block} mood={mood} path={path} /> : null;
     case "text":
       return typeof block.body === "string" ? <Text block={block} mood={mood} /> : null;
     case "countdown":

@@ -49,13 +49,25 @@ const SENTENCE: Record<string, string> = {
 };
 const PAID: Record<string, string> = { en: "paid link", es: "enlace de pago", pt: "link pago", fr: "lien rémunéré", de: "bezahlter Link", it: "link a pagamento" };
 
+/** Something to do sold by Tiqets, opened with our partner number: the reader is told it pays us. */
+function partnerLink(o: ListOptionView): boolean {
+  if (!o.experienceId || !o.url) return false;
+  try {
+    const u = new URL(o.url);
+    return u.protocol === "https:" && /(^|\.)tiqets\.com$/.test(u.hostname) && !!u.searchParams.get("partner");
+  } catch {
+    return false;
+  }
+}
+
 export function withAffiliateLinks(page: PageView, tags: Map<string, string> = tagsFrom(process.env.AMAZON_ASSOCIATE_TAGS)): PageView {
-  if (page.kind !== "list" || !tags.size) return page;
+  if (page.kind !== "list") return page;
   const lang = (page.locale ?? "").toLowerCase().split(/[-_]/)[0];
   const paidLabel = PAID[lang] ?? PAID.en;
   const option = (o: ListOptionView): ListOptionView => {
     const url = taggedUrl(o.url, tags);
-    return url ? { ...o, url, price: null, imageUrl: null, paidLabel } : o;
+    if (url) return { ...o, url, price: null, imageUrl: null, paidLabel };
+    return partnerLink(o) ? { ...o, paidLabel } : o;
   };
   return {
     ...page,
@@ -64,8 +76,9 @@ export function withAffiliateLinks(page: PageView, tags: Map<string, string> = t
       blocks: s.blocks.map((b) => {
         if (b?.type !== "list" || !Array.isArray(b.items)) return b;
         const items = b.items.map((i) => (Array.isArray(i?.options) ? { ...i, options: i.options.map(option) } : i));
-        const paid = items.some((i) => i?.options?.some((o) => o.paidLabel));
-        return paid ? { ...b, items, disclosure: SENTENCE[lang] ?? SENTENCE.en } : b;
+        // Amazon's sentence only where there is an Amazon link of ours.
+        const paid = items.some((i) => i?.options?.some((o) => taggedUrl(o.url, tags)));
+        return { ...b, items, ...(paid ? { disclosure: SENTENCE[lang] ?? SENTENCE.en } : {}) };
       }),
     })),
   };
