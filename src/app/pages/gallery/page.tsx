@@ -94,6 +94,7 @@ export default async function PagesGallery(
             </p>
             <PageDoc
               anchor={g.id}
+              path="/@sample/page"
               page={
                 forced
                   ? { ...g.page, theme: { ...g.page.theme, ground: forced } }

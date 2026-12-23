@@ -11,13 +11,16 @@ import { DIM, SUB, type Look } from "./shared";
  *   stays one link: "Pastel" opens onto the bakeries found for it.
  * - An option's real name is the link, in the link ink, with a small white
  *   Open pill beside it. Never a bare address.
+ * - The options stand side by side and are swiped (Alex, 23-Dec-2026: never a
+ *   long column); an item still needed shows them without a tap. A hotel HOLD
+ *   sells opens its sheet (`path`), to look at: it is booked in the app.
  * - The chosen option shows on the item's line while it is folded.
  *
  * Readers only read: nothing here changes the list (the maker does that in
  * HOLD). Links open in a new tab, without a Referer, never followed by search
  * engines.
  */
-export function List({ block, mood }: { block: ListBlock } & Look) {
+export function List({ block, mood, path }: { block: ListBlock; path?: string } & Look) {
   const items = (Array.isArray(block.items) ? block.items : []).filter((it) => it && typeof it.title === "string");
   if (!items.length) return null;
   return (
@@ -30,7 +33,7 @@ export function List({ block, mood }: { block: ListBlock } & Look) {
       <ul data-build className={mood === "bold" ? "border-t-2 border-[var(--ink)]" : "border-t border-[var(--line)]"}>
         {items.map((it) => (
           <li key={it.id} className="border-b border-[var(--hair)]">
-            {it.options?.length ? <Folding item={it} mood={mood} openLabel={block.openLabel} /> : <Row item={it} mood={mood} />}
+            {it.options?.length ? <Folding item={it} mood={mood} openLabel={block.openLabel} path={path} /> : <Row item={it} mood={mood} />}
           </li>
         ))}
       </ul>
@@ -93,10 +96,10 @@ function Row({ item, mood }: { item: ListItemView } & Look) {
   );
 }
 
-function Folding({ item, mood, openLabel }: { item: ListItemView; openLabel: string } & Look) {
+function Folding({ item, mood, openLabel, path }: { item: ListItemView; openLabel: string; path?: string } & Look) {
   const picked = item.options.find((o) => o.chosen) ?? null;
   return (
-    <details className="group">
+    <details className="group" open={item.status === "needed"}>
       <summary className="flex cursor-pointer list-none items-start gap-3 py-4 [&::-webkit-details-marker]:hidden">
         <Head item={item} mood={mood} picked={picked} />
         <svg
@@ -119,9 +122,9 @@ function Folding({ item, mood, openLabel }: { item: ListItemView; openLabel: str
           {item.note}
         </p>
       ) : null}
-      <ul className="mb-4 ms-[34px] flex flex-col gap-2">
+      <ul className="-mx-4 mb-4 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {item.options.map((o) => (
-          <Option key={o.id} option={o} openLabel={openLabel} />
+          <Option key={o.id} option={o} openLabel={openLabel} path={path} />
         ))}
       </ul>
     </details>
@@ -137,7 +140,7 @@ function Tile({ kind }: { kind: ListOptionView["kind"] }) {
         ? "M6 7h12l-1 13H7L6 7zM9 7V5.5a3 3 0 0 1 6 0V7"
         : "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 6.8M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5";
   return (
-    <span aria-hidden className={`grid h-[88px] w-[88px] shrink-0 place-items-center rounded-[16px] bg-[var(--chip)] ${DIM}`}>
+    <span aria-hidden className={`grid h-[158px] w-full shrink-0 place-items-center bg-[var(--chip)] ${DIM}`}>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d={d} />
       </svg>
@@ -154,7 +157,8 @@ function Tile({ kind }: { kind: ListOptionView["kind"] }) {
  * written by the server from a real source; no stars, since no source we may
  * show gives a rating.
  */
-function Option({ option, openLabel }: { option: ListOptionView; openLabel: string }) {
+function Option({ option, openLabel, path }: { option: ListOptionView; openLabel: string; path?: string }) {
+  const sheet = option.hotelId && path ? `${path}/stay/${encodeURIComponent(option.hotelId)}` : null;
   const link = option.url && option.url.startsWith("https://") ? option.url : null;
   const map = option.mapUrl && option.mapUrl.startsWith("https://") ? option.mapUrl : null;
   const what = [option.category, option.area ?? option.store, option.paidLabel && `(${option.paidLabel})`].filter(Boolean).join(" · ");
@@ -162,21 +166,26 @@ function Option({ option, openLabel }: { option: ListOptionView; openLabel: stri
   const out = option.paidLabel ? ({ rel: "noopener nofollow sponsored", referrerPolicy: "origin" } as const) : ({ rel: "noopener noreferrer nofollow" } as const);
   const photo = option.imageUrl && option.imageUrl.startsWith("https://") ? option.imageUrl : null;
   return (
-    <li className={`relative flex gap-3 rounded-[20px] border p-2.5 ${option.chosen ? "border-[var(--ink)] bg-[var(--card)]" : "border-[var(--line)] bg-[var(--chip)]"}`}>
+    <li className={`relative flex w-[268px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border ${option.chosen ? "border-[var(--ink)] bg-[var(--card)]" : "border-[var(--line)] bg-[var(--chip)]"}`}>
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element -- a store's or a place's own photo, any host: next/image would need every host listed
-        <img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" className={`h-[88px] w-[88px] shrink-0 rounded-[16px] bg-white ${/logo/i.test(photo) ? "object-contain p-2" : "object-cover"}`} />
+        <img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" className={`h-[158px] w-full shrink-0 bg-white ${/logo/i.test(photo) ? "object-contain p-2" : "object-cover"}`} />
       ) : (
         <Tile kind={option.kind} />
       )}
-      <span className="flex min-w-0 flex-1 flex-col py-0.5">
+      {photo && option.photoCredit ? <span className="absolute start-2 top-[138px] max-w-[250px] truncate text-[10px] font-semibold leading-[14px] text-white [text-shadow:0_0_3px_rgba(0,0,0,0.8)]">{option.photoCredit}</span> : null}
+      <span className="flex min-w-0 flex-1 flex-col p-3.5">
         <span className="flex items-baseline gap-2">
-          {link ? (
-            <a href={link} target="_blank" {...out} dir="auto" className="min-w-0 flex-1 truncate text-[15.5px] font-bold text-[color:var(--pg-link)] underline-offset-[3px] hover:underline">
+          {sheet ? (
+            <a href={sheet} dir="auto" className="line-clamp-2 min-w-0 flex-1 text-[15.5px] font-bold after:absolute after:inset-0">
+              {option.name}
+            </a>
+          ) : link ? (
+            <a href={link} target="_blank" {...out} dir="auto" className="line-clamp-2 min-w-0 flex-1 text-[15.5px] font-bold text-[color:var(--pg-link)] underline-offset-[3px] hover:underline">
               {option.name}
             </a>
           ) : (
-            <span dir="auto" className="min-w-0 flex-1 truncate text-[15.5px] font-bold">
+            <span dir="auto" className="line-clamp-2 min-w-0 flex-1 text-[15.5px] font-bold">
               {option.name}
             </span>
           )}
@@ -194,7 +203,7 @@ function Option({ option, openLabel }: { option: ListOptionView; openLabel: stri
             <span dir="auto">{option.hours}</span>
           </span>
         ) : null}
-        <span className="mt-2 flex items-center justify-end gap-2">
+        <span className="mt-auto flex items-center justify-end gap-2 pt-2.5">
           {option.chosen ? (
             <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--solid)] text-[color:var(--on-solid)]">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
@@ -202,7 +211,7 @@ function Option({ option, openLabel }: { option: ListOptionView; openLabel: stri
               </svg>
             </span>
           ) : null}
-          {map ? (
+          {map && !sheet && !link ? (
             <a
               href={map}
               target="_blank"
@@ -212,7 +221,12 @@ function Option({ option, openLabel }: { option: ListOptionView; openLabel: stri
               {option.mapLabel ?? "Map"}
             </a>
           ) : null}
-          {link ? (
+          {sheet ? (
+            // The whole card is the link; this only says so.
+            <span aria-hidden className="inline-flex h-8 shrink-0 items-center rounded-full border border-[var(--line)] bg-white px-3.5 text-[13px] font-extrabold text-[#0F0F1A] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.10)]">
+              {openLabel}
+            </span>
+          ) : link ? (
             <a
               href={link}
               target="_blank"

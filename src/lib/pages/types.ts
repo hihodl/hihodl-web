@@ -74,6 +74,12 @@ export type ListOptionView = {
   /** A map search for the place; only a link. */
   mapUrl?: string | null;
   mapLabel?: string | null;
+  /** A hotel HOLD sells: its name opens its sheet here, to look at; it is booked in the app. */
+  hotelId?: string;
+  /** Something to do HOLD sells; here it opens its own link. */
+  experienceId?: string;
+  /** Whose photo it is, written on it. */
+  photoCredit?: string;
   /** Set by affiliate.ts when the link carries our Amazon tag: "paid link", shown beside it. */
   paidLabel?: string;
 };

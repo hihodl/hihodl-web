@@ -189,6 +189,19 @@ const WEDDING: PageView = {
                 place("o5", "Quinta Verde", { category: "Catering", area: "Sintra", price: "92 € / persona", description: "Menú mediterráneo en finca, con montaje incluido." }),
               ],
             },
+            {
+              id: "dormir",
+              title: "Dormir y hacer algo",
+              note: "Para los que vienen de fuera",
+              budget: null,
+              status: "needed",
+              statusLabel: "Falta",
+              options: [
+                { ...place("h1", "Hotel de ejemplo Baixa", { category: "Hotel", area: "Rua Augusta, Lisboa", price: "desde 98 €", description: "A 5 minutos andando del banquete.", imageUrl: "https://static.cupid.travel/hotels/119467751.jpg" }), url: null, hotelId: "sample1" },
+                { ...place("h2", "Pensión de ejemplo Alfama", { category: "Hotel", area: "Alfama, Lisboa", price: "desde 71 €", description: "La tranquila, a 15 minutos.", imageUrl: "https://static.cupid.travel/hotels/20431964.jpg" }), url: null, hotelId: "sample2" },
+                { ...place("a1", "Paseo de ejemplo en barco", { category: "Actividad", area: "Lisboa", price: "desde 25 €", description: "Dos horas por el Tajo al atardecer." }), experienceId: "sample3", paidLabel: "enlace de pago" },
+              ],
+            },
             { id: "vino", title: "Vino para 80", note: "Tinto y verde", budget: "900 €", status: "needed", statusLabel: "Falta", options: [
               shop("v1", "Garrafa Garrafeira", { category: "Vinoteca", area: "Chiado, Lisboa", kind: "place", price: "desde 9 € / botella", description: "Te montan la selección de tinto y verde para el menú.", hours: "Abierto · cierra a las 20:00", openNow: true }),
               shop("v2", "Vinhos por Caixa", { category: "Mayorista de vinos", store: "vinhosporcaixa.example", kind: "link", price: "desde 5,40 € / botella", description: "Cajas de 6 y 12, precio de mayorista a partir de 60 botellas." }),
