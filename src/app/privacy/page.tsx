@@ -50,7 +50,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-base sm:text-lg text-[#94a3b8ff] font-['Inter'] font-[400]">
-              Last updated: December 23, 2026
+              Last updated: December 24, 2026
             </p>
           </div>
 
@@ -133,6 +133,9 @@ export default function PrivacyPage() {
                     <li><em>A check-in you schedule.</em> The passengers&apos; names and travel document details (type, number, expiry date and issuing country) are kept encrypted until the check-in ends or you cancel it, and are then deleted. The flight is kept without its booking reference.</li>
                     <li><em>The result.</em> We keep a screenshot of the last screen of each task as proof of what happened and, for a check-in, the boarding pass the airline showed, so you can see them in the app. We delete both from the task after 30 days. A boarding pass that was added to a flight in your plan stays with that flight until you remove it.</li>
                   </ul>
+                  <p className="mt-3">
+                    Hi uses your details, and those of the passengers on your own booking, to do the task you asked for. Apart from the speakers printed in the programme of an event you ask about, it does not collect from the websites it visits other people&apos;s names, email addresses, phone numbers or other contact details, does not build records or profiles of them, does not sell personal information, and does not gather it to contact anyone.
+                  </p>
                 </div>
                 <div>
                   <h3 className="text-xl font-[600] text-[#eaf6ffff] mb-2">2.2 Automatically Collected Information</h3>
@@ -143,7 +146,7 @@ export default function PrivacyPage() {
                     <li>Cookies and similar tracking technologies</li>
                   </ul>
                   <p className="mt-3">
-                    When you open a Luma event inside the HOLD app, HOLD may record whether the organiser asks guests about sponsoring the event: the text of that registration question and its options, and the organiser&apos;s public contact if the question names one. We never record your answers, and we don&apos;t keep your account with it: only a one-way code that lets us count how many different people saw the same question.
+                    When you open a Luma event inside the HOLD app, HOLD may record whether the organiser asks guests about sponsoring the event: the text of that registration question and its options, with any contact details in it removed. We do not collect the organiser&apos;s contact details. We never record your answers, and we don&apos;t keep your account with it: only a one-way code that lets us count how many different people saw the same question.
                   </p>
                 </div>
               </div>
