@@ -138,9 +138,9 @@ const INFRASTRUCTURE: Provider[] = [
   {
     name: "Anthropic",
     what:
-      "The AI model behind Hi, the assistant in the app, and behind reading the bookings, events and bills in the emails you forward and the files you share.",
+      "The AI model behind Hi, the assistant in the app, and behind reading the emails you forward, the files you share and the messages in an Outlook account you connected, to find bookings, appointments, bills and anything else you may need to act on.",
     data:
-      "The messages you send Hi and the context it needs to answer. For an email or file: the email that passed our first check (one that is plainly not a booking, event or bill is never sent), the PDF or image you shared, or the message found in an Outlook account you connected, so the details can be read from it. When you ask Hi about your agenda: the busy times, and event names if you turned them on, from a calendar you connected. Not used to train models.",
+      "The messages you send Hi and the context it needs to answer. For an email or file: the email that passed our first check (one that plainly holds nothing to help you with is never sent), the PDF or image you shared, or a new message in an Outlook account you connected that passed the same kind of check, so the details can be read from it. When you ask Hi about your agenda: the busy times, and event names if you turned them on, from a calendar you connected. Not used to train models.",
   },
   {
     name: "Google (Calendar API)",
@@ -152,9 +152,9 @@ const INFRASTRUCTURE: Provider[] = [
   {
     name: "Microsoft (Microsoft Graph)",
     what:
-      "Only if you connect a Microsoft account: your Outlook inbox to find your bookings, appointments and bills, and the HOLD calendar in your Outlook calendar, with your busy times to warn you of a clash.",
+      "Only if you connect a Microsoft account: your Outlook inbox to find your bookings, appointments, bills and anything else you may need to act on, and the HOLD calendar in your Outlook calendar, with your busy times to warn you of a clash.",
     data:
-      "Your Microsoft address and an access token. We read only the new inbox messages a search for bookings, appointments and bills finds, and keep only the details taken from them. We write only the HOLD calendar, read busy times around a new booking, and show event names or move an event only if you turned those on.",
+      "Your Microsoft address and an access token. We check the new messages in your inbox, read those that may hold something to help you with, and keep only the details taken from them. We write only the HOLD calendar, read busy times around a new booking, and show event names or move an event only if you turned those on.",
   },
   {
     name: "Unsplash",
