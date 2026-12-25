@@ -143,18 +143,23 @@ const INFRASTRUCTURE: Provider[] = [
       "The messages you send Hi and the context it needs to answer. For an email or file: the email that passed our first check (one that plainly holds nothing to help you with is never sent), the PDF or image you shared, or a new message in an Outlook account you connected that passed the same kind of check, so the details can be read from it. When you ask Hi about your agenda: the busy times, and event names if you turned them on, from a calendar you connected. Not used to train models.",
   },
   {
+    name: "Geoapify, HERE and Transport for London",
+    what: "Finding a place on the map and the way there, so Hi can tell you when to leave.",
+    data: "Geoapify: the address to look up, which can be your home address if you gave it to Hi, your hotel's or your appointment's. HERE, or Transport for London in London: the start and end points and the time of the journey. Never your name or account.",
+  },
+  {
     name: "Google (Calendar API)",
     what:
       "Only if you connect your Google account: the HOLD calendar in your Google Calendar, with your busy times to warn you of a clash. HOLD does not request access to Gmail.",
     data:
-      "Your Google address and an access token. In Google Calendar we write only the HOLD calendar, read busy times around a new booking, and read event names or move an event only if you turned those on. Our use follows the Google API Services User Data Policy, including the Limited Use requirements.",
+      "Your Google address and an access token. In Google Calendar we write only the HOLD calendar, read busy times around a new booking, and read event names (for a clash, or to remind you the evening before) or move an event only if you turned those on. Our use follows the Google API Services User Data Policy, including the Limited Use requirements.",
   },
   {
     name: "Microsoft (Microsoft Graph)",
     what:
       "Only if you connect a Microsoft account: your Outlook inbox to find your bookings, appointments, bills and anything else you may need to act on, and the HOLD calendar in your Outlook calendar, with your busy times to warn you of a clash.",
     data:
-      "Your Microsoft address and an access token. We check the new messages in your inbox, read those that may hold something to help you with, and keep only the details taken from them. We write only the HOLD calendar, read busy times around a new booking, and show event names or move an event only if you turned those on.",
+      "Your Microsoft address and an access token. We check the new messages in your inbox, read those that may hold something to help you with, and keep only the details taken from them. We write only the HOLD calendar, read busy times around a new booking, and read event names (for a clash, or to remind you the evening before) or move an event only if you turned those on.",
   },
   {
     name: "Unsplash",
