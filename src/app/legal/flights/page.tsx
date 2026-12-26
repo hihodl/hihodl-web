@@ -3,8 +3,9 @@
  * flight checkout ("By paying you accept the Flight Terms").
  *
  * Every number here is the backend's (hihodl-backend, server/services/travel):
- * the 8 EUR service fee per booking and per change (flight-pricing.ts), the
- * extras markup (EUR 4 a bag, EUR 3 a seat, nothing on cancellation cover),
+ * liteAPI's ticketing fee passed on (1% of the fare, EUR 2 to 10 per booking),
+ * the EUR 8 change fee and the extras markup (EUR 5 per paid extra, nothing on
+ * cancellation cover), all in flight-pricing.ts,
  * HiPoints spent on flights (flight-points.service.ts; flights earn none), refunds in USDC to the paying wallet at the rate paid
  * (flight-refund.service.ts), up to 4 travellers and no more lap infants than
  * adults (flights.router.ts). Change one there, change it here.
@@ -50,15 +51,17 @@ export default function FlightTermsPage() {
           body: (
             <>
               <P>
-                The price shown before you pay is the total for everyone on the booking, in the currency shown, and it
-                includes our service fee of EUR 8 per booking. You pay it in USDC from your HOLD balance; the amount in
+                The price shown before you pay is the total for everyone on the booking, in the currency shown. It is
+                the airline&apos;s fare plus a booking cost: what our booking partner charges to issue the ticket, 1% of
+                the fare, with a minimum of EUR 2 and a maximum of EUR 10 per booking. HOLD adds no fee of its own to
+                the fare. You pay the total in USDC from your HOLD balance; the amount in
                 USDC is fixed when you confirm.
               </P>
               <Ul
                 items={[
-                  "Bags you add are charged at the airline's price plus EUR 4 each, and paid seats at the airline's price plus EUR 3 each, included in the price shown for them. Free seats and bags cost nothing extra.",
+                  "Paid extras, such as a bag, a seat or priority boarding, are charged at the airline's price plus EUR 5 each, included in the price shown for them. Free seats and bags cost nothing extra.",
                   "Cancellation cover, where offered, is charged at its provider's price with nothing added, and is sold on that provider's own terms, linked where you choose it.",
-                  "The service fee is for the work of booking and is not refunded if the flight is later cancelled or refunded, except where the cancellation is our fault.",
+                  "The booking cost pays for issuing the ticket and is not refunded if the flight is later cancelled or refunded, except where the cancellation is our fault.",
                 ]}
               />
               <P>
@@ -123,7 +126,7 @@ export default function FlightTermsPage() {
             <>
               <P>
                 Whether a ticket is refundable, and how much, is set by its fare rules. When you cancel, you receive what
-                the airline refunds for the ticket and extras, without our service fee. Refunds are paid in USDC to the
+                the airline refunds for the ticket and extras, without the booking cost. Refunds are paid in USDC to the
                 wallet the booking was paid from, converted at the same rate used when you paid, as soon as the airline
                 releases them to us.
               </P>
@@ -160,9 +163,10 @@ export default function FlightTermsPage() {
                 will credit miles for them. A flight does not earn HiPoints either.
               </P>
               <P>
-                Where the checkout offers it, you can use HiPoints as a discount on our part of the price. If the
+                Where the checkout offers it, you can pay part of the price with HiPoints; at least EUR 1 is
+                always paid from your balance. If the
                 booking is not issued or the airline cancels the flight, the points come back to you. If you cancel the
-                booking yourself, points used on it are not returned, like our service fee. See the{" "}
+                booking yourself, points used on it are not returned, like the booking cost. See the{" "}
                 <A href="/legal/hipoints">HiPoints Terms</A>.
               </P>
             </>

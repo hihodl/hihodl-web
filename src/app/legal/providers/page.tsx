@@ -40,6 +40,13 @@ const FINANCIAL: Provider[] = [
       "Your verification result and the identifying and compliance data Bridge requires to open and operate an account in your name, plus the details of the payments you instruct.",
   },
   {
+    name: "Stripe",
+    what:
+      "Adding money with a card: Stripe sells you the stablecoins, checks your identity and delivers them to your own wallet address. Stripe also takes the payment when you buy something from HOLD with a card, Apple Pay or Google Pay.",
+    data:
+      "To add money: your email, phone number, name, address, date of birth and nationality, an ID number, ID document or selfie where Stripe asks for one, your card details, your wallet address, your IP address and your HOLD account identifier. To buy something: your card details and the details of the payment. Stripe holds your card details and identity documents, not HOLD.",
+  },
+  {
     name: "Crossmint",
     what: "Card-based purchase of stablecoins, delivered to your own wallet address.",
     data:
@@ -220,14 +227,30 @@ export default function ProvidersLegalPage() {
           2. Identity verification
         </h2>
         <p>
-          Identity verification, liveness and biometric checks, proof of
-          address, and sanctions, PEP, watchlist and adverse-media
-          screening are performed by{" "}
+          The provider that runs a regulated feature also checks who you
+          are, under its own programme and its own privacy policy. You do
+          not need a check to receive, hold or send digital assets.
+        </p>
+        <ul>
+          <li>
+            <strong>Adding money with a card:</strong> Stripe. HOLD receives
+            the result of the check and its level.
+          </li>
+          <li>
+            <strong>Opening a fiat account:</strong> Bridge, which runs its
+            check with its own supplier, Persona, or relies on a check you
+            completed with Stripe where Stripe can share it.
+          </li>
+        </ul>
+        <p>
+          HOLD also has an identity check of its own, performed by{" "}
           <strong>
             Sum and Substance Ltd. (&quot;Sumsub&quot;)
           </strong>
           , company number 09688671, registered in England and Wales at
-          30 St. Mary Axe, London EC3A 8BF.
+          30 St. Mary Axe, London EC3A 8BF. It is paused, and new checks do
+          not start with Sumsub at present. What follows applies to checks
+          made with Sumsub.
         </p>
         <p>
           Sumsub acts as our data processor under a Data Processing
