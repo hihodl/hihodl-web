@@ -2,16 +2,86 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/site/home/Icon";
+import { CONTENTS_KEY } from "./contents-state";
+import styles from "./legal.module.css";
 
 export type ContentsItem = { id: string; title: string };
 
 /**
- * The list of contents. On a laptop it stays beside the text and marks the
- * section being read; on a phone it is one closed row above the text.
+ * Opens and closes the list on a laptop. The text gets wider or narrower, so
+ * the line at the top of the window is put back where the reader had it.
  */
+export function ContentsToggle() {
+  const ref = useRef<HTMLButtonElement | null>(null);
+  const [open, setOpen] = useState(true);
+  const root = () => ref.current?.closest<HTMLElement>(".trip");
+  useEffect(() => setOpen(root()?.dataset.contents !== "closed"), []);
+
+  const toggle = () => {
+    const el = root();
+    if (!el) return;
+    const line = [...el.querySelectorAll<HTMLElement>("article h2, article h3, article p, article li")].find(
+      (n) => n.getBoundingClientRect().bottom > 80,
+    );
+    const before = line?.getBoundingClientRect().top ?? 0;
+    const next = !open;
+    if (next) delete el.dataset.contents;
+    else el.dataset.contents = "closed";
+    if (line && window.scrollY > 0) window.scrollBy({ top: line.getBoundingClientRect().top - before, behavior: "instant" });
+    setOpen(next);
+    try {
+      localStorage.setItem(CONTENTS_KEY, next ? "open" : "closed");
+    } catch {
+      // Private browsing: it lasts until the page is closed.
+    }
+  };
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      aria-expanded={open}
+      aria-controls="contents"
+      onClick={toggle}
+      className="hidden h-10 items-center gap-2 rounded-full bg-[var(--chip)] px-4 text-[15px] font-medium text-[color:var(--ink)] transition-opacity duration-180 hover:opacity-80 lg:inline-flex"
+    >
+      <Icon name={open ? "close" : "list"} size={16} />
+      Contents
+    </button>
+  );
+}
+
+/** On a phone: one closed row above the text. */
+export function ContentsRow({ items }: { items: ContentsItem[] }) {
+  const details = useRef<HTMLDetailsElement | null>(null);
+  return (
+    <details ref={details} className="group mb-12 rounded-[20px] border border-[color:var(--line)] bg-[var(--card)] px-5 lg:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[17px] font-medium text-[color:var(--ink)] [&::-webkit-details-marker]:hidden">
+        On this page
+        <Icon name="chevron" size={18} className="text-[color:var(--sub)] transition-transform duration-180 group-open:rotate-180" />
+      </summary>
+      <ul className="border-t border-[color:var(--line)] py-2">
+        {items.map((i) => (
+          <li key={i.id}>
+            <a
+              href={`#${i.id}`}
+              onClick={() => {
+                if (details.current) details.current.open = false;
+              }}
+              className="block py-2.5 text-[16px] leading-[1.35] text-[color:var(--read)]"
+            >
+              {i.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+/** On a laptop: beside the text, marking the section being read. */
 export function Contents({ items }: { items: ContentsItem[] }) {
   const [active, setActive] = useState(items[0]?.id);
-  const details = useRef<HTMLDetailsElement | null>(null);
   const list = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -51,38 +121,15 @@ export function Contents({ items }: { items: ContentsItem[] }) {
   }, [active]);
 
   return (
-    <>
-      <details ref={details} className="group mb-12 rounded-[20px] bg-[#F4F5F7] px-5 lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[17px] font-medium text-[#0F0F1A] [&::-webkit-details-marker]:hidden">
-          On this page
-          <Icon name="chevron" size={18} className="text-black/50 transition-transform duration-180 group-open:rotate-180" />
-        </summary>
-        <ul className="border-t border-black/[0.08] py-2">
-          {items.map((i) => (
-            <li key={i.id}>
-              <a
-                href={`#${i.id}`}
-                onClick={() => {
-                  if (details.current) details.current.open = false;
-                }}
-                className="block py-2.5 text-[16px] leading-[1.35] text-[#3F4A55]"
-              >
-                {i.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
-
-      <nav ref={list} aria-label="On this page" className="sticky top-28 hidden max-h-[calc(100dvh-9rem)] self-start overflow-y-auto lg:block">
+      <nav ref={list} id="contents" aria-label="On this page" className={styles.contents}>
         <ul>
           {items.map((i) => (
             <li key={i.id}>
               <a
                 href={`#${i.id}`}
                 aria-current={active === i.id ? "true" : undefined}
-                className={`block py-1.5 text-[15px] leading-[1.35] transition-colors duration-180 ${
-                  active === i.id ? "font-medium text-[#0F0F1A]" : "text-[#5F6975] hover:text-[#0F0F1A]"
+                className={`block rounded-[12px] px-3 py-2 text-[15px] leading-[1.35] ${
+                  active === i.id ? "bg-[var(--chip)] font-medium text-[color:var(--ink)]" : "text-[color:var(--read)] hover:text-[color:var(--ink)]"
                 }`}
               >
                 {i.title}
@@ -91,6 +138,5 @@ export function Contents({ items }: { items: ContentsItem[] }) {
           ))}
         </ul>
       </nav>
-    </>
   );
 }
