@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Inter_Tight } from "next/font/google";
 
+import { interTight } from "@/components/site/home/font";
 import { HomeFooter, HomeNav } from "@/components/site/home/Chrome";
 import { HeroShrink } from "@/components/site/home/HeroShrink";
 import { Accounts } from "@/components/site/home/Accounts";
@@ -20,13 +20,6 @@ import { Changes, Faq, HowItWorks, Inside, People, Private, Ready } from "@/comp
  *
  * Lives under /lab until it replaces the homepage, so it is not indexed.
  */
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: "HOLD, the new home (preview)",
   robots: { index: false, follow: false },

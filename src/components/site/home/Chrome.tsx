@@ -10,16 +10,20 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/appLinks";
  * The page's own top bar and footer. Persona keeps both nearly empty: the
  * name, one action, and nothing that sends the visitor away before the
  * product has been seen.
+ *
+ * `light`: the page opens on white instead of a photo, so the bar is glass
+ * with dark ink from the first frame.
  */
-export function HomeNav() {
-  const [solid, setSolid] = useState(false);
+export function HomeNav({ light = false }: { light?: boolean }) {
+  const [solid, setSolid] = useState(light);
 
   useEffect(() => {
+    if (light) return;
     const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.45);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [light]);
 
   return (
     <header
