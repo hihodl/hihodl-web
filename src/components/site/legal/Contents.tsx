@@ -8,7 +8,7 @@ import styles from "./legal.module.css";
 export type ContentsItem = { id: string; title: string };
 
 /**
- * Opens and closes the list on a laptop. The text gets wider or narrower, so
+ * Heads the list on a laptop and opens and closes it, staying where it is. The text gets wider or narrower, so
  * the line at the top of the window is put back where the reader had it.
  */
 export function ContentsToggle() {
@@ -43,9 +43,14 @@ export function ContentsToggle() {
       aria-expanded={open}
       aria-controls="contents"
       onClick={toggle}
-      className="hidden h-10 items-center gap-2 rounded-full bg-[var(--chip)] px-4 text-[15px] font-medium text-[color:var(--ink)] transition-opacity duration-180 hover:opacity-80 lg:inline-flex"
+      className={`${styles.toggle} inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-[12px] px-3 text-[15px] font-medium`}
     >
-      <Icon name={open ? "close" : "list"} size={16} />
+      {/* A page with its side column: filled while the list shows. */}
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+        <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="3" />
+        <path d="M8 3.75v12.5" />
+        <path className={styles.filled} d="M8 3.75H5.75a3 3 0 0 0-3 3v6.5a3 3 0 0 0 3 3H8z" fill="currentColor" stroke="none" />
+      </svg>
       Contents
     </button>
   );

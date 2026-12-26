@@ -27,8 +27,38 @@
   min-width: 0;
 }
 
-.contents {
+.side {
   display: none;
+}
+
+/* The button over the list: plain words until the pointer or the keyboard is on it. */
+.toggle {
+  color: var(--read);
+  outline: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.toggle:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.toggle:active {
+  opacity: 0.7;
+}
+
+.filled {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.toggle[aria-expanded="true"] .filled {
+  opacity: 0.55;
 }
 
 @media (min-width: 768px) {
@@ -55,19 +85,29 @@
     grid-column: 2;
   }
 
-  .contents {
-    display: block;
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     position: sticky;
-    top: 96px;
+    top: 80px;
     align-self: start;
     width: 260px;
-    max-height: calc(100dvh - 120px);
-    overflow-y: auto;
+    max-height: calc(100dvh - 104px);
     margin-left: -12px;
   }
 
+  .contents {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
   .page[data-contents="closed"] .layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 860px) minmax(0, 1fr);
+    grid-template-columns: minmax(136px, 1fr) minmax(0, 860px) minmax(0, 1fr);
+  }
+
+  .page[data-contents="closed"] .side {
+    width: auto;
   }
 
   .page[data-contents="closed"] .contents {

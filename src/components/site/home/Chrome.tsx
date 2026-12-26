@@ -12,10 +12,10 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/appLinks";
  * product has been seen.
  *
  * `themed`: the page wears HOLD, Light or Dark (t/[token]/palette.ts), so the
- * bar is glass in that look's colours from the first frame. `start` sits next
- * to the name and `end` next to the action.
+ * bar is glass in that look's colours from the first frame. `end` sits next
+ * to the action.
  */
-export function HomeNav({ themed = false, start, end }: { themed?: boolean; start?: ReactNode; end?: ReactNode }) {
+export function HomeNav({ themed = false, end }: { themed?: boolean; end?: ReactNode }) {
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
@@ -41,7 +41,6 @@ export function HomeNav({ themed = false, start, end }: { themed?: boolean; star
           <Link href="/" aria-label="HOLD home">
             <Wordmark className="h-6 w-auto" />
           </Link>
-          {start}
         </div>
         <div className="flex items-center gap-3">
           {end}
