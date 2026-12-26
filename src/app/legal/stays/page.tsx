@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * /legal/stays — the terms for a stay booked in HOLD, linked from the stay
  * checkout ("By paying you accept the Stay Terms").
@@ -12,12 +10,12 @@
  * (city-tax.ts). Change one there, change it here.
  */
 
-import React from "react";
 import LegalDoc, { A, P, Ul } from "@/components/site/LegalDoc";
 
 export default function StayTermsPage() {
   return (
     <LegalDoc
+      current="/legal/stays"
       title="Stay Terms"
       reviewed="October 15, 2026"
       callout={

@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * /legal/hipoints — the HiPoints programme, linked from every checkout that
  * earns or spends points.
@@ -18,12 +16,12 @@
  * product here as earning until the backend credits it.
  */
 
-import React from "react";
 import LegalDoc, { A, P, Ul } from "@/components/site/LegalDoc";
 
 export default function HiPointsTermsPage() {
   return (
     <LegalDoc
+      current="/legal/hipoints"
       title="HiPoints Terms"
       reviewed="November 6, 2026"
       callout={

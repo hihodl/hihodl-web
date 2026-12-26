@@ -10,7 +10,7 @@ import { REMEMBER_CONTENTS } from "./contents-state";
 import styles from "./legal.module.css";
 
 /**
- * Privacy and Terms: Inter Tight, the home's bar and footer, and the three
+ * Every legal page: Inter Tight, the home's bar and footer, and the three
  * looks of the shared pages. HOLD (HiChat's Lake) is the default; the reader
  * can pick Light or Dark, kept on their browser. The list of contents follows
  * the reading and opens and closes from the bar; closed, the text takes the
@@ -30,8 +30,16 @@ const RELATED = [
   { href: "/legal/experiences", label: "Experiences" },
   { href: "/legal/esim", label: "eSIM" },
   { href: "/legal/hipoints", label: "HiPoints" },
+  { href: "/legal/traveler", label: "Traveler" },
   { href: "/legal/providers", label: "Providers" },
   { href: "/e-sign", label: "E-Sign Consent" },
+];
+
+/** The tokenized stock pages link each other first; the rest do not list them. */
+const STOCKS = [
+  { href: "/legal/tokenized-stocks", label: "Stocks Disclosure" },
+  { href: "/legal/stocks-risk", label: "Risk Disclosure" },
+  { href: "/legal/restricted-jurisdictions", label: "Restricted Jurisdictions" },
 ];
 
 type WithChildren = ReactElement<{ id?: string; children?: ReactNode }>;
@@ -55,6 +63,7 @@ function slugOf(title: string): string {
 export function LegalPage({ current, children }: { current: string; children: ReactNode }) {
   const items: ContentsItem[] = [];
   let header: ReactNode = null;
+  const related = STOCKS.some((l) => l.href === current) ? [...STOCKS, ...RELATED] : RELATED;
 
   const sections = Children.map(children, (child) => {
     if (!isValidElement(child)) return child;
@@ -86,7 +95,7 @@ export function LegalPage({ current, children }: { current: string; children: Re
             <article className={styles.doc}>{sections}</article>
             <nav aria-label="Other legal documents" className="mt-16 border-t border-[color:var(--line)] pt-8">
               <ul className="flex flex-wrap gap-2">
-                {RELATED.filter((l) => l.href !== current).map((l) => (
+                {related.filter((l) => l.href !== current).map((l) => (
                   <li key={l.href}>
                     <a
                       href={l.href}

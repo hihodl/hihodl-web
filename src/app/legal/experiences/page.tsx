@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * /legal/experiences: the terms for activities, tours, and museum and
  * attraction tickets found in HOLD, linked from the experience screen next to
@@ -14,12 +12,12 @@
  * change this page in the same PR.
  */
 
-import React from "react";
 import LegalDoc, { A, P, Ul } from "@/components/site/LegalDoc";
 
 export default function ExperienceTermsPage() {
   return (
     <LegalDoc
+      current="/legal/experiences"
       title="Experience Terms"
       reviewed="November 6, 2026"
       callout={
