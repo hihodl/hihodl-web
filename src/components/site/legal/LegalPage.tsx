@@ -85,10 +85,13 @@ export function LegalPage({ current, children }: { current: string; children: Re
       <style dangerouslySetInnerHTML={{ __html: `${holdGround(null)}${PALETTE}` }} />
       <script dangerouslySetInnerHTML={{ __html: `${REMEMBER_LOOK}${REMEMBER_CONTENTS}` }} />
       <div aria-hidden className="pointer-events-none fixed inset-0 [background:var(--mesh)]" />
-      <HomeNav themed start={<ContentsToggle />} end={<ThemeSwitch light="Light" dark="Dark" />} />
+      <HomeNav themed end={<ThemeSwitch light="Light" dark="Dark" />} />
       <div className="relative">
         <main className={styles.layout}>
-          <Contents items={items} />
+          <div className={styles.side}>
+            <ContentsToggle />
+            <Contents items={items} />
+          </div>
           <div className={styles.column}>
             <div className={styles.header}>{header}</div>
             <ContentsRow items={items} />
