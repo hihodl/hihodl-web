@@ -35,10 +35,9 @@ const FINANCIAL: Provider[] = [
     entity:
       "Bridge Building Inc., Delaware, United States (NMLS #2450917, money transmitter licences across all 50 US states and the District of Columbia). For residents of the European Economic Area: Bridge Building S.A., RCS Luxembourg B298785.",
     what:
-      "Fiat accounts (USD, EUR and GBP), on-ramp and off-ramp, and conversion between fiat and stablecoins.",
+      "Fiat accounts (USD, EUR and GBP), on-ramp and off-ramp, and conversion between fiat and stablecoins. Bridge opens an account only for a customer it has verified and accepted.",
     data:
       "Your verification result and the identifying and compliance data Bridge requires to open and operate an account in your name, plus the details of the payments you instruct.",
-    pending: true,
   },
   {
     name: "Crossmint",
@@ -50,21 +49,22 @@ const FINANCIAL: Provider[] = [
 ];
 
 const NON_FINANCIAL: Provider[] = [
+  // Search only while the backend's flight sales pause for Duffel is on
+  // (flight-gate.ts, "lite_only"). If Duffel sells again, it receives the
+  // travellers' details: change this entry and the Flight Terms that day.
   {
     name: "Duffel",
     what:
-      "Flight inventory and ticketing for in-app flights. You pay HOLD; HOLD books the ticket with the airline through Duffel. The airline is the carrier. See the Flight Terms.",
+      "Flight search: the routes, times and prices shown in the app. Flights are booked through liteAPI, below.",
     data:
-      "Each traveller's name, date of birth, gender, contact details and, where the airline requires it, document details. No identity verification data.",
-    pending: true,
+      "The route, the dates, the number of travellers and the ages of any children. No identity verification data.",
   },
   {
     name: "liteAPI (Nuitée)",
     what:
-      "Hotel and accommodation inventory for in-app stays. You pay HOLD; HOLD reserves the room with liteAPI, which books it with the property under its own terms. See the Stay Terms.",
+      "Stays and flights booked in the app. You pay HOLD; HOLD reserves the room or books the ticket with liteAPI, which books it with the property or the airline. See the Stay Terms and the Flight Terms.",
     data:
-      "The details needed to make and hold a booking, such as guest name and dates. No identity verification data.",
-    pending: true,
+      "For a stay, the details needed to make and hold the booking, such as guest name and dates. For a flight, each traveller's name, date of birth, gender, contact details and, where the airline requires it, document details. No identity verification data.",
   },
   {
     name: "Tiqets",
@@ -73,14 +73,12 @@ const NON_FINANCIAL: Provider[] = [
       "Activities, tours, and museum and attraction tickets shown in the app. You book and pay on Tiqets' own site, where Tiqets sells the ticket under its own terms; HOLD may earn a commission. See the Experience Terms.",
     data:
       "Nothing from HOLD for a ticket you book on Tiqets' site: you give your details to Tiqets there. No identity verification data.",
-    pending: true,
   },
   {
-    name: "eSIM Go",
+    name: "eSIM Access",
     what: "Mobile data plans (eSIM) bought in the app.",
     data:
       "The technical details needed to issue and activate a data plan on your device. No identity verification data.",
-    pending: true,
   },
 ];
 
@@ -179,7 +177,7 @@ export default function ProvidersLegalPage() {
     <LegalPage current="/legal/providers">
       <header>
         <h1>Service providers</h1>
-        <p>Last updated: December 11, 2026</p>
+        <p>Last updated: December 26, 2026</p>
       </header>
 
       <aside>
