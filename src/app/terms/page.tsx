@@ -8,7 +8,7 @@ export default function TermsPage() {
     <LegalPage current="/terms">
       <header>
         <h1>Terms of Service</h1>
-        <p>Last updated: December 26, 2026</p>
+        <p>Last updated: December 27, 2026</p>
       </header>
 
       <section>
@@ -125,17 +125,20 @@ export default function TermsPage() {
             </p>
           </div>
           <div>
-            <h3>6.2 Verification is performed by Sumsub</h3>
+            <h3>6.2 Who performs the verification</h3>
             <p>
-              Identity verification is performed by our verification partner, Sumsub (Sum and Substance Ltd.) and/or its affiliates (&quot;Sumsub&quot;). When you complete verification, your identity documents, selfie and liveness check, and biometric data are captured and processed by Sumsub. HOLD does not store your identity documents, selfie, or biometric data on your device or on our servers — HOLD receives only a verification status and the minimum data required for compliance. See our Privacy Policy for details, including the explicit consent required for biometric (special-category) data.
+              Verification is performed by the regulated provider that runs the feature: Stripe when you add money with a card, and Bridge, with its supplier Persona, when you open a fiat account. Bridge may rely on a check you completed with Stripe where Stripe can share it. The provider captures and processes your identity documents, selfie and liveness check, and biometric data under its own terms and privacy policy. HOLD does not store them: we receive the result of the check and the minimum data required for compliance. If a provider needs your tax identification number or a proof of address and you give them in the HOLD app, we keep them and pass them on to that provider.
+            </p>
+            <p>
+              HOLD also has an identity check of its own, performed by Sumsub (Sum and Substance Ltd.). It is paused, and new checks do not start with Sumsub at present. See our Privacy Policy for details, including the explicit consent required for biometric (special-category) data.
             </p>
           </div>
           <div>
             <h3>6.3 Downstream providers</h3>
             <p>
-              To enable Regulated Features, we and/or Sumsub may share your verification result and relevant compliance data (such as country of residence) with regulated third-party providers. Those providers are named, with what each one does and what data it receives, on our{" "}
+              To enable Regulated Features, we may share your verification result and relevant compliance data (such as country of residence) with regulated third-party providers. Those providers are named, with what each one does and what data it receives, on our{" "}
               <a href="/legal/providers">Service Providers</a>
-              {" "}page, which we keep current as integrations change. Some providers run their own independent KYC and may require additional information directly from you. Your use of a provider&apos;s services is also governed by that provider&apos;s own terms and privacy policy.
+              {" "}page, which we keep current as integrations change. Providers run their own independent KYC and may require additional information directly from you. Your use of a provider&apos;s services is also governed by that provider&apos;s own terms and privacy policy.
             </p>
           </div>
           <div>
@@ -168,7 +171,7 @@ export default function TermsPage() {
       <section>
         <h2>7. Electronic Communications and E-Signature</h2>
         <p>
-          The Services are provided electronically. By using HOLD you agree to transact with us, to sign agreements and consents (including KYC and biometric-processing consents collected via our verification partner), and to receive disclosures, notices, and other communications in electronic form. For full details, see our{" "}
+          The Services are provided electronically. By using HOLD you agree to transact with us, to sign agreements and consents (including KYC and biometric-processing consents collected by the provider that makes the check), and to receive disclosures, notices, and other communications in electronic form. For full details, see our{" "}
           <a href="/e-sign">
             Consent to Electronic Communications and Signatures
           </a>

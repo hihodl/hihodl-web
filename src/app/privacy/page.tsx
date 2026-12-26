@@ -8,7 +8,7 @@ export default function PrivacyPage() {
     <LegalPage current="/privacy">
       <header>
         <h1>Privacy Policy</h1>
-        <p>Last updated: December 26, 2026</p>
+        <p>Last updated: December 27, 2026</p>
       </header>
 
       <section>
@@ -191,16 +191,27 @@ export default function PrivacyPage() {
       <section>
         <h2>6. Identity Verification (KYC) Data</h2>
         <p>
-          When you choose to access features that require identity verification (such as on/off-ramps, fiat payment rails, fiat accounts, and the payment card), the following identity data is collected and processed by our verification partner, Sumsub (Sum and Substance Ltd.), and not by HOLD:
+          Some features need an identity check, such as adding money with a card or opening a fiat account. The check is made by the regulated provider that runs the feature, on its own pages or in its own form inside the app, and under its own privacy policy:
         </p>
         <ul>
-          <li>Legal name, date of birth, and nationality</li>
-          <li>Government-issued identification (for example, passport or ID, including document number, issuing country, expiry, and embedded data)</li>
-          <li>Selfie images and facial biometric data derived from your selfie and liveness check</li>
-          <li>Residence and address information</li>
+          <li><strong>Adding money with a card:</strong> Stripe.</li>
+          <li><strong>Opening a fiat account:</strong> Bridge, which uses its own supplier, Persona, or relies on a check you completed with Stripe where Stripe can share it.</li>
         </ul>
         <p>
-          HOLD does not maintain, store, or retain your identity documents, selfie, or biometric data in our own systems. As your verification partner, Sumsub captures and processes this data on our documented instructions. HOLD receives only a verification status and the minimum data needed for compliance — for example, the verification outcome, your country of residence, and a verification reference.
+          Depending on the feature and on where you live, the provider collects:
+        </p>
+        <ul>
+          <li>Legal name, date of birth, place of birth, and nationality</li>
+          <li>Residence and address information</li>
+          <li>A tax or national identification number, where the law requires one</li>
+          <li>Government-issued identification (for example, passport or ID, including document number, issuing country, expiry, and embedded data)</li>
+          <li>Selfie images and facial biometric data derived from your selfie and liveness check</li>
+        </ul>
+        <p>
+          <strong>What HOLD receives and keeps.</strong> HOLD does not keep the identity document, selfie, or biometric data you give for a check. We keep the result of the check and its level, a reference to it, and your country of residence. If a provider needs them to open your account and you give them in the HOLD app, we also keep your tax identification number, what you will use the account for, and your proof of address, which is stored in private storage and passed to the provider that asked for it.
+        </p>
+        <p>
+          <strong>Checks made with Sumsub.</strong> HOLD also has an identity check of its own, performed by Sumsub (Sum and Substance Ltd.) as our processor, on our documented instructions. It is paused, and new checks do not start with Sumsub at present. If you completed one, Sumsub captured and holds your documents, selfie, and biometric data, and HOLD received only the result and the minimum data needed for compliance.
         </p>
       </section>
 
@@ -210,15 +221,15 @@ export default function PrivacyPage() {
           Facial biometric data is &quot;special category&quot; or sensitive personal data under the GDPR, UK GDPR, and comparable laws (for example, LGPD).
         </p>
         <ul>
-          <li><strong>Explicit consent:</strong> Where required, biometric data is processed only on the basis of your explicit consent, which you provide at the point of verification. You may withdraw your consent at any time; withdrawal does not affect processing carried out before withdrawal and may mean you can no longer access features that require verification.</li>
-          <li><strong>Processor:</strong> Biometric processing is carried out by Sumsub as a processor acting on our documented instructions. Sumsub captures and processes the biometric data for identity verification and liveness confirmation; HOLD does not receive or store the underlying biometric data.</li>
+          <li><strong>Explicit consent:</strong> Where required, biometric data is processed only on the basis of your explicit consent, which the provider that makes the check asks you for at the point of verification. You may withdraw your consent at any time; withdrawal does not affect processing carried out before withdrawal and may mean you can no longer access features that require verification.</li>
+          <li><strong>Who processes it:</strong> The provider that makes the check: Stripe, or Bridge with its supplier Persona, each for its own check and under its own privacy policy. For a check made with Sumsub, Sumsub acted as our processor, on our documented instructions. In every case the data is used to verify your identity and confirm that you are a live person, and HOLD does not receive or store the underlying biometric data.</li>
         </ul>
       </section>
 
       <section>
         <h2>8. Sharing With Regulated Providers</h2>
         <p>
-          To unlock features you request, we and/or Sumsub may share your verification result and relevant compliance data (such as country of residence and identifying details required by the provider) with regulated third-party providers, including:
+          To unlock features you request, we may share your verification result and relevant compliance data (such as country of residence and identifying details required by the provider) with the regulated third-party provider that runs the feature. A provider may also share the result of its check with another one you asked to use, as described in section 6.
         </p>
         <p>
           Those providers — who they are, what each one does, and what data each one receives — are listed on our{" "}
@@ -229,7 +240,7 @@ export default function PrivacyPage() {
           Versions of this Policy published before August 13, 2026 named Bitso and MoonPay in this section. That reflected an integration plan we did not proceed with; neither is integrated in the live product and we have no contractual relationship with either. The Service Providers page records this correction.
         </p>
         <p>
-          Each regulated provider acts as an independent controller for its own processing and is governed by its own privacy policy. Residence and address data you provide during verification is collected by Sumsub and passed to providers as needed for their compliance and to determine feature eligibility. HOLD does not store your full residential address beyond what is operationally required, such as your country of residence for eligibility and compliance.
+          Each regulated provider acts as an independent controller for its own processing and is governed by its own privacy policy. The residence and address data you give during a check is collected by the provider that makes it. HOLD keeps your country of residence, for eligibility and compliance, and the proof of address described in section 6 if you uploaded one in the app.
         </p>
       </section>
 
@@ -262,7 +273,7 @@ export default function PrivacyPage() {
           <li>The right to lodge a complaint with your data-protection supervisory authority</li>
         </ul>
         <p>
-          To exercise these rights, please contact us at the email address provided below. Because your biometric and KYC data are held by Sumsub rather than by HOLD, some requests may be fulfilled by or directed to Sumsub as our processor; we will assist as required.
+          To exercise these rights, please contact us at the email address provided below. The documents and biometric data you gave for an identity check are held by the provider that made it, so a request about them goes to that provider (Stripe or Bridge), or through us to Sumsub if Sumsub made the check; we will help you as required.
         </p>
       </section>
 
@@ -290,14 +301,14 @@ export default function PrivacyPage() {
       <section>
         <h2>14. International Data Transfers</h2>
         <p>
-          Your information may be transferred to and maintained on computers located outside of your state, province, country, or other governmental jurisdiction where data protection laws may differ, including by Sumsub, our cloud providers, engineering contractors who work for us from outside the European Economic Area, and downstream regulated providers. Where required, such transfers are protected by appropriate safeguards, such as the EU standard contractual clauses or an adequacy decision. By using our services, you consent to the transfer of your information to these facilities.
+          Your information may be transferred to and maintained on computers located outside of your state, province, country, or other governmental jurisdiction where data protection laws may differ, including by the providers that make identity checks, our cloud providers, engineering contractors who work for us from outside the European Economic Area, and downstream regulated providers. Where required, such transfers are protected by appropriate safeguards, such as the EU standard contractual clauses or an adequacy decision. By using our services, you consent to the transfer of your information to these facilities.
         </p>
       </section>
 
       <section>
         <h2>15. Data Retention</h2>
         <p>
-          We retain personal information only for as long as necessary for the purposes described in this Policy, including to provide the services, comply with legal and anti-money-laundering obligations, resolve disputes, and enforce our agreements. KYC and biometric data captured by Sumsub are retained and deleted in accordance with Sumsub&apos;s retention practices and applicable law; HOLD does not hold this data. Retention periods required by anti-money-laundering law may extend beyond account closure. Trip details read from a booking are kept as part of the plan they were added to. A file or image you share is not kept after it has been read. An email that reaches your HOLD email address is kept in Hi&apos;s Mailbox for 7 or 30 days, or until you delete it if you tapped Keep, as described in section 2.1. What you tell Hi to remember is kept until you delete it or close your account. What Hi learns from your bookings, emails, card payments and calendar is not copied: it is read from them when Hi needs it, so it goes when they go, and when you ask Hi to forget something, HOLD keeps only its name, so Hi does not learn it again; closing your account deletes that too.
+          We retain personal information only for as long as necessary for the purposes described in this Policy, including to provide the services, comply with legal and anti-money-laundering obligations, resolve disputes, and enforce our agreements. The documents and biometric data captured in an identity check are retained and deleted by the provider that made it (Stripe, Bridge or Sumsub) in accordance with its retention practices and applicable law; HOLD does not hold them. A proof of address you uploaded in the app is kept after you close your account for as long as anti-money-laundering law requires. Retention periods required by anti-money-laundering law may extend beyond account closure. Trip details read from a booking are kept as part of the plan they were added to. A file or image you share is not kept after it has been read. An email that reaches your HOLD email address is kept in Hi&apos;s Mailbox for 7 or 30 days, or until you delete it if you tapped Keep, as described in section 2.1. What you tell Hi to remember is kept until you delete it or close your account. What Hi learns from your bookings, emails, card payments and calendar is not copied: it is read from them when Hi needs it, so it goes when they go, and when you ask Hi to forget something, HOLD keeps only its name, so Hi does not learn it again; closing your account deletes that too.
         </p>
       </section>
 
