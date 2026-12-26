@@ -5,7 +5,7 @@ export default function EsimLegalPage() {
     <LegalPage current="/legal/esim">
       <header>
         <h1>eSIM Terms of Sale</h1>
-        <p>Last reviewed: October 21, 2026</p>
+        <p>Last reviewed: December 26, 2026</p>
       </header>
 
       <aside>
@@ -13,7 +13,7 @@ export default function EsimLegalPage() {
           You are buying a mobile data plan from HIHODL TECHNOLOGIES OÜ, an
           Estonian company (registry code 17460059). We are the seller: our
           price, our receipt, our refund. The network your phone connects to
-          is not ours — it is run by our connectivity partner eSIM Go and the
+          is not ours — it is run by our connectivity partner eSIM Access and the
           mobile operators they work with in each country. These terms cover
           what we owe you. Where something is decided by the operator rather
           than by us, this page says so.

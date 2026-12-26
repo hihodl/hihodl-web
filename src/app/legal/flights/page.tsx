@@ -17,7 +17,7 @@ export default function FlightTermsPage() {
     <LegalDoc
       current="/legal/flights"
       title="Flight Terms"
-      reviewed="November 6, 2026"
+      reviewed="December 26, 2026"
       callout={
         <>
           <p>
@@ -26,7 +26,7 @@ export default function FlightTermsPage() {
             conditions of carriage and the fare rules of the ticket you chose.
           </p>
           <p>
-            We take your payment, issue the booking with the airline through our flight-booking partner Duffel, and
+            We take your payment, issue the booking with the airline through our flight-booking partner liteAPI (Nuitée), and
             handle changes, cancellations and refunds with you. Where something is decided by the airline rather than by
             us, this page says so.
           </p>
@@ -188,7 +188,7 @@ export default function FlightTermsPage() {
             <>
               <P>
                 To book a flight we pass each traveller&apos;s name, date of birth, gender, contact details and, where
-                the airline requires it, document details to Duffel and the airline. Airlines may pass passenger data to
+                the airline requires it, document details to liteAPI (Nuitée) and the airline. Airlines may pass passenger data to
                 border authorities as the law requires. Our <A href="/privacy">Privacy Policy</A> covers the rest.
               </P>
             </>
