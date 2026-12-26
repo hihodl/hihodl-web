@@ -37,13 +37,22 @@
   }
 }
 
-/* The list and the text sit together in the middle; closed, the text alone. */
+/*
+ * The list starts at the window's edge, under the bar's name (home/Chrome.tsx:
+ * same 1800px and 20px). The text keeps the middle of the window, and moves
+ * right only when the window is too narrow for both.
+ */
 @media (min-width: 1024px) {
   .layout {
     display: grid;
-    grid-template-columns: 248px minmax(0, 760px);
-    justify-content: center;
-    gap: 56px;
+    grid-template-columns: minmax(296px, 1fr) minmax(0, 800px) minmax(0, 1fr);
+    max-width: 1800px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .column {
+    grid-column: 2;
   }
 
   .contents {
@@ -51,13 +60,14 @@
     position: sticky;
     top: 96px;
     align-self: start;
+    width: 260px;
     max-height: calc(100dvh - 120px);
     overflow-y: auto;
     margin-left: -12px;
   }
 
   .page[data-contents="closed"] .layout {
-    grid-template-columns: minmax(0, 860px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 860px) minmax(0, 1fr);
   }
 
   .page[data-contents="closed"] .contents {
