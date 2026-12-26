@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * /legal/flights — the terms for a flight booked in HOLD, linked from the
  * flight checkout ("By paying you accept the Flight Terms").
@@ -12,12 +10,12 @@
  * adults (flights.router.ts). Change one there, change it here.
  */
 
-import React from "react";
 import LegalDoc, { A, P, Ul } from "@/components/site/LegalDoc";
 
 export default function FlightTermsPage() {
   return (
     <LegalDoc
+      current="/legal/flights"
       title="Flight Terms"
       reviewed="November 6, 2026"
       callout={
