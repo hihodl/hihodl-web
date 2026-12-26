@@ -1,14 +1,20 @@
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 
+import { holdGround, PALETTE } from "@/app/t/[token]/palette";
+import { REMEMBER_LOOK } from "@/app/t/[token]/theme";
+import { ThemeSwitch } from "@/app/t/[token]/ThemeSwitch";
 import { HomeFooter, HomeNav } from "@/components/site/home/Chrome";
 import { interTight } from "@/components/site/home/font";
-import { Contents, type ContentsItem } from "./Contents";
+import { Contents, ContentsRow, ContentsToggle, type ContentsItem } from "./Contents";
+import { REMEMBER_CONTENTS } from "./contents-state";
 import styles from "./legal.module.css";
 
 /**
- * Privacy and Terms in the new site's look (home/ui.tsx): a white page, near
- * black type in Inter Tight, the home's glass bar and footer, and a list of
- * contents that follows the reading.
+ * Privacy and Terms: Inter Tight, the home's bar and footer, and the three
+ * looks of the shared pages. HOLD (HiChat's Lake) is the default; the reader
+ * can pick Light or Dark, kept on their browser. The list of contents follows
+ * the reading and opens and closes from the bar; closed, the text takes the
+ * middle of the page.
  *
  * The page passes plain h1, h2, h3, p, ul and li, one <section> per h2, because
  * the app builds its own copy from that file (hihodl-wallet
@@ -66,21 +72,25 @@ export function LegalPage({ current, children }: { current: string; children: Re
   });
 
   return (
-    <div className={`${interTight.className} min-h-dvh bg-white`}>
-      <HomeNav light />
-      <main className="mx-auto max-w-[1120px] px-4 pb-20 pt-28 md:px-8 md:pb-28 md:pt-40">
-        <div className={styles.header}>{header}</div>
-        <div className="mt-10 lg:mt-20 lg:grid lg:grid-cols-[260px_minmax(0,680px)] lg:justify-between lg:gap-16">
+    <div suppressHydrationWarning className={`trip relative min-h-dvh bg-[var(--ground)] text-[color:var(--ink)] ${interTight.className} ${styles.page}`}>
+      <style dangerouslySetInnerHTML={{ __html: `${holdGround(null)}${PALETTE}` }} />
+      <script dangerouslySetInnerHTML={{ __html: `${REMEMBER_LOOK}${REMEMBER_CONTENTS}` }} />
+      <div aria-hidden className="pointer-events-none fixed inset-0 [background:var(--mesh)]" />
+      <HomeNav themed start={<ContentsToggle />} end={<ThemeSwitch light="Light" dark="Dark" />} />
+      <div className="relative">
+        <main className={styles.layout}>
           <Contents items={items} />
-          <div>
+          <div className={styles.column}>
+            <div className={styles.header}>{header}</div>
+            <ContentsRow items={items} />
             <article className={styles.doc}>{sections}</article>
-            <nav aria-label="Other legal documents" className="mt-16 border-t border-black/[0.08] pt-8">
+            <nav aria-label="Other legal documents" className="mt-16 border-t border-[color:var(--line)] pt-8">
               <ul className="flex flex-wrap gap-2">
                 {RELATED.filter((l) => l.href !== current).map((l) => (
                   <li key={l.href}>
                     <a
                       href={l.href}
-                      className="inline-flex h-10 items-center rounded-full bg-[#F4F5F7] px-4 text-[15px] text-[#0F0F1A] transition-colors duration-180 hover:bg-[#E9EBEF]"
+                      className="inline-flex h-10 items-center rounded-full bg-[var(--chip)] px-4 text-[15px] text-[color:var(--ink)] transition-opacity duration-180 hover:opacity-80"
                     >
                       {l.label}
                     </a>
@@ -89,9 +99,9 @@ export function LegalPage({ current, children }: { current: string; children: Re
               </ul>
             </nav>
           </div>
-        </div>
-      </main>
-      <HomeFooter />
+        </main>
+        <HomeFooter themed />
+      </div>
     </div>
   );
 }

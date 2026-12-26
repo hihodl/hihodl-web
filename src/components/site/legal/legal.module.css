@@ -1,23 +1,98 @@
-/* Privacy and Terms: plain h1, h2, h3, p, ul and li, in the new site's ink. */
+/*
+ * Privacy and Terms: plain h1, h2, h3, p, ul and li, in the look the reader
+ * picked (t/[token]/palette.ts). --read is the ink of long text: brighter than
+ * --sub, which is too faint for pages of text on Lake's lightest band.
+ */
+
+.page {
+  --read: #edf2f6;
+  overflow-anchor: none;
+}
+
+.page[data-theme="light"] {
+  --read: #3a3a3c;
+}
+
+.page[data-theme="dark"] {
+  --read: #d1d1d6;
+}
+
+.layout {
+  margin: 0 auto;
+  max-width: 1160px;
+  padding: 112px 16px 80px;
+}
+
+.column {
+  min-width: 0;
+}
+
+.contents {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    padding: 144px 32px 112px;
+  }
+}
+
+/* The list and the text sit together in the middle; closed, the text alone. */
+@media (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 760px);
+    justify-content: center;
+    gap: 56px;
+  }
+
+  .contents {
+    display: block;
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    margin-left: -12px;
+  }
+
+  .page[data-contents="closed"] .layout {
+    grid-template-columns: minmax(0, 860px);
+  }
+
+  .page[data-contents="closed"] .contents {
+    display: none;
+  }
+}
+
+.header {
+  margin-bottom: 40px;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    margin-bottom: 64px;
+  }
+}
 
 .header h1 {
   font-size: clamp(44px, 7vw, 76px);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.04em;
-  color: #0f0f1a;
+  color: var(--ink);
 }
 
 .header p {
   margin-top: 20px;
   font-size: 17px;
-  color: #5f6975;
+  color: var(--read);
 }
 
 .doc {
   font-size: 17px;
   line-height: 1.65;
-  color: #3f4a55;
+  color: var(--read);
   overflow-wrap: break-word;
 }
 
@@ -28,7 +103,7 @@
 .doc section + section {
   margin-top: 56px;
   padding-top: 56px;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid var(--line);
 }
 
 .doc h2 {
@@ -36,7 +111,7 @@
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  color: #0f0f1a;
+  color: var(--ink);
 }
 
 .doc h3 {
@@ -45,7 +120,7 @@
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
-  color: #0f0f1a;
+  color: var(--ink);
 }
 
 .doc p,
@@ -72,18 +147,18 @@
 }
 
 .doc li::marker {
-  color: #aeb6c2;
+  color: var(--dim);
 }
 
 .doc strong {
   font-weight: 600;
-  color: #0f0f1a;
+  color: var(--ink);
 }
 
 .doc a {
-  color: #0f0f1a;
+  color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: rgba(15, 15, 26, 0.3);
+  text-decoration-color: var(--dim);
   text-underline-offset: 3px;
   transition: text-decoration-color 180ms ease-out;
 }
@@ -97,7 +172,8 @@
   margin-top: 20px;
   padding: 20px 24px;
   border-radius: 20px;
-  background: #f4f5f7;
+  border: 1px solid var(--line);
+  background: var(--card);
 }
 
 .doc [data-card] p {
@@ -106,7 +182,7 @@
 
 .doc [data-card] p:first-child {
   font-weight: 600;
-  color: #0f0f1a;
+  color: var(--ink);
 }
 
 @media (min-width: 768px) {
