@@ -332,5 +332,16 @@
   "page.backgroundFailed": "Kaydedilemedi. Tekrar dene.",
   "page.backgroundGradients": "Geçişler",
   "page.backgroundColours": "Renkler",
-  "page.backgroundDone": "Tamam"
+  "page.backgroundDone": "Tamam",
+  "trip.sum": "{flight} + {stay}: toplam {total}.",
+  "trip.sumEach": "{flight} + {stay}: toplam {total}, kişi başı {each}.",
+  "trip.headDirect": "{amount} farkla aktarmasız uçuş",
+  "trip.headShorter": "{amount} farkla {time} daha kısa yolculuk",
+  "trip.headBag": "{amount} farkla kabin bagajı dahil",
+  "trip.headCheapestDirect": "En ucuz uçuş aktarmasız: {amount}",
+  "trip.headCheapestFlight": "En ucuz uçuş: {amount}",
+  "trip.headTopCheapest": "En yüksek puanlı yer aynı zamanda en ucuzu",
+  "trip.headTopRated": "En yüksek puanlı, geceliği {amount}",
+  "trip.headCheapestStay": "En ucuzu, geceliği {amount}",
+  "trip.kept": "Dikkate aldıklarımız"
 }

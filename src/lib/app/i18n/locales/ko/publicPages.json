@@ -332,5 +332,16 @@
   "page.backgroundFailed": "저장하지 못했어요. 다시 시도해 주세요.",
   "page.backgroundGradients": "그라데이션",
   "page.backgroundColours": "색상",
-  "page.backgroundDone": "완료"
+  "page.backgroundDone": "완료",
+  "trip.sum": "{flight} + {stay}: 총 {total}.",
+  "trip.sumEach": "{flight} + {stay}: 총 {total}, 1인당 {each}.",
+  "trip.headDirect": "{amount} 더 내면 직항",
+  "trip.headShorter": "{amount} 더 내면 이동 시간 {time} 단축",
+  "trip.headBag": "{amount} 더 내면 기내 수하물 포함",
+  "trip.headCheapestDirect": "가장 저렴한 항공편이 직항: {amount}",
+  "trip.headCheapestFlight": "가장 저렴한 항공편: {amount}",
+  "trip.headTopCheapest": "평점이 가장 높고 가격도 가장 저렴한 곳",
+  "trip.headTopRated": "평점이 가장 높은 곳, 1박 {amount}",
+  "trip.headCheapestStay": "가장 저렴한 곳, 1박 {amount}",
+  "trip.kept": "고려한 점"
 }

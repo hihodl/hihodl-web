@@ -1,6 +1,6 @@
 /** npx sucrase-node src/lib/trip-page/view.check.ts */
 import { contrast, groundOf } from "./tint";
-import { NAME_RE, dayRouteUrl, ideasOf, votesOpen, bringOf, isSearching, nextStepOf, onlyFlights, orderStays, routeOf, timeOf, type StayOption, type TripStep, dayOf, daysLater, daysOf, mapUrl, orderFlights, photoAt, skyOf, stillOpen, wallClock, type FlightOption, type TripItem } from "./view";
+import { NAME_RE, flightConclusion, stayConclusion, dayRouteUrl, ideasOf, votesOpen, bringOf, isSearching, nextStepOf, onlyFlights, orderStays, routeOf, timeOf, type StayOption, type TripStep, dayOf, daysLater, daysOf, mapUrl, orderFlights, photoAt, skyOf, stillOpen, wallClock, type FlightOption, type TripItem } from "./view";
 
 let fails = 0;
 function eq(name: string, a: unknown, b: unknown) {
@@ -77,6 +77,20 @@ eq("a day's route: only stops with an address, walking when every way is a walk"
 ], [null, true, true]);
 eq("names: letters only", ["Laura", "José María", "O'Neil", "李雷", "a@b", "http://x", "Laura!", "x".repeat(25)].map((n) => NAME_RE.test(n)), [true, true, true, true, false, false, false, false]);
 eq("an older server: no ideas, no votes", [ideasOf({}, "eat"), votesOpen({})], [[], false]);
+
+const why = (o: object) => ({ more: 48, direct: false, minutesLess: null, cabinBag: false, ...o });
+const said = (a: FlightOption, b: FlightOption, items: TripItem[] = []) => flightConclusion({ items, options: opts([a, b], []) })?.key ?? null;
+eq("the flights' title says why, and only what is true", [
+  said({ ...f(168, []), recommended: true, why: why({ direct: true, cabinBag: true }) }, f(120, [])),
+  said({ ...f(168, []), recommended: true, why: why({ minutesLess: 90 }) }, f(120, [])),
+  said({ ...f(168, []), recommended: true, why: null }, f(120, [])),
+  said({ ...f(100, []), recommended: true, out: { ...leg, stops: 0 }, back: null }, f(120, [])),
+  said({ ...f(100, []), recommended: true, out: { ...leg, stops: 1 }, back: null }, f(120, [])),
+  said({ ...f(100, []), recommended: true }, f(120, []), [item({ kind: "flight" })]),
+], ["headDirect", "headShorter", null, "headCheapestDirect", "headCheapestFlight", null]);
+const slept = (labels: string[]) => stayConclusion({ items: [], options: opts([], [st("a", { recommended: true, labels }), st("b")]) })?.key ?? null;
+eq("and the place's", [slept(["cheapest", "top_rated"]), slept(["top_rated"]), slept(["cheapest"]), slept([])], ["headTopCheapest", "headTopRated", "headCheapestStay", null]);
+eq("one option is no comparison", flightConclusion({ items: [], options: opts([{ ...f(1, []), recommended: true }], []) }), null);
 
 if (fails) process.exit(1);
 console.log("all good");

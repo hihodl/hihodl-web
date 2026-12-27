@@ -332,5 +332,16 @@
   "page.backgroundFailed": "保存できませんでした。もう一度お試しください。",
   "page.backgroundGradients": "グラデーション",
   "page.backgroundColours": "カラー",
-  "page.backgroundDone": "完了"
+  "page.backgroundDone": "完了",
+  "trip.sum": "{flight} + {stay}: 合計{total}。",
+  "trip.sumEach": "{flight} + {stay}: 合計{total}、1人{each}。",
+  "trip.headDirect": "あと{amount}で直行便",
+  "trip.headShorter": "あと{amount}で移動が{time}短縮",
+  "trip.headBag": "あと{amount}で機内持ち込み手荷物つき",
+  "trip.headCheapestDirect": "最安の便は直行便：{amount}",
+  "trip.headCheapestFlight": "最安の便：{amount}",
+  "trip.headTopCheapest": "評価が一番高く、一番安い宿",
+  "trip.headTopRated": "評価が一番高い宿、1泊{amount}",
+  "trip.headCheapestStay": "一番安い宿、1泊{amount}",
+  "trip.kept": "考慮したこと"
 }

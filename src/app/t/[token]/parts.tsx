@@ -506,7 +506,7 @@ export function DayStep({ step: s }: { step: TripStep }) {
 // ── food and plans ──────────────────────────────────────────────────────────
 
 const DIETS: Record<string, string> = { gluten_free: "dietGlutenFree", vegan: "dietVegan", vegetarian: "dietVegetarian", halal: "dietHalal", kosher: "dietKosher" };
-const dietText = (i: TripItem) => (i.facts.diet && DIETS[i.facts.diet] ? t(`publicPages.trip.${DIETS[i.facts.diet]}` as "publicPages.trip.dietVegan") : null);
+export const dietText = (i: TripItem) => (i.facts.diet && DIETS[i.facts.diet] ? t(`publicPages.trip.${DIETS[i.facts.diet]}` as "publicPages.trip.dietVegan") : null);
 
 export function Place({ item: i }: { item: TripItem }) {
   const map = mapUrl(i);

@@ -12,8 +12,9 @@ const MOODS: readonly PageMood[] = ["calm", "bold", "editorial"];
  * A whole page: its cover, then its sections, each a small caps label, a
  * plain sentence for a heading and its blocks. The look comes from the
  * page's theme: the mood sets the type scale and rhythm, the tonal palette
- * colours the marks by rank (style.ts), and the cover is glass over
- * the page's ground, never a colour or a photo of its own (Alex, 22-Dec-2026).
+ * colours the marks by rank (style.ts), and the cover is a photo the page
+ * already shows (page.cover, Alex, 27-Dec-2026) or, without one, glass over the
+ * page's ground.
  * `meta`: the line under the title (when the numbers were read). `foot`: what
  * comes after the last section. `path`: where the page is ("/@ana/boda"), so
  * a hotel on it opens its own sheet; without it (the gallery) it opens nothing.
@@ -21,7 +22,11 @@ const MOODS: readonly PageMood[] = ["calm", "bold", "editorial"];
 
 export function PageDoc({ page, meta, foot, anchor, path }: { page: PageView; meta?: ReactNode; foot?: ReactNode; anchor?: string; path?: string }) {
   const mood: PageMood = MOODS.includes(page.theme?.mood) ? page.theme.mood : "calm";
-  const sections = (Array.isArray(page.sections) ? page.sections : []).filter((s) => s && Array.isArray(s.blocks));
+  const sections = (Array.isArray(page.sections) ? page.sections : [])
+    .filter((s) => s && Array.isArray(s.blocks))
+    // The photo on top is not shown again below, unless it has words of its own.
+    .map((s) => ({ ...s, blocks: s.blocks.filter((b) => !(b.type === "photo" && !b.caption && !!page.cover && b.url === page.cover.url)) }))
+    .filter((s) => s.blocks.length || s.heading);
   return (
     <article
       id={anchor}
@@ -91,15 +96,39 @@ const keepDot = (title: string) => title.replace(/ · /g, "\u00a0· ");
 
 // ── the cover ───────────────────────────────────────────────────────────────
 
+/** A web address a photo may come from: https only. */
+const photoOf = (page: PageView) => (page.cover && /^https:\/\//i.test(page.cover.url) ? page.cover : null);
+
+function CoverPhoto({ cover }: { cover: { url: string; credit: string | null } }) {
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a photo the page already shows, from its own address */}
+      <img src={cover.url} alt="" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,16,24,0.05)_20%,rgba(8,16,24,0.88)_100%)]" />
+      {cover.credit ? (
+        <p dir="auto" className="absolute end-4 top-3 max-w-[60%] truncate text-[10px] font-semibold text-white/75">
+          {cover.credit}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
 function Cover({ page, mood, meta }: { page: PageView; mood: PageMood; meta?: ReactNode }) {
   const sub = page.subtitle ? (
     <p dir="auto" className={`text-[16px] font-bold ${mood === "editorial" ? "pg-serif text-[21px] !font-light" : ""}`}>
       {page.subtitle}
     </p>
   ) : null;
+  const cover = photoOf(page);
   if (mood === "editorial") {
     return (
       <header className="pt-4">
+        {cover ? (
+          <div data-build className="relative mb-7 aspect-[16/10] w-full overflow-hidden rounded-[24px] sm:mb-9 sm:aspect-[21/9]">
+            <CoverPhoto cover={cover} />
+          </div>
+        ) : null}
         <div data-build>
           {sub ? <div className="text-[color:var(--sub)]">{sub}</div> : null}
           <h1 dir="auto" className="pg-h1 mt-3 max-w-[14ch]">
@@ -115,14 +144,15 @@ function Cover({ page, mood, meta }: { page: PageView; mood: PageMood; meta?: Re
   return (
     <header
       data-build
-      className={`relative flex flex-col justify-end overflow-hidden border border-[var(--line)] bg-[var(--card)] backdrop-blur-xl ${bold ? "min-h-[360px] rounded-[34px] p-5 sm:min-h-[440px] sm:p-9" : "min-h-[260px] rounded-[28px] p-5 sm:min-h-[320px] sm:p-8"}`}
+      className={`relative flex flex-col justify-end overflow-hidden border border-[var(--line)] bg-[var(--card)] backdrop-blur-xl ${bold ? "min-h-[360px] rounded-[34px] p-5 sm:min-h-[440px] sm:p-9" : "min-h-[260px] rounded-[28px] p-5 sm:min-h-[320px] sm:p-8"} ${cover ? "text-white" : ""}`}
     >
+      {cover ? <CoverPhoto cover={cover} /> : null}
       <div className="relative">
-        {sub ? <div className="text-[color:var(--sub)]">{sub}</div> : null}
+        {sub ? <div className={cover ? "text-white/90" : "text-[color:var(--sub)]"}>{sub}</div> : null}
         <h1 dir="auto" className={`pg-h1 mt-2 ${bold ? "max-w-[11ch]" : "max-w-[16ch]"}`}>
           {keepDot(page.title)}
         </h1>
-        {meta ? <div className="mt-4 text-[12.5px] font-semibold text-[color:var(--dim)]">{meta}</div> : null}
+        {meta ? <div className={`mt-4 text-[12.5px] font-semibold ${cover ? "text-white/80" : "text-[color:var(--dim)]"}`}>{meta}</div> : null}
       </div>
     </header>
   );

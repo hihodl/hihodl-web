@@ -249,6 +249,32 @@ const suggested = <T extends { recommended?: boolean; picked: boolean }>(list: r
 export const suggestedFlight = (trip: Pick<SharedTrip, "options">) => suggested(trip.options?.flights?.options);
 export const suggestedStay = (trip: Pick<SharedTrip, "options">) => suggested(trip.options?.stays?.options);
 
+/** What a section concludes, for its title to say (27-Dec-2026). `key` is the words' (`trip.<key>`). */
+export type Conclusion = { key: "headDirect" | "headShorter" | "headBag" | "headCheapestDirect" | "headCheapestFlight" | "headTopCheapest" | "headTopRated" | "headCheapestStay"; amount: number; minutes?: number };
+
+/** The suggested flight against the rest: only what the options show. Null with nothing to compare, or one already booked. The app says the same (tripPageView.ts). */
+export function flightConclusion(trip: Pick<SharedTrip, "items" | "options">): Conclusion | null {
+  const all = trip.options?.flights?.options ?? [];
+  const o = suggestedFlight(trip);
+  if (!o || all.length < 2 || trip.items.some((i) => GETTING_THERE.has(i.kind))) return null;
+  if (o.why?.direct) return { key: "headDirect", amount: o.why.more };
+  if (o.why?.minutesLess) return { key: "headShorter", amount: o.why.more, minutes: o.why.minutesLess };
+  if (o.why?.cabinBag) return { key: "headBag", amount: o.why.more };
+  if (all.some((x) => x.amount < o.amount)) return null;
+  return { key: o.out.stops === 0 && (!o.back || o.back.stops === 0) ? "headCheapestDirect" : "headCheapestFlight", amount: o.amount };
+}
+
+/** The same for the place to stay. */
+export function stayConclusion(trip: Pick<SharedTrip, "items" | "options">): Conclusion | null {
+  const all = trip.options?.stays?.options ?? [];
+  const o = suggestedStay(trip);
+  if (!o || all.length < 2 || trip.items.some((i) => i.kind === "stay")) return null;
+  const amount = o.perNight ?? o.amount / Math.max(1, o.nights);
+  const top = !!o.labels?.includes("top_rated");
+  const cheap = !!o.labels?.includes("cheapest");
+  return top && cheap ? { key: "headTopCheapest", amount } : top ? { key: "headTopRated", amount } : cheap ? { key: "headCheapestStay", amount } : null;
+}
+
 /** "Madrid → Rome": from the flight booked, else the suggested one. */
 export function routeOf(trip: Pick<SharedTrip, "items" | "options">): { from: string; to: string } | null {
   const booked = trip.items.find((i) => i.kind === "flight" && i.from && i.to);

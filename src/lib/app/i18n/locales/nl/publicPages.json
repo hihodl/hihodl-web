@@ -332,5 +332,16 @@
   "page.backgroundFailed": "Niet opgeslagen. Probeer het opnieuw.",
   "page.backgroundGradients": "Verlopen",
   "page.backgroundColours": "Kleuren",
-  "page.backgroundDone": "Klaar"
+  "page.backgroundDone": "Klaar",
+  "trip.sum": "{flight} + {stay}: {total} in totaal.",
+  "trip.sumEach": "{flight} + {stay}: {total} in totaal, {each} per persoon.",
+  "trip.headDirect": "Rechtstreeks vliegen voor {amount} meer",
+  "trip.headShorter": "{time} minder reistijd voor {amount} meer",
+  "trip.headBag": "Handbagage inbegrepen voor {amount} meer",
+  "trip.headCheapestDirect": "De goedkoopste vlucht is rechtstreeks: {amount}",
+  "trip.headCheapestFlight": "De goedkoopste vlucht: {amount}",
+  "trip.headTopCheapest": "De best beoordeelde is ook de goedkoopste",
+  "trip.headTopRated": "De best beoordeelde, voor {amount} per nacht",
+  "trip.headCheapestStay": "De goedkoopste, voor {amount} per nacht",
+  "trip.kept": "Waar we rekening mee hielden"
 }

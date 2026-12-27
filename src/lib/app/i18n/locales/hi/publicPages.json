@@ -332,5 +332,16 @@
   "page.backgroundFailed": "सेव नहीं हुआ। फिर से कोशिश करें।",
   "page.backgroundGradients": "ग्रेडिएंट",
   "page.backgroundColours": "रंग",
-  "page.backgroundDone": "हो गया"
+  "page.backgroundDone": "हो गया",
+  "trip.sum": "{flight} + {stay}: कुल {total}।",
+  "trip.sumEach": "{flight} + {stay}: कुल {total}, हर एक के {each}।",
+  "trip.headDirect": "{amount} ज़्यादा में सीधी उड़ान",
+  "trip.headShorter": "{amount} ज़्यादा में {time} कम सफ़र",
+  "trip.headBag": "{amount} ज़्यादा में केबिन बैग शामिल",
+  "trip.headCheapestDirect": "सबसे सस्ती उड़ान सीधी है: {amount}",
+  "trip.headCheapestFlight": "सबसे सस्ती उड़ान: {amount}",
+  "trip.headTopCheapest": "सबसे अच्छी रेटिंग वाली जगह सबसे सस्ती भी है",
+  "trip.headTopRated": "सबसे अच्छी रेटिंग, {amount} प्रति रात",
+  "trip.headCheapestStay": "सबसे सस्ती, {amount} प्रति रात",
+  "trip.kept": "हमने किन बातों का ध्यान रखा"
 }

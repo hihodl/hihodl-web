@@ -332,5 +332,16 @@
   "page.backgroundFailed": "Haijahifadhiwa. Jaribu tena.",
   "page.backgroundGradients": "Mchanganyiko wa rangi",
   "page.backgroundColours": "Rangi",
-  "page.backgroundDone": "Tayari"
+  "page.backgroundDone": "Tayari",
+  "trip.sum": "{flight} + {stay}: jumla {total}.",
+  "trip.sumEach": "{flight} + {stay}: jumla {total}, {each} kila mtu.",
+  "trip.headDirect": "Ndege ya moja kwa moja kwa {amount} zaidi",
+  "trip.headShorter": "Safari fupi kwa {time}, kwa {amount} zaidi",
+  "trip.headBag": "Pamoja na begi la mkononi kwa {amount} zaidi",
+  "trip.headCheapestDirect": "Ndege ya bei nafuu zaidi ni ya moja kwa moja: {amount}",
+  "trip.headCheapestFlight": "Ndege ya bei nafuu zaidi: {amount}",
+  "trip.headTopCheapest": "Yenye alama za juu zaidi pia ni ya bei nafuu zaidi",
+  "trip.headTopRated": "Yenye alama za juu zaidi, {amount} kwa usiku",
+  "trip.headCheapestStay": "Ya bei nafuu zaidi, {amount} kwa usiku",
+  "trip.kept": "Tuliyozingatia"
 }

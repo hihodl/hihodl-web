@@ -332,5 +332,16 @@
   "page.backgroundFailed": "Non salvato. Riprova.",
   "page.backgroundGradients": "Sfumature",
   "page.backgroundColours": "Colori",
-  "page.backgroundDone": "Fatto"
+  "page.backgroundDone": "Fatto",
+  "trip.sum": "{flight} + {stay}: {total} in tutto.",
+  "trip.sumEach": "{flight} + {stay}: {total} in tutto, {each} a testa.",
+  "trip.headDirect": "Volo diretto per {amount} in più",
+  "trip.headShorter": "{time} di viaggio in meno per {amount} in più",
+  "trip.headBag": "Bagaglio a mano incluso per {amount} in più",
+  "trip.headCheapestDirect": "Il volo più economico è diretto: {amount}",
+  "trip.headCheapestFlight": "Il volo più economico: {amount}",
+  "trip.headTopCheapest": "Il più apprezzato è anche il più economico",
+  "trip.headTopRated": "Il più apprezzato, a {amount} a notte",
+  "trip.headCheapestStay": "Il più economico, a {amount} a notte",
+  "trip.kept": "Di cosa abbiamo tenuto conto"
 }

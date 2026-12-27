@@ -107,6 +107,8 @@ export type PageView = {
   /** ground: what the page sits on in its HOLD look, picked by its maker only (grounds.ts). */
   theme: { mood: PageMood; accent: string; ground?: PageGround };
   sections: PageSection[];
+  /** The photo on top, one the page already shows, and whose it is. Absent: only words. */
+  cover?: { url: string; credit: string | null };
   /** Options are still arriving: these words, in the page's language, take the line under the title and the page reads itself again. */
   finding?: string;
 };

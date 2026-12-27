@@ -332,5 +332,16 @@
   "page.backgroundFailed": "Impossible d'enregistrer. Réessayez.",
   "page.backgroundGradients": "Dégradés",
   "page.backgroundColours": "Couleurs",
-  "page.backgroundDone": "OK"
+  "page.backgroundDone": "OK",
+  "trip.sum": "{flight} + {stay}: {total} au total.",
+  "trip.sumEach": "{flight} + {stay}: {total} au total, {each} chacun.",
+  "trip.headDirect": "Vol direct pour {amount} de plus",
+  "trip.headShorter": "{time} de trajet en moins pour {amount} de plus",
+  "trip.headBag": "Bagage cabine inclus pour {amount} de plus",
+  "trip.headCheapestDirect": "Le vol le moins cher est direct : {amount}",
+  "trip.headCheapestFlight": "Le vol le moins cher : {amount}",
+  "trip.headTopCheapest": "Le mieux noté est aussi le moins cher",
+  "trip.headTopRated": "Le mieux noté, à {amount} la nuit",
+  "trip.headCheapestStay": "Le moins cher, à {amount} la nuit",
+  "trip.kept": "Ce que nous avons pris en compte"
 }
