@@ -9,6 +9,7 @@ import {
   bringOf,
   dayRouteUrl,
   daysOf,
+  flightConclusion,
   ideasOf,
   isSearching,
   nextStepOf,
@@ -18,8 +19,12 @@ import {
   photoAt,
   routeOf,
   skyOf,
+  stayConclusion,
   stillOpen,
+  suggestedFlight,
+  suggestedStay,
   wallClock,
+  type Conclusion,
   type NextStep,
   type SharedTrip,
 } from "@/lib/trip-page/view";
@@ -27,9 +32,9 @@ import {
 import { OpenInHold } from "./OpenInHold";
 import { SectionNav } from "./SectionNav";
 import { ThemeSwitch } from "./ThemeSwitch";
-import { AsOf, Before, Booked, CARD, CTA, CompareStays, DIM, DayItem, DayStep, Flight, Idea, Notice, OtherFlights, PLAIN, Place, QUIET, SUB, Searching, SkyIcon, Stay, ToBring } from "./parts";
+import { AsOf, Before, Booked, CARD, CTA, CompareStays, DIM, DayItem, DayStep, Flight, Idea, Notice, OtherFlights, PLAIN, Place, QUIET, SUB, Searching, SkyIcon, Stay, ToBring, dietText } from "./parts";
 import { VoteBoard } from "./Votes";
-import { CLOCK, SHORT_DAY, clock, clockText, dayText, degrees, fmt, money, rangeOf } from "./words";
+import { CLOCK, SHORT_DAY, clock, clockText, dayText, degrees, fmt, money, rangeOf, span } from "./words";
 
 export const titleOf = (trip: SharedTrip) => trip.name || trip.place || t("publicPages.trip.untitled");
 
@@ -49,7 +54,8 @@ export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
   const nights = trip.startsOn && trip.endsOn ? Math.round((Date.parse(trip.endsOn) - Date.parse(trip.startsOn)) / 86_400_000) : 0;
   const facts = [rangeOf(trip), nights > 0 ? t("publicPages.trip.nights", { count: nights }) : null, trip.people > 1 ? t("publicPages.trip.people", { count: trip.people }) : null].filter(Boolean).join(" · ");
   const searching = isSearching(trip, "flight") || isSearching(trip, "stay");
-  const aside = !!next || !!options?.summary || !!trip.joinUrl;
+  const aside = !!next || !!trip.joinUrl;
+  const sum = sumOf(trip);
 
   const counts = Array.from({ length: 41 }, (_, n) => t("publicPages.trip.votes", { count: n }));
   return (
@@ -83,6 +89,11 @@ export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
                 {titleOf(trip)}
               </h1>
               {facts ? <p className={`mt-1.5 text-[16px] font-bold ${trip.cover ? "text-[#E3EAF0]" : SUB}`}>{facts}</p> : null}
+              {sum ? (
+                <p dir="auto" className="mt-2.5 max-w-[34ch] text-[17px] font-bold leading-[24px] tabular-nums sm:text-[19px] sm:leading-[27px]">
+                  {sum}
+                </p>
+              ) : null}
               {open.length ? (
                 <p className={`mt-1 text-[15px] font-bold ${trip.cover ? "text-[#E3EAF0]" : SUB}`}>
                   {t("publicPages.trip.toChoose", { what: listText(open.map((o) => t(o === "flight" ? "publicPages.trip.whatFlight" : "publicPages.trip.whatStay"))) })}
@@ -93,7 +104,6 @@ export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
           {aside ? (
             <div className="flex flex-col gap-3">
               {next ? <Next step={next} currency={options?.currency ?? "EUR"} token={token} /> : null}
-              {options?.summary ? <Totals trip={trip} /> : null}
               {trip.joinUrl ? (
                 <a href={trip.joinUrl} rel="noreferrer" className={PLAIN}>
                   {t("publicPages.trip.join")}
@@ -110,6 +120,9 @@ export function Trip({ trip, token }: { trip: SharedTrip; token: string }) {
             {" / Unsplash"}
           </p>
         ) : null}
+
+        {options?.summary ? <Figures trip={trip} /> : null}
+        <Kept trip={trip} />
 
         {trip.items.length || options || searching ? null : <p className={`${CARD} mt-4 px-4 py-4 text-[15px] leading-[21px] ${SUB}`}>{t("publicPages.trip.empty")}</p>}
 
@@ -166,18 +179,10 @@ function sectionsOf(trip: SharedTrip, token: string): Section[] {
 
   if (rides.length || options?.flights || findingFlights) {
     const [first, ...rest] = orderFlights(options?.flights?.options ?? []);
-    const { after, before } = options?.hours ?? { after: null, before: null };
-    const hours =
-      after && before
-        ? t("publicPages.trip.leavesBetween", { from: clockText(after), to: clockText(before) })
-        : after
-          ? t("publicPages.trip.leavesAfter", { time: clockText(after) })
-          : before
-            ? t("publicPages.trip.leavesBefore", { time: clockText(before) })
-            : null;
     out.push({
       id: "getting-there",
-      title: t(onlyFlights(trip) ? "publicPages.trip.flights" : "publicPages.trip.gettingThere"),
+      title: concluded(flightConclusion(trip), prices.currency) ?? t(onlyFlights(trip) ? "publicPages.trip.flights" : "publicPages.trip.gettingThere"),
+      nav: t(onlyFlights(trip) ? "publicPages.trip.flights" : "publicPages.trip.gettingThere"),
       body: (
         <>
           {rides.map((i, n) => (
@@ -185,7 +190,6 @@ function sectionsOf(trip: SharedTrip, token: string): Section[] {
           ))}
           {first ? (
             <>
-              {hours ? <Notice icon="clock">{hours}</Notice> : null}
               <Flight option={first} madeBy={madeBy} {...prices} />
               <OtherFlights options={rest} madeBy={madeBy} {...prices} />
               {trip.watching ? <Notice icon="bell">{t("publicPages.trip.watching")}</Notice> : null}
@@ -202,7 +206,7 @@ function sectionsOf(trip: SharedTrip, token: string): Section[] {
     const [first, ...rest] = orderStays(options?.stays?.options ?? []);
     out.push({
       id: "stay",
-      title: t("publicPages.trip.stay"),
+      title: concluded(stayConclusion(trip), prices.currency) ?? t("publicPages.trip.stay"),
       nav: t("publicPages.trip.lodging"),
       body: (
         <>
@@ -353,25 +357,68 @@ function Next({ step, currency, token }: { step: NextStep; currency: string; tok
   );
 }
 
-/** What the suggested flight and place come to. Only while both are still to choose: the server sends it only then. */
-function Totals({ trip }: { trip: SharedTrip }) {
+/** What the suggested flight and place come to, in three figures. Only while both are still to choose: the server sends it only then. */
+function Figures({ trip }: { trip: SharedTrip }) {
   const { summary: s, currency, people } = trip.options!;
   if (!s) return null;
-  const row = (name: string, amount: number, strong = false) => (
-    <div className={`flex items-baseline justify-between gap-3 ${strong ? "text-[17px] font-extrabold" : `text-[14.5px] font-bold`}`}>
-      <dt className={strong ? undefined : SUB}>{name}</dt>
-      <dd className="tabular-nums">{money(amount, currency)}</dd>
+  const figure = (amount: number, name: string, strong = false) => (
+    <div className="flex min-w-0 flex-1 flex-col-reverse justify-end px-3 first:ps-1 last:pe-1 sm:px-6 [&+&]:border-s [&+&]:border-[var(--hair)]">
+      <dt dir="auto" className={`mt-0.5 text-[12.5px] leading-[17px] sm:text-[14.5px] sm:leading-[20px] ${strong ? "font-bold" : ""} ${SUB}`}>
+        {name}
+      </dt>
+      <dd className="text-[22px] font-extrabold leading-[28px] tracking-[-0.6px] tabular-nums sm:text-[34px] sm:leading-[40px] sm:tracking-[-1px]">{money(amount, currency)}</dd>
     </div>
   );
   return (
-    <section className={`${CARD} p-5`}>
-      <dl className="flex flex-col gap-2">
-        {row(t("publicPages.trip.flight"), s.flight)}
-        {row(`${t("publicPages.trip.lodging")}, ${t("publicPages.trip.nights", { count: s.nights })}`, s.stay)}
-        <div className="border-t border-[var(--hair)] pt-2">{row(t("publicPages.trip.total"), s.total, true)}</div>
-        {people > 1 ? row(t("publicPages.trip.perPerson"), s.each) : null}
+    <section className="mt-5 sm:mt-7">
+      <dl className="flex">
+        {figure(s.flight, suggestedFlight(trip)?.airline ?? t("publicPages.trip.flight"))}
+        {figure(s.stay, `${suggestedStay(trip)?.name ?? t("publicPages.trip.lodging")}, ${t("publicPages.trip.nights", { count: s.nights })}`)}
+        {figure(s.total, [t("publicPages.trip.total"), people > 1 ? t("publicPages.trip.each", { amount: money(s.each, currency) }) : null].filter(Boolean).join(" · "), true)}
       </dl>
-      <p className={`mt-2.5 text-[12.5px] leading-[17px] ${DIM}`}>{t("publicPages.trip.summaryNote")}</p>
+      <p className={`mt-3 px-1 text-[12.5px] leading-[17px] ${DIM}`}>{t("publicPages.trip.summaryNote")}</p>
+    </section>
+  );
+}
+
+/** The plan in one line, on the photo. */
+function sumOf(trip: SharedTrip): string | null {
+  const s = trip.options?.summary;
+  const stay = suggestedStay(trip)?.name;
+  if (!s || !stay) return null;
+  const { currency, people } = trip.options!;
+  const v = { flight: suggestedFlight(trip)?.airline ?? t("publicPages.trip.flight"), stay, total: money(s.total, currency), each: money(s.each, currency) };
+  return people > 1 ? t("publicPages.trip.sumEach", v) : t("publicPages.trip.sum", v);
+}
+
+/** A section's title: what it concludes, or its name when there is nothing to say. */
+const concluded = (c: Conclusion | null, currency: string): string | null => (c ? t(`publicPages.trip.${c.key}`, { amount: money(c.amount, currency), time: span(c.minutes ?? null) ?? "" }) : null);
+
+/** What was asked for and shaped the plan. A diet is the restaurant's, never whose it is. */
+function Kept({ trip }: { trip: SharedTrip }) {
+  const { after, before } = trip.options?.hours ?? { after: null, before: null };
+  const hours =
+    after && before
+      ? t("publicPages.trip.leavesBetween", { from: clockText(after), to: clockText(before) })
+      : after
+        ? t("publicPages.trip.leavesAfter", { time: clockText(after) })
+        : before
+          ? t("publicPages.trip.leavesBefore", { time: clockText(before) })
+          : null;
+  const diets = trip.items.flatMap((i) => {
+    const diet = i.kind === "restaurant" ? dietText(i) : null;
+    return diet ? [`${diet}: ${i.title}`] : [];
+  });
+  if (!hours && !diets.length) return null;
+  return (
+    <section className={`${CARD} mt-3 flex flex-col gap-2.5 p-5`}>
+      <h2 className="text-[16.5px] font-extrabold">{t("publicPages.trip.kept")}</h2>
+      {hours ? <Notice icon="clock">{hours}</Notice> : null}
+      {diets.map((d) => (
+        <p key={d} dir="auto" className={`px-1 text-[14.5px] leading-[20px] ${SUB}`}>
+          {d}
+        </p>
+      ))}
     </section>
   );
 }

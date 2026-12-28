@@ -332,5 +332,16 @@
   "page.backgroundFailed": "没能保存，请重试。",
   "page.backgroundGradients": "渐变",
   "page.backgroundColours": "颜色",
-  "page.backgroundDone": "完成"
+  "page.backgroundDone": "完成",
+  "trip.sum": "{flight} + {stay}: 共 {total}。",
+  "trip.sumEach": "{flight} + {stay}: 共 {total}，每人 {each}。",
+  "trip.headDirect": "多付 {amount} 即可直飞",
+  "trip.headShorter": "多付 {amount}，路上少花 {time}",
+  "trip.headBag": "多付 {amount} 含手提行李",
+  "trip.headCheapestDirect": "最便宜的航班就是直飞：{amount}",
+  "trip.headCheapestFlight": "最便宜的航班：{amount}",
+  "trip.headTopCheapest": "评分最高，也最便宜",
+  "trip.headTopRated": "评分最高，每晚 {amount}",
+  "trip.headCheapestStay": "最便宜，每晚 {amount}",
+  "trip.kept": "我们考虑了这些"
 }

@@ -332,5 +332,16 @@
   "page.backgroundFailed": "บันทึกไม่สำเร็จ ลองอีกครั้ง",
   "page.backgroundGradients": "ไล่สี",
   "page.backgroundColours": "สี",
-  "page.backgroundDone": "เสร็จ"
+  "page.backgroundDone": "เสร็จ",
+  "trip.sum": "{flight} + {stay}: รวม {total}",
+  "trip.sumEach": "{flight} + {stay}: รวม {total} คนละ {each}",
+  "trip.headDirect": "บินตรง จ่ายเพิ่ม {amount}",
+  "trip.headShorter": "เดินทางสั้นลง {time} จ่ายเพิ่ม {amount}",
+  "trip.headBag": "รวมกระเป๋าขึ้นเครื่อง จ่ายเพิ่ม {amount}",
+  "trip.headCheapestDirect": "เที่ยวบินที่ถูกที่สุดเป็นบินตรง: {amount}",
+  "trip.headCheapestFlight": "เที่ยวบินที่ถูกที่สุด: {amount}",
+  "trip.headTopCheapest": "ที่พักคะแนนสูงสุดและถูกที่สุดด้วย",
+  "trip.headTopRated": "คะแนนสูงสุด คืนละ {amount}",
+  "trip.headCheapestStay": "ถูกที่สุด คืนละ {amount}",
+  "trip.kept": "สิ่งที่เราคำนึงถึง"
 }

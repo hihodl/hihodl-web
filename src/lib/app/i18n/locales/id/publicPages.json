@@ -332,5 +332,16 @@
   "page.backgroundFailed": "Gagal disimpan. Coba lagi.",
   "page.backgroundGradients": "Gradasi",
   "page.backgroundColours": "Warna",
-  "page.backgroundDone": "Selesai"
+  "page.backgroundDone": "Selesai",
+  "trip.sum": "{flight} + {stay}: total {total}.",
+  "trip.sumEach": "{flight} + {stay}: total {total}, {each} per orang.",
+  "trip.headDirect": "Penerbangan langsung, tambah {amount}",
+  "trip.headShorter": "Perjalanan lebih singkat {time}, tambah {amount}",
+  "trip.headBag": "Termasuk bagasi kabin, tambah {amount}",
+  "trip.headCheapestDirect": "Penerbangan termurah itu langsung: {amount}",
+  "trip.headCheapestFlight": "Penerbangan termurah: {amount}",
+  "trip.headTopCheapest": "Nilai terbaik sekaligus termurah",
+  "trip.headTopRated": "Nilai terbaik, {amount} per malam",
+  "trip.headCheapestStay": "Termurah, {amount} per malam",
+  "trip.kept": "Yang kami pertimbangkan"
 }

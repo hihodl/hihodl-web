@@ -332,5 +332,16 @@
   "page.backgroundFailed": "Chưa lưu được. Hãy thử lại.",
   "page.backgroundGradients": "Dải màu",
   "page.backgroundColours": "Màu",
-  "page.backgroundDone": "Xong"
+  "page.backgroundDone": "Xong",
+  "trip.sum": "{flight} + {stay}: tổng cộng {total}.",
+  "trip.sumEach": "{flight} + {stay}: tổng cộng {total}, mỗi người {each}.",
+  "trip.headDirect": "Bay thẳng, thêm {amount}",
+  "trip.headShorter": "Đi nhanh hơn {time}, thêm {amount}",
+  "trip.headBag": "Có hành lý xách tay, thêm {amount}",
+  "trip.headCheapestDirect": "Chuyến bay rẻ nhất là bay thẳng: {amount}",
+  "trip.headCheapestFlight": "Chuyến bay rẻ nhất: {amount}",
+  "trip.headTopCheapest": "Nơi được đánh giá cao nhất cũng rẻ nhất",
+  "trip.headTopRated": "Được đánh giá cao nhất, {amount} một đêm",
+  "trip.headCheapestStay": "Rẻ nhất, {amount} một đêm",
+  "trip.kept": "Những điều chúng tôi đã lưu ý"
 }

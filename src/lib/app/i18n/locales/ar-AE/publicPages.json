@@ -332,5 +332,16 @@
   "page.backgroundFailed": "لم يتم الحفظ. حاول مرة أخرى.",
   "page.backgroundGradients": "تدرجات",
   "page.backgroundColours": "ألوان",
-  "page.backgroundDone": "تم"
+  "page.backgroundDone": "تم",
+  "trip.sum": "{flight} + {stay}: {total} إجمالاً.",
+  "trip.sumEach": "{flight} + {stay}: {total} إجمالاً، {each} لكل شخص.",
+  "trip.headDirect": "رحلة مباشرة مقابل {amount} إضافية",
+  "trip.headShorter": "سفر أقصر بمقدار {time} مقابل {amount} إضافية",
+  "trip.headBag": "حقيبة المقصورة مشمولة مقابل {amount} إضافية",
+  "trip.headCheapestDirect": "أرخص رحلة هي رحلة مباشرة: {amount}",
+  "trip.headCheapestFlight": "أرخص رحلة: {amount}",
+  "trip.headTopCheapest": "الأعلى تقييماً هو الأرخص أيضاً",
+  "trip.headTopRated": "الأعلى تقييماً، مقابل {amount} لليلة",
+  "trip.headCheapestStay": "الأرخص، مقابل {amount} لليلة",
+  "trip.kept": "ما أخذناه في الاعتبار"
 }
