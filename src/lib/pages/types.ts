@@ -25,6 +25,8 @@ export type PartsBlock = { type: "parts"; variant: "bars" | "donut" | "stack"; i
 export type CompareItem = { label: string; now: string; before: string; nowShare: number; beforeShare: number; change: string; trend: Trend };
 export type CompareBlock = { type: "compare"; variant: "list" | "paired_bars"; items: CompareItem[] };
 export type TextBlock = { type: "text"; body: string };
+/** A shared conversation (backend chat-page.ts). `name`: the assistant's. */
+export type ChatBlock = { type: "chat"; name: string | null; messages: Array<{ me: boolean; text: string }> };
 /** The maker's own pieces (backend page-look.ts). `words` ("in 12 days") and `dateText` are written on each read. */
 export type CountdownBlock = { type: "countdown"; label: string | null; date: string; days: number; words: string; dateText: string };
 export type TimelineBlock = { type: "timeline"; items: Array<{ when: string | null; title: string; note: string | null }> };
@@ -87,7 +89,7 @@ export type ListItemStatus = "needed" | "chosen" | "done";
 export type ListItemView = { id: string; title: string; note: string | null; budget: string | null; status: ListItemStatus; statusLabel: string; options: ListOptionView[] };
 export type ListBlock = { type: "list"; variant: "collapsible"; sectionId: string; title: string; progress: string; openLabel: string; items: ListItemView[]; /** Amazon's required sentence, when a link here carries our tag. */ disclosure?: string };
 
-export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ListBlock | CountdownBlock | TimelineBlock | TableBlock | QaBlock | ButtonBlock | PlaceBlock | StaysBlock | FlightsBlock | PhotoBlock | PayBlock;
+export type Block = HeroBlock | StatsBlock | PartsBlock | CompareBlock | TextBlock | ChatBlock | ListBlock | CountdownBlock | TimelineBlock | TableBlock | QaBlock | ButtonBlock | PlaceBlock | StaysBlock | FlightsBlock | PhotoBlock | PayBlock;
 
 export type PageSection = { id: string; label: string; heading: string; blocks: Block[] };
 
@@ -105,7 +107,7 @@ export type PageView = {
   /** The maker's language: every word of the page is in it. */
   locale: string;
   /** ground: what the page sits on in its HOLD look, picked by its maker only (grounds.ts). */
-  theme: { mood: PageMood; accent: string; ground?: PageGround };
+  theme: { mood: PageMood; accent: string; ground?: PageGround; /** A shared conversation opens so for a reader who never chose. */ look?: "light" | "dark" };
   sections: PageSection[];
   /** The photo on top, one the page already shows, and whose it is. Absent: only words. */
   cover?: { url: string; credit: string | null };

@@ -15,14 +15,14 @@ function AsOf({ at }: { at: string }) {
  * After the last section: make your own, get HOLD, open it in the app. Like a shared trip's foot.
  * `canUse`: its maker lets readers start their own from this page; that is done in the app, where the reader is known.
  */
-export function PageFoot({ inApp, canUse = false }: { inApp?: string; canUse?: boolean }) {
+export function PageFoot({ inApp, canUse = false, chat = false }: { inApp?: string; canUse?: boolean; /** The page is a shared conversation. */ chat?: boolean }) {
   const use = canUse && !!inApp;
   return (
     <footer className="mt-20">
       <div className={`${CARD} flex flex-col gap-5 p-5 sm:p-7 md:flex-row md:items-center md:justify-between`}>
         <div className="max-w-[520px]">
-          <h2 className="text-[23px] font-extrabold leading-[28px] tracking-[-0.4px]">{t(use ? "publicPages.page.useTitle" : "publicPages.page.makeTitle")}</h2>
-          <p className={`mt-1.5 text-[15px] leading-[21px] ${SUB}`}>{t(use ? "publicPages.page.useBody" : "publicPages.page.makeBody")}</p>
+          <h2 className="text-[23px] font-extrabold leading-[28px] tracking-[-0.4px]">{t(use ? "publicPages.page.useTitle" : chat ? "publicPages.page.chatTitle" : "publicPages.page.makeTitle")}</h2>
+          <p className={`mt-1.5 text-[15px] leading-[21px] ${SUB}`}>{t(use ? "publicPages.page.useBody" : chat ? "publicPages.page.chatBody" : "publicPages.page.makeBody")}</p>
         </div>
         <div className="flex w-full shrink-0 flex-col items-center gap-3 md:w-[240px]">
           {use ? (
