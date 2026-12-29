@@ -10,6 +10,7 @@ import { readLook } from "@/app/t/[token]/theme";
 import { CTA, QUIET } from "@/app/t/[token]/parts";
 import { OwnerGround } from "@/components/pages/OwnerGround";
 import { isChat, PageDoc } from "@/components/pages/PageDoc";
+import { CARD_H, CARD_W } from "@/components/pages/ChatCard";
 import { PageFoot } from "@/components/pages/PageFoot";
 import { DownloadLink } from "@/components/site/DownloadLink";
 import { t } from "@/lib/app/i18n";
@@ -30,7 +31,8 @@ import { getSharedPage } from "@/lib/pages/server";
  *
  * Never cached (`force-dynamic`, `no-store` from next.config.js), never
  * indexed (noindex here and `X-Robots-Tag`), never sent on as a Referer. The
- * shared card (Open Graph) carries the page's title only: no number.
+ * shared card (Open Graph) carries the page's title only: no number. A shared
+ * conversation also has its picture (api/og/p): what its maker saw and sent.
  */
 
 export const dynamic = "force-dynamic";
@@ -72,13 +74,18 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   }
   if (found.kind !== "found") return { ...NOINDEX, title: "HOLD" };
   const title = found.page.title;
+  // Its colour is in the address only so an app that keeps pictures asks again when it changes.
+  const { look, ground } = found.page.theme ?? {};
+  const image = isChat(found.page)
+    ? { url: `https://hihodl.xyz/api/og/p/${encodeURIComponent(decodeURIComponent(params.handle))}/${encodeURIComponent(decodeURIComponent(params.name))}?c=${look ?? ground?.id ?? "lake"}`, width: CARD_W, height: CARD_H, alt: title }
+    : null;
   const description = t(isChat(found.page) ? "publicPages.page.chatDescription" : "publicPages.page.metaDescription");
   return {
     ...NOINDEX,
     title,
     description,
-    openGraph: { title, description, siteName: "HOLD" },
-    twitter: { card: "summary", title, description },
+    openGraph: { title, description, siteName: "HOLD", ...(image ? { images: [image] } : {}) },
+    twitter: { card: image ? "summary_large_image" : "summary", title, description, ...(image ? { images: [image.url] } : {}) },
   };
 }
 
