@@ -263,6 +263,38 @@ const PARTY: PageView = {
   ],
 };
 
+/** A shared conversation. */
+const CHAT: PageView = {
+  id: "chat",
+  kind: "list",
+  title: "Compara tres hoteles en Lisboa para dos personas, del…",
+  subtitle: null,
+  asOf: "2026-12-29T11:05:00.000Z",
+  locale: "es-ES",
+  theme: { mood: "calm", accent: "#5B8CFF", ground: { kind: "gradient", id: "lake" } },
+  sections: [
+    {
+      id: "own-1",
+      label: "",
+      heading: "",
+      blocks: [
+        {
+          type: "chat",
+          name: "Yuna",
+          messages: [
+            { me: true, text: "Compara tres hoteles en Lisboa para dos personas, del viernes 15 al domingo 17 de enero. Dime cuál elegirías tú." },
+            { me: false, text: "Estos son los tres que mejor encajan:" },
+            { me: false, text: "• Hotel de ejemplo Baixa · ★ 8,7 · Desayuno incluido · 196 €\n• Pensión de ejemplo Alfama · ★ 9,1 · Solo habitación · 148 €\n• Hotel de ejemplo Chiado · ★ 8,9 · Desayuno incluido · 231 €" },
+            { me: false, text: "Yo elegiría la pensión de Alfama: tiene la mejor nota y es la más barata." },
+            { me: true, text: "¿Está lejos del centro?" },
+            { me: false, text: "A unos 15 minutos andando." },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 /** Each sample on a different ground; ?ground=<id> in the gallery puts all of them on one. */
 export const GALLERY_PAGES: Array<{ id: string; note: string; page: PageView }> = [
   { id: "calm", note: "calm · Lake (HiChat's ground, the default)", page: page("calm", "calm", { kind: "gradient", id: "lake" }, C.eating_out, "My money · November") },
@@ -279,4 +311,5 @@ export const GALLERY_PAGES: Array<{ id: string; note: string; page: PageView }> 
   },
   { id: "list", note: "list · calm · Lake · a wedding to prepare (links are example.com)", page: WEDDING },
   { id: "own", note: "a page of the maker's own sections · bold · Dusk", page: PARTY },
+  { id: "chat", note: "a shared conversation · Lake", page: CHAT },
 ];

@@ -1,5 +1,6 @@
 import type { Block } from "@/lib/pages/types";
 
+import { Chat } from "./Chat";
 import { Compare } from "./Compare";
 import { Hero } from "./Hero";
 import { List } from "./List";
@@ -28,6 +29,8 @@ export function BlockView({ block, mood, path }: { block: Block; path?: string }
       return Array.isArray(block.items) ? <List block={block} mood={mood} path={path} /> : null;
     case "text":
       return typeof block.body === "string" ? <Text block={block} mood={mood} /> : null;
+    case "chat":
+      return Array.isArray(block.messages) ? <Chat block={block} /> : null;
     case "countdown":
       return typeof block.words === "string" ? <Countdown block={block} mood={mood} /> : null;
     case "timeline":

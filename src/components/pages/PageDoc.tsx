@@ -20,8 +20,12 @@ const MOODS: readonly PageMood[] = ["calm", "bold", "editorial"];
  * a hotel on it opens its own sheet; without it (the gallery) it opens nothing.
  */
 
+/** Whether the page is a conversation somebody shared. */
+export const isChat = (page: PageView) => Array.isArray(page.sections) && page.sections.some((s) => Array.isArray(s?.blocks) && s.blocks.some((b) => b?.type === "chat"));
+
 export function PageDoc({ page, meta, foot, anchor, path }: { page: PageView; meta?: ReactNode; foot?: ReactNode; anchor?: string; path?: string }) {
   const mood: PageMood = MOODS.includes(page.theme?.mood) ? page.theme.mood : "calm";
+  const chat = isChat(page);
   const sections = (Array.isArray(page.sections) ? page.sections : [])
     .filter((s) => s && Array.isArray(s.blocks))
     // The photo on top is not shown again below, unless it has words of its own.
@@ -38,8 +42,14 @@ export function PageDoc({ page, meta, foot, anchor, path }: { page: PageView; me
       <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />
       <script dangerouslySetInnerHTML={{ __html: MOTION_ON }} />
       <Build />
-      <Cover page={page} mood={mood} meta={meta} />
-      <div className={`pg-sections ${mood === "editorial" ? "mt-16 sm:mt-24" : mood === "bold" ? "mt-10 sm:mt-14" : "mt-14 sm:mt-20"}`}>
+      {chat ? (
+        <h1 dir="auto" className="mx-auto w-full max-w-[680px] pt-4 text-[26px] font-extrabold leading-[32px] tracking-[-0.5px] sm:text-[32px] sm:leading-[38px]">
+          {page.title}
+        </h1>
+      ) : (
+        <Cover page={page} mood={mood} meta={meta} />
+      )}
+      <div className={`pg-sections ${chat ? "mt-6" : mood === "editorial" ? "mt-16 sm:mt-24" : mood === "bold" ? "mt-10 sm:mt-14" : "mt-14 sm:mt-20"}`}>
         {sections.map((s, i) => (
           <Section key={s.id || i} section={s} index={i} mood={mood} path={path} />
         ))}

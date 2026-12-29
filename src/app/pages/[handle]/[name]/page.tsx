@@ -6,9 +6,10 @@ import { cache } from "react";
 import { Refresh } from "@/app/f/[token]/Refresh";
 import { Frame, Note } from "@/app/t/[token]/Frame";
 import { OpenInHold } from "@/app/t/[token]/OpenInHold";
+import { readLook } from "@/app/t/[token]/theme";
 import { CTA, QUIET } from "@/app/t/[token]/parts";
 import { OwnerGround } from "@/components/pages/OwnerGround";
-import { PageDoc } from "@/components/pages/PageDoc";
+import { isChat, PageDoc } from "@/components/pages/PageDoc";
 import { PageFoot } from "@/components/pages/PageFoot";
 import { DownloadLink } from "@/components/site/DownloadLink";
 import { t } from "@/lib/app/i18n";
@@ -71,7 +72,7 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   }
   if (found.kind !== "found") return { ...NOINDEX, title: "HOLD" };
   const title = found.page.title;
-  const description = t("publicPages.page.metaDescription");
+  const description = t(isChat(found.page) ? "publicPages.page.chatDescription" : "publicPages.page.metaDescription");
   return {
     ...NOINDEX,
     title,
@@ -133,14 +134,14 @@ export default async function SharedPage(props: Params) {
   const finding = typeof shared.finding === "string" && shared.finding ? shared.finding : null;
   const page = finding ? { ...shared, subtitle: finding } : shared;
   return (
-    <Frame ground={page.theme?.ground ?? null}>
+    <Frame ground={page.theme?.ground ?? null} look={readLook(page.theme?.look)}>
       {finding ? <Refresh key="finding" seconds={3} atLeast={3} /> : <Refresh key="idle" seconds={300} />}
       <main className="flex flex-1 flex-col pb-6 pt-2">
         <PageDoc
           page={page}
           path={`/${inApp}`}
           meta={page.kind === "money" ? <PageFoot.AsOf at={page.asOf} /> : null}
-          foot={<PageFoot inApp={inApp} canUse={found.canUse} />}
+          foot={<PageFoot inApp={inApp} canUse={found.canUse} chat={isChat(page)} />}
         />
       </main>
       <OwnerGround
