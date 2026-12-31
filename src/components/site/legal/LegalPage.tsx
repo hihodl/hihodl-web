@@ -25,6 +25,7 @@ import styles from "./legal.module.css";
 const RELATED = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
+  { href: "/legal/accounts", label: "Accounts" },
   { href: "/legal/flights", label: "Flights" },
   { href: "/legal/stays", label: "Stays" },
   { href: "/legal/experiences", label: "Experiences" },

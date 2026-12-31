@@ -44,6 +44,7 @@ export const PAGES: Entry[] = [
   // Linked from the eSIM checkout in the app, so it is read far more often than
   // a legal page normally is — and it is the page that says who the seller is.
   { path: "/legal/esim", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/legal/accounts", priority: 0.3, changeFrequency: "yearly" },
   { path: "/legal/flights", priority: 0.3, changeFrequency: "yearly" },
   { path: "/legal/stays", priority: 0.3, changeFrequency: "yearly" },
   { path: "/legal/experiences", priority: 0.3, changeFrequency: "yearly" },
