@@ -53,6 +53,17 @@ const FINANCIAL: Provider[] = [
       "The details you enter for the purchase. Crossmint runs its own checks and may ask you for information directly.",
     pending: true,
   },
+  // Built, off: Dakota has not approved HOLD yet (Alex, 31-Dec-2026). When it
+  // does, drop `pending`, add its verified entity and registration, and add its
+  // identity check to section 2.
+  {
+    name: "Dakota",
+    what:
+      "US dollar (USD) accounts: account details to receive dollars. No account is opened with Dakota until this is enabled.",
+    data:
+      "Dakota receives no data today. Once enabled: the identity details you give in Dakota's own check, your wallet address, and the details of the payments you receive.",
+    pending: true,
+  },
 ];
 
 const NON_FINANCIAL: Provider[] = [
@@ -184,7 +195,7 @@ export default function ProvidersLegalPage() {
     <LegalPage current="/legal/providers">
       <header>
         <h1>Service providers</h1>
-        <p>Last updated: December 26, 2026</p>
+        <p>Last updated: December 31, 2026</p>
       </header>
 
       <aside>
