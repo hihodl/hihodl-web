@@ -114,7 +114,7 @@ const INFRASTRUCTURE: Provider[] = [
     name: "AppsFlyer",
     what: "Measuring which ad or invite link brought someone to the app.",
     data:
-      "Identifiers of your device and installation, including the advertising ID on Android, your HOLD user identifier, and the fact that you made a first deposit, never its amount. It may pass the install and first deposit on to the advertising platform whose ad brought you, such as Meta or TikTok. Turning off Share usage analytics stops the app from reporting to it; if your installation was already reported, your first deposit may still be counted.",
+      "Identifiers of your device and installation, including the advertising ID on Android, your HOLD user identifier, and the fact that you made a first deposit, never its amount. It may pass the install and first deposit on to the advertising platform whose ad brought you, such as Meta or TikTok. Turning off Share usage analytics in the app stops this: the app no longer reports to it, and a first deposit you make after that is not sent to it.",
   },
   {
     name: "Resend",

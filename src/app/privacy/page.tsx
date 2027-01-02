@@ -124,7 +124,7 @@ export default function PrivacyPage() {
           <li>Send you updates, newsletters, and marketing communications (with your consent)</li>
           <li>Respond to your inquiries and provide customer support</li>
           <li>Monitor and analyze usage patterns and trends</li>
-          <li>Know which ad or invite link brought you to HOLD, and whether the people an ad brings go on to use the app. Turning off Share usage analytics in the app, in Settings, Privacy, stops the app from reporting to our measurement provider; if it had already reported your installation, your first deposit may still be counted</li>
+          <li>Know which ad or invite link brought you to HOLD, and whether the people an ad brings go on to use the app. Turning off Share usage analytics in the app, in Settings, Privacy, stops this: the app no longer reports to our measurement provider, and a first deposit you make after that is not sent to it</li>
           <li>Detect, prevent, and address technical issues and security threats</li>
           <li>Comply with legal obligations and enforce our terms</li>
           <li>Read the emails that reach your HOLD email address, the bookings you share, and the new messages in an Outlook account you connected; add each booking to the trip it belongs to, each event or appointment to your agenda and each bill to your Bills; remind you of your appointments and before a payment is due; and tell you about anything else in them you may need to act on</li>
