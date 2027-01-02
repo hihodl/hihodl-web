@@ -8,7 +8,7 @@ export default function PrivacyPage() {
     <LegalPage current="/privacy">
       <header>
         <h1>Privacy Policy</h1>
-        <p>Last updated: December 27, 2026</p>
+        <p>Last updated: January 2, 2027</p>
       </header>
 
       <section>
@@ -67,7 +67,10 @@ export default function PrivacyPage() {
               <strong>Your address book.</strong> If you allow HOLD to see your contacts, the app turns each phone number into a one way code (a hash) on your phone and asks which codes belong to people on HOLD who verified their number and let others find them by it. Only the codes are sent, and we do not keep them. While you talk to Hi, the app also sends the names you saved for the people it found, so Hi can find &quot;Marta&quot; when you ask to pay or ask her; we do not keep those names, and only the names that match what you asked for reach our AI provider. You can withdraw the permission at any time in your phone&apos;s settings.
             </p>
             <p>
-              <strong>Where you are.</strong> If you allow HOLD to use your location while you use the app, your phone turns it into the name of the city and country you are in, and only that is sent with your messages to Hi, so it can suggest an eSIM, places or the local money for where you are. HOLD never asks for your location in the background, does not store it, and never sends your exact position to Hi.
+              <strong>Where you are.</strong> If you allow HOLD to use your location while you use the app, your phone turns it into the name of the city and country you are in, and sends that with your messages to Hi, so it can suggest an eSIM, places or the local money for where you are. Some features need the point on the map where you are, and send it to our servers: finding things to do or places near you, the way to somewhere from where you are, and sharing your location in a chat, which the people in that chat then see. HOLD never asks for your location in the background.
+            </p>
+            <p>
+              <strong>Your voice, photos and files.</strong> When you record a voice note, speak to Hi, or send a photo or a document, it is sent to our servers to do what you asked: deliver it to the people in the chat, turn your words into text, or read a receipt, a ticket or a bill. What you send to Hi also reaches the providers that turn speech into text and run our AI model. HOLD uses the microphone, the camera and your photos only when you choose to.
             </p>
             <p>
               <strong>Reminders.</strong> When you ask Hi to remind you of something, the reminder is set on your phone as a notification. HOLD does not keep it on its servers. Hi also sends you a message the evening before an appointment in your agenda or a booking you travel on, and for some of them another about an hour before. We use the title, time, place and anything the email asked you to bring. To tell you when to leave, we ask our maps provider for the way there from the hotel you sleep in that night or, if there is none, from the home address you gave Hi. If you turned on Show event names, the evening message also names what is in your own Google or Outlook calendar the next day (never its place on a map). Ask Hi not to remind you of a booking, or of your own calendar, and it stops.
@@ -99,6 +102,7 @@ export default function PrivacyPage() {
             <ul>
               <li>IP address and browser type</li>
               <li>Device information and operating system</li>
+              <li>Device and app identifiers: an identifier HOLD creates when you install the app, the token that lets us send you notifications, the identifiers our analytics and measurement providers give your installation and, on Android, your advertising ID</li>
               <li>Usage data and interaction patterns</li>
               <li>Cookies and similar tracking technologies</li>
             </ul>
@@ -120,6 +124,7 @@ export default function PrivacyPage() {
           <li>Send you updates, newsletters, and marketing communications (with your consent)</li>
           <li>Respond to your inquiries and provide customer support</li>
           <li>Monitor and analyze usage patterns and trends</li>
+          <li>Know which ad or invite link brought you to HOLD, and whether the people an ad brings go on to use the app. Turning off Share usage analytics in the app, in Settings, Privacy, stops the app from reporting to our measurement provider; if it had already reported your installation, your first deposit may still be counted</li>
           <li>Detect, prevent, and address technical issues and security threats</li>
           <li>Comply with legal obligations and enforce our terms</li>
           <li>Read the emails that reach your HOLD email address, the bookings you share, and the new messages in an Outlook account you connected; add each booking to the trip it belongs to, each event or appointment to your agenda and each bill to your Bills; remind you of your appointments and before a payment is due; and tell you about anything else in them you may need to act on</li>
@@ -137,6 +142,7 @@ export default function PrivacyPage() {
         </p>
         <ul>
           <li><strong>Service Providers:</strong> With trusted third-party service providers who assist us in operating our website and conducting our business</li>
+          <li><strong>Advertising Measurement:</strong> With AppsFlyer, which receives identifiers of your device and installation, including your Android advertising ID, your HOLD user identifier and the fact that you made a first deposit, never its amount. AppsFlyer may pass the install and first deposit on to the advertising platform whose ad brought you, such as Meta or TikTok</li>
           <li><strong>Legal Requirements:</strong> When required by law or to protect our rights and safety</li>
           <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets</li>
           <li><strong>With Your Consent:</strong> When you have given us explicit permission to share your information</li>
